@@ -1,1 +1,67 @@
-pixelwright wiki: pages coming shortly.
+# pixelwright
+
+pixelwright is a Claude Code plugin for pixel art that an AI agent makes and animates in code. It has three agent skills and one Python script, `pxw.py`. The make half takes an image model's "pixel art" (thousands of colours, a blurred grid, a background) and turns it into a sprite with one pixel per block, a locked palette and hard alpha. The animate half moves parts of an existing still inside masks, so the rest frame is the still byte for byte and nothing outside the masks changes. Both halves end in gates: checks that print JSON and exit 1 when one fails.
+
+It does not render images: an image generator such as ComfyUI or PixelLab does. It does not judge art: artwright's `aw.py pixel` does, and pixelwright calls it as a gate when it is installed. It does not import into an engine either. Version 0.6.0 was the first public release, tagged `v0.6.0` on 2026-10-24; 0.6.1 followed the same day and changes only how `make` calls artwright. Until then the plugin was called spritewright and did only the animation half; see [Coming from spritewright](Coming-From-Spritewright).
+
+```sh
+claude plugin marketplace add m4bwav/pixelwright
+claude plugin install pixelwright@pixelwright
+```
+
+## The smallest example
+
+An image model's render of a mushroom: 132x132 pixels, 10,103 colours, drawn at 6x on a near-white ground and blurred. This recipe snaps it to its grid, clears the ground, reduces it to 8 colours and crops it to 32x32:
+
+<!-- outputs: check -->
+```json
+{"id": "mushroom", "input": "render.png", "palette": 8, "crop": {"pad": 1, "size": "32x32"}}
+```
+
+```sh
+python pxw.py make recipe.json out
+```
+
+The gates at the end of the output:
+
+```text
+  "gates": {
+    "alpha_binary": true,
+    "colours": 7,
+    "colours_outside_palette": 0,
+    "within_budget": true,
+    "size_ok": true,
+    "aw_pixel": {
+      "skipped": "artwright's aw.py not found (set PIXELWRIGHT_AW)"
+    }
+  }
+}
+```
+
+The render, and the 32x32 sprite the command wrote, both shown with nearest-neighbour scaling (the render at 2x, the sprite at 8x):
+
+![The render: a blurred mushroom on a near-white ground](images/render-2x.png) ![The made sprite: 32x32, 7 colours, clear background](images/mushroom-make-8x.png)
+
+The run had no artwright installed, so the last gate was skipped. With artwright 0.4.1 installed, the same sprite passes its verdict too; [Gates](Gates#artwrights-verdict) says which versions that needs.
+
+## How the pages show commands
+
+`pxw.py` on these pages stands for `skills/pixelwright/scripts/pxw.py` inside the installed plugin, and `sw.py` for `skills/pixelwright-animate/scripts/sw.py`. Every output was printed by the released 0.6.1 plugin, installed with `claude plugin install` on 2026-10-24. Its inputs were pictures drawn in code: the mushroom render, a forge still, a gradient and a few small sprites. No real artwork was used. The program that ran them is in the repository at `ai-docs/notes/2026-10-24-wiki-verify.py`. Outputs on Windows (Python 3.14.7) and Linux (Python 3.14.4) were the same apart from the wording of a few error messages, noted where they appear.
+
+## Pages
+
+- [Getting started](Getting-Started): install, Python packages, `doctor`, artwright, where the files land.
+- [Making pixel art](Making-Pixel-Art): the make pipeline step by step on the render, and the recipe.
+- [Palettes](Palettes): PICO-8, palette files, a set's own colours, extracting N colours, dithering.
+- [Animating a sprite](Animating-A-Sprite): a brief, regions, frames, construction, the review page.
+- [Commands](Commands): every `pxw.py` command, its options, output fields, streams and exit codes.
+- [Gates](Gates): what each make and animation gate checks, failing examples, a CI check.
+- [Coming from spritewright](Coming-From-Spritewright): what was renamed and what still works.
+- [FAQ](FAQ): painted images, wandering grids, missing artwright, network use.
+- [Development](Development): tests, CI, the rules in AGENTS.md, re-running this wiki's checks.
+
+## Elsewhere
+
+- [README](https://github.com/m4bwav/pixelwright#readme) and [CHANGELOG](https://github.com/m4bwav/pixelwright/blob/main/CHANGELOG.md)
+- [Release v0.6.1](https://github.com/m4bwav/pixelwright/releases/tag/v0.6.1)
+- [Issues](https://github.com/m4bwav/pixelwright/issues)

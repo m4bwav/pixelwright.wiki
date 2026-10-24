@@ -1,0 +1,25 @@
+[Home](Home)
+
+Using it
+
+- [Getting started](Getting-Started)
+- [Making pixel art](Making-Pixel-Art)
+- [Palettes](Palettes)
+- [Animating a sprite](Animating-A-Sprite)
+- [Commands](Commands)
+- [Gates](Gates)
+- [FAQ](FAQ)
+
+The releases
+
+- [Coming from spritewright](Coming-From-Spritewright)
+
+Contributing
+
+- [Development](Development)
+
+Elsewhere
+
+- [README](https://github.com/m4bwav/pixelwright#readme)
+- [CHANGELOG](https://github.com/m4bwav/pixelwright/blob/main/CHANGELOG.md)
+- [Release v0.6.1](https://github.com/m4bwav/pixelwright/releases/tag/v0.6.1)

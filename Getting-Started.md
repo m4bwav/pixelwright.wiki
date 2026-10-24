@@ -1,0 +1,155 @@
+pixelwright needs an agent that reads skills (Claude Code, or another agent pointed at the `skills/` folder) and Python 3.9 or later with numpy and Pillow. artwright is optional.
+
+## Install in Claude Code
+
+The marketplace is the repository itself. Run with Claude Code 2.1.281, into an empty configuration folder:
+
+```console
+$ claude plugin marketplace add m4bwav/pixelwright
+Adding marketplace…SSH not configured, cloning via HTTPS: https://github.com/m4bwav/pixelwright.git
+Refreshing marketplace cache (timeout: 120s)…
+Cloning repository (timeout: 120s): https://github.com/m4bwav/pixelwright.git
+Clone complete, validating marketplace…
+Cleaning up old marketplace cache…
+✔ Successfully added marketplace: pixelwright (declared in user settings)
+$ echo $?
+0
+$ claude plugin install pixelwright@pixelwright
+Installing plugin "pixelwright@pixelwright"...✔ Successfully installed plugin: pixelwright@pixelwright (scope: user)
+$ echo $?
+0
+```
+
+The plugin lands in Claude Code's plugin cache, under `plugins/cache/pixelwright/pixelwright/0.6.1/` in the configuration folder (`~/.claude` unless `CLAUDE_CONFIG_DIR` says otherwise). That copy held the same files as the tag `v0.6.1`. The release has no zip or other asset; the tag is the release.
+
+Other agents (Copilot, Codex, Cursor, Gemini CLI): the README says to point them at the `skills/` folder of a clone. That route was not tested for this wiki.
+
+## Python packages
+
+`pxw.py` imports numpy and Pillow and nothing else outside the standard library (the `model_rotate` effect also needs `tifffile`, imported only when that effect runs).
+
+```sh
+python -m pip install numpy pillow
+```
+
+The wiki's examples ran on three set-ups, with the same output:
+
+| System | Python | numpy | Pillow |
+|---|---|---|---|
+| Windows 11 | 3.14.7 | 2.5.4 | 13.0.0 (the newest on 2026-10-24) |
+| Windows 11 | 3.9.25 | 2.0.2 | 11.3.0 (the newest for Python 3.9) |
+| Ubuntu on WSL | 3.14.4 | 2.5.4 | 13.0.0 |
+
+On Python 3.9 with Pillow 11.3.0, every command that writes an image also prints a `DeprecationWarning` on stderr. The JSON on stdout is the same as on the newer set-ups. From `snap`:
+
+```text
+<plugin>\skills\pixelwright\scripts\pxw.py:1759: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)
+  Image.fromarray(a.astype(np.uint8), "RGBA").save(path)
+```
+
+Pillow 13.0.0 came out on 2026-10-16 and still accepts that argument: both test suites pass on it.
+
+macOS was not run for this wiki; the repository's CI runs the tests on macOS with Python 3.9 and 3.14, and all six CI jobs passed on the release commit.
+
+## Check the set-up
+
+`doctor` prints the versions, whether the packages loaded, where artwright's `aw.py` is, and the animation effects:
+
+```console
+$ python pxw.py doctor
+{
+  "ok": true,
+  "version": "0.6.1",
+  "python": "3.14.7",
+  "numpy": "2.5.4",
+  "pillow": "13.0.0",
+  "missing": null,
+  "aw": null,
+  "effects": [
+    "arc",
+    "assemble",
+    "bands",
+    "bend",
+    "brighten",
+    "buildup",
+    "cart",
+    "darken",
+    "drone",
+    "dust",
+    "external",
+    "fill",
+    "glint",
+    "model_rotate",
+    "puffs",
+    "pulse",
+    "rotate",
+    "scroll",
+    "shift",
+    "sparks",
+    "spill"
+  ]
+}
+$ echo $?
+0
+```
+
+Without numpy (this run used `python -S`, which hides installed packages) it says what is missing and exits 1:
+
+```console
+$ python pxw.py doctor
+{
+  "ok": false,
+  "version": "0.6.1",
+  "python": "3.14.7",
+  "numpy": null,
+  "pillow": null,
+  "missing": "No module named 'numpy'",
+  "aw": null,
+```
+
+The version alone:
+
+```console
+$ python pxw.py --version
+0.6.1
+$ echo $?
+0
+```
+
+## artwright
+
+`aw` in the `doctor` output is artwright's `aw.py`. `pxw.py` looks for it in this order (from the source, `find_aw`):
+
+1. the file named by `PIXELWRIGHT_AW`;
+2. the file named by `SPRITEWRIGHT_AW` (the old name, still read);
+3. the most recently modified `artwright/scripts/aw.py` anywhere under `~/.claude/plugins`.
+
+With `PIXELWRIGHT_AW` pointing at artwright 0.4.1's `aw.py` (merged on artwright's main branch, not yet tagged on 2026-10-24):
+
+```text
+  "missing": null,
+  "aw": "<artwright>/skills/artwright/scripts/aw.py",
+```
+
+When it is not found, `make` and `frames` still run and the artwright gate says it was skipped:
+
+```text
+    "aw_pixel": {
+      "skipped": "artwright's aw.py not found (set PIXELWRIGHT_AW)"
+    }
+```
+
+## First runs
+
+- A render to a sprite: [Making pixel art](Making-Pixel-Art).
+- A still to an animation: [Animating a sprite](Animating-A-Sprite).
+
+In Claude Code you can also just ask: the skills' descriptions name requests such as "make this real pixel art", "reduce to 16 colours" and "animate this building". Those agent routes were not run for this wiki; every example here calls `pxw.py` directly.
+
+## Uninstall
+
+```sh
+claude plugin uninstall pixelwright@pixelwright
+```
+
+Not run for this wiki.
