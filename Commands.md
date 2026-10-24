@@ -77,8 +77,7 @@ Examples of each: [Animating a sprite](Animating-A-Sprite).
 | Code | When | Stream |
 |---|---|---|
 | 0 | the command ran and every check held | JSON on stdout |
-| 1 | a gate or check failed (`"ok": false` with the numbers), or the command refused (`"ok": false` with an `error`) | JSON on stdout |
-| 1 | an input file is missing or unreadable in most commands: Python's traceback, not JSON | stderr |
+| 1 | a gate or check failed (`"ok": false` with the numbers), the command refused (`"ok": false` with an `error`), or an input file is missing or unreadable (since 0.6.2; 0.6.0 and 0.6.1 printed Python's traceback on stderr) | JSON on stdout |
 | 2 | the argument parser refused the command line: its usage text | stderr |
 | 2 | `palette` with both or neither of `--palette` and `--colours` | JSON on stdout |
 
@@ -89,7 +88,7 @@ python pxw.py: exit 2, stdout 0 lines, stderr 3 lines
 python pxw.py palette cleared.png x.png --palette pico-8 --dither floyd: exit 2, stdout 0 lines, stderr 4 lines
 python pxw.py palette cleared.png x.png --palette pico-8 --colours 6: exit 2, stdout 4 lines, stderr 0 lines
 python pxw.py crop clean.png tiny.png --size 16x16: exit 1, stdout 4 lines, stderr 0 lines
-python pxw.py snap nothing.png x.png: exit 1, stdout 0 lines, stderr 16 lines
+python pxw.py snap nothing.png x.png: exit 1, stdout 4 lines, stderr 0 lines
 ```
 
 A refusal:
@@ -104,10 +103,16 @@ $ echo $?
 1
 ```
 
-A missing input file (the traceback's last line; the lines before it name the script's own files):
+A missing input file:
 
-```text
-FileNotFoundError: [Errno 2] No such file or directory: 'nothing.png'
+```console
+$ python pxw.py snap nothing.png x.png
+{
+  "ok": false,
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'nothing.png'"
+}
+$ echo $?
+1
 ```
 
 No command at all:
@@ -121,7 +126,7 @@ $ echo $?
 2
 ```
 
-Only `snap` was run with a missing file. From the source: `frames` and `assemble` turn a still they cannot read into JSON (`brief or still unreadable: ...`), while a missing brief, and a missing image for the make commands, end in a traceback.
+Only `snap` was run with a missing file. From the source: `frames` and `assemble` name a still they cannot read as `brief or still unreadable: ...`; since 0.6.2 every other missing or unreadable file reaches the catch-all in `main`, which prints the error's type and message as above.
 
 ## Every refusal the run printed
 

@@ -20,7 +20,7 @@ $ echo $?
 0
 ```
 
-The plugin lands in Claude Code's plugin cache, under `plugins/cache/pixelwright/pixelwright/0.6.1/` in the configuration folder (`~/.claude` unless `CLAUDE_CONFIG_DIR` says otherwise). That copy held the same files as the tag `v0.6.1`. The release has no zip or other asset; the tag is the release.
+The plugin lands in Claude Code's plugin cache, under `plugins/cache/pixelwright/pixelwright/0.6.2/` in the configuration folder (`~/.claude` unless `CLAUDE_CONFIG_DIR` says otherwise). That copy held the same files as the tag `v0.6.2`. The release has no zip or other asset; the tag is the release.
 
 Other agents (Copilot, Codex, Cursor, Gemini CLI): the README says to point them at the `skills/` folder of a clone. That route was not tested for this wiki.
 
@@ -43,7 +43,7 @@ The wiki's examples ran on three set-ups, with the same output:
 On Python 3.9 with Pillow 11.3.0, every command that writes an image also prints a `DeprecationWarning` on stderr. The JSON on stdout is the same as on the newer set-ups. From `snap`:
 
 ```text
-<plugin>\skills\pixelwright\scripts\pxw.py:1759: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)
+<plugin>\skills\pixelwright\scripts\pxw.py:1764: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)
   Image.fromarray(a.astype(np.uint8), "RGBA").save(path)
 ```
 
@@ -59,7 +59,7 @@ macOS was not run for this wiki; the repository's CI runs the tests on macOS wit
 $ python pxw.py doctor
 {
   "ok": true,
-  "version": "0.6.1",
+  "version": "0.6.2",
   "python": "3.14.7",
   "numpy": "2.5.4",
   "pillow": "13.0.0",
@@ -99,7 +99,7 @@ Without numpy (this run used `python -S`, which hides installed packages) it say
 $ python pxw.py doctor
 {
   "ok": false,
-  "version": "0.6.1",
+  "version": "0.6.2",
   "python": "3.14.7",
   "numpy": null,
   "pillow": null,
@@ -111,7 +111,7 @@ The version alone:
 
 ```console
 $ python pxw.py --version
-0.6.1
+0.6.2
 $ echo $?
 0
 ```
@@ -122,9 +122,10 @@ $ echo $?
 
 1. the file named by `PIXELWRIGHT_AW`;
 2. the file named by `SPRITEWRIGHT_AW` (the old name, still read);
-3. the most recently modified `artwright/scripts/aw.py` anywhere under `~/.claude/plugins`.
+3. the most recently modified `artwright/scripts/aw.py` under `plugins` in the folder `CLAUDE_CONFIG_DIR` names (since 0.6.2);
+4. the same under `~/.claude/plugins`.
 
-With `PIXELWRIGHT_AW` pointing at artwright 0.4.1's `aw.py` (merged on artwright's main branch, not yet tagged on 2026-10-24):
+With `PIXELWRIGHT_AW` pointing at artwright 0.4.2's `aw.py` (tag `v0.4.2`, released 2026-10-24):
 
 ```text
   "missing": null,

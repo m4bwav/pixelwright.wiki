@@ -38,7 +38,7 @@ $ echo $?
 
 ## artwright's verdict
 
-With artwright installed, `make` runs `aw.py pixel` on the sprite and keeps `clean_pixel_art`, `problems`, `near_duplicate_colour_pairs` and `orphans`. With pixelwright 0.6.1 and artwright 0.4.1 the [Home](Home) sprite passes:
+With artwright installed, `make` runs `aw.py pixel` on the sprite and keeps `clean_pixel_art`, `problems`, `near_duplicate_colour_pairs` and `orphans`. With pixelwright 0.6.1 or later and artwright 0.4.1 or later the [Home](Home) sprite passes (this run: 0.6.2 and 0.4.2):
 
 ```text
     "aw_pixel": {
@@ -56,29 +56,31 @@ $ echo $?
 0
 ```
 
-With pixelwright 0.6.0 and artwright 0.4.0 the same make failed, with `transitional (blend) pixels 1.76%`, and so did any sprite with a dark outline against transparency. The cause, shown on a 12x12 box with a one-pixel dark outline around a red fill: pixelwright stores every cleared pixel as RGBA 0, 0, 0, 0, and artwright's blend test reads the colour of transparent pixels as well, so the outline between that black and a bright fill measures as a blend pixel. Run without `--scale`, artwright 0.4.1 still counts them; the same box with its transparent pixels stored as white has none:
+With pixelwright 0.6.0 and artwright 0.4.0 the same make failed, with `transitional (blend) pixels 1.76%`, and so did any sprite with a dark outline against transparency. The cause, shown on a 12x12 box with a one-pixel dark outline around a red fill: pixelwright stores every cleared pixel as RGBA 0, 0, 0, 0, and artwright's blend test reads the colour of transparent pixels as well, so the outline between that black and a bright fill measured as a blend pixel: 11.11% on that box with artwright 0.4.1 and no `--scale`. Since artwright 0.4.2 a run touching a fully transparent pixel is skipped, so the box comes out clean without `--scale`:
 
 ```text
-box-black.png: transparent pixels stored as [0, 0, 0, 0], transitional_pixels 11.11, problems ['transitional (blend) pixels 11.11%']
+box-black.png: transparent pixels stored as [0, 0, 0, 0], transitional_pixels 0.0, problems []
 ```
+
+The same box with its transparent pixels stored as white had none on any version:
 
 ```text
 box-white.png: transparent pixels stored as [255, 255, 255, 0], transitional_pixels 0.0, problems []
 ```
 
-Since 0.6.1, `make` calls `aw.py pixel --scale 1` (its output is at native size), and artwright 0.4.1 does not fail blend pixels at a stated scale of 1:
+Since 0.6.1, `make` calls `aw.py pixel --scale 1` (its output is at native size), and artwright 0.4.1 does not fail blend pixels at a stated scale of 1 (it still reports their count; 0.4.1 counted 11.11% here):
 
 ```text
-box-black.png with --scale 1: transitional_pixels 11.11, clean_pixel_art True, problems []
+box-black.png with --scale 1: transitional_pixels 0.0, clean_pixel_art True, problems []
 ```
 
-The count is still reported, so a sprite judged by hand with `aw.py pixel` and no `--scale` still shows it. The sprite `make` wrote stores its transparent pixels the same way:
+The sprite `make` wrote stores its transparent pixels the same way:
 
 ```text
 out/mushroom.png: 792 transparent pixels, stored as [(0, 0, 0, 0)]
 ```
 
-With an older pair (pixelwright 0.6.0, or artwright 0.4.0), read `problems` before changing a sprite: when the only problem is blend pixels and the sprite has a dark outline against transparency, the outline is the likely cause. The full recipe with orphans, thinning and a selective outline also passes with 0.6.1 and 0.4.1; artwright reports 6 orphan pixels there without failing on them:
+With an older pair (pixelwright 0.6.0, or artwright 0.4.0), or artwright 0.4.1 run by hand without `--scale`, read `problems` before changing a sprite: when the only problem is blend pixels and the sprite has a dark outline against transparency, the outline is the likely cause. The full recipe with orphans, thinning and a selective outline also passes with 0.6.1 and 0.4.1 and later; artwright reports 6 orphan pixels there without failing on them:
 
 ```text
       "clean_pixel_art": true,
