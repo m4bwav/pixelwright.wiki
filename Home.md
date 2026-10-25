@@ -2,7 +2,7 @@
 
 pixelwright is a Claude Code plugin for pixel art that an AI agent makes and animates in code. It has three agent skills and one Python script, `pxw.py`. The make half takes an image model's "pixel art" (thousands of colours, a blurred grid, a background) and turns it into a sprite with one pixel per block, a locked palette and hard alpha. The animate half moves parts of an existing still inside masks, so the rest frame is the still byte for byte and nothing outside the masks changes. Both halves end in gates: checks that print JSON and exit 1 when one fails.
 
-It does not render images: an image generator such as ComfyUI or PixelLab does. It does not judge art: artwright's `aw.py pixel` does, and pixelwright calls it as a gate when it is installed. It does not import into an engine either. Version 0.6.0 was the first public release, tagged `v0.6.0` on 2026-10-24; 0.6.1 followed the same day and changes only how `make` calls artwright; 0.6.2, also that day, prints a missing input file as a JSON error and finds artwright under `CLAUDE_CONFIG_DIR`. Until then the plugin was called spritewright and did only the animation half; see [Coming from spritewright](Coming-From-Spritewright).
+It does not render images: an image generator such as ComfyUI or PixelLab does. It does not judge art: artwright's `aw.py pixel` does, and pixelwright calls it as a gate when it is installed. It does not import into an engine either. Version 0.6.0 was the first public release, tagged `v0.6.0` on 2026-10-24; 0.6.1 followed the same day and changes only how `make` calls artwright; 0.6.2, also that day, prints a missing input file as a JSON error and finds artwright under `CLAUDE_CONFIG_DIR`. 0.6.3 added two kinds of item to the review page, and 0.7.0 a natural construction for `assemble` (both tagged 2026-10-25 UTC). Until then the plugin was called spritewright and did only the animation half; see [Coming from spritewright](Coming-From-Spritewright).
 
 ```sh
 claude plugin marketplace add m4bwav/pixelwright
@@ -46,7 +46,7 @@ The run had no artwright installed, so the last gate was skipped. With artwright
 
 ## How the pages show commands
 
-`pxw.py` on these pages stands for `skills/pixelwright/scripts/pxw.py` inside the installed plugin, and `sw.py` for `skills/pixelwright-animate/scripts/sw.py`. Every output was printed by the released 0.6.2 plugin, installed with `claude plugin install` on 2026-10-24. Its inputs were pictures drawn in code: the mushroom render, a forge still, a gradient and a few small sprites. No real artwork was used. The program that ran them is in the repository at `ai-docs/notes/2026-10-24-wiki-verify.py`. Outputs on Windows (Python 3.14.7) and Linux (Python 3.14.4) were the same apart from the wording of a few error messages, noted where they appear.
+`pxw.py` on these pages stands for `skills/pixelwright/scripts/pxw.py` inside the installed plugin, and `sw.py` for `skills/pixelwright-animate/scripts/sw.py`. Every output was printed by the released 0.7.0 plugin, installed with `claude plugin install` on 2026-10-24. Its inputs were pictures drawn in code: the mushroom render, a forge still, a gradient and a few small sprites. No real artwork was used. The program that ran them is in the repository at `ai-docs/notes/2026-10-24-wiki-verify.py`. Outputs on Windows (Python 3.14.6) and Linux (Python 3.14.4) were the same apart from the wording of a few error messages, noted where they appear.
 
 ## Pages
 
@@ -63,5 +63,5 @@ The run had no artwright installed, so the last gate was skipped. With artwright
 ## Elsewhere
 
 - [README](https://github.com/m4bwav/pixelwright#readme) and [CHANGELOG](https://github.com/m4bwav/pixelwright/blob/main/CHANGELOG.md)
-- [Release v0.6.2](https://github.com/m4bwav/pixelwright/releases/tag/v0.6.2)
+- [Release v0.7.0](https://github.com/m4bwav/pixelwright/releases/tag/v0.7.0)
 - [Issues](https://github.com/m4bwav/pixelwright/issues)

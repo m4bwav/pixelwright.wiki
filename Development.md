@@ -2,16 +2,16 @@ The repository is a Claude Code plugin: `.claude-plugin/` (the plugin and market
 
 ## Tests
 
-Three scripts, all offline, with their fixtures drawn in code. Run from the repository root; on the installed 0.6.2 copy (numpy 2.5.4, Pillow 13.0.0):
+Three scripts, all offline, with their fixtures drawn in code. Run from the repository root; on the installed 0.7.0 copy (numpy 2.5.4, Pillow 13.0.0):
 
 ```console
 $ python tests/test_pxw.py
-Ran 41 tests in <s>s
+Ran 44 tests in <s>s
 OK (skipped=4)
 $ echo $?
 0
 $ python tests/test_make.py
-Ran 26 tests in <s>s
+Ran 27 tests in <s>s
 OK
 $ echo $?
 0
@@ -36,7 +36,7 @@ The 4 skipped animation tests are the `model_rotate` ones: the test file skips t
 | macos-latest | 3.9, 3.14 |
 | windows-latest | 3.9, 3.14 |
 
-Ubuntu with 3.9 runs on `ubuntu-24.04` rather than `ubuntu-latest`. The run on the 0.6.2 release commit, `49a8981`, passed.
+Ubuntu with 3.9 runs on `ubuntu-24.04` rather than `ubuntu-latest`. The run on the 0.7.0 release commit, `a3f02f5`, passed.
 
 ## Rules from AGENTS.md
 

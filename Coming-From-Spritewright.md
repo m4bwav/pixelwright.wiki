@@ -18,7 +18,7 @@ The left column is from the CHANGELOG entry for 0.6.0. Briefs, plans, sheets and
 
 ```console
 $ python sw.py --version
-0.6.2
+0.7.0
 $ echo $?
 0
 ```

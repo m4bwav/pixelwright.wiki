@@ -18,7 +18,7 @@ The background step runs by default and clears every border-connected pixel near
 
 ## Do I need artwright?
 
-No. Without it the `aw_pixel` gate says `skipped` and everything else runs. With it, use pixelwright 0.6.1 and artwright 0.4.1 or later together (0.6.2 and 0.4.2 are the newest): with 0.6.0 or artwright 0.4.0, sprites with a dark outline against transparency failed the verdict ([Gates](Gates#artwrights-verdict)).
+No. Without it the `aw_pixel` gate says `skipped` and everything else runs. With it, use pixelwright 0.6.1 and artwright 0.4.1 or later together (0.7.0 and 0.4.2 are the newest): with 0.6.0 or artwright 0.4.0, sprites with a dark outline against transparency failed the verdict ([Gates](Gates#artwrights-verdict)).
 
 ## I asked for 8 colours and got 7
 

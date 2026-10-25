@@ -22,4 +22,4 @@ Elsewhere
 
 - [README](https://github.com/m4bwav/pixelwright#readme)
 - [CHANGELOG](https://github.com/m4bwav/pixelwright/blob/main/CHANGELOG.md)
-- [Release v0.6.2](https://github.com/m4bwav/pixelwright/releases/tag/v0.6.2)
+- [Release v0.7.0](https://github.com/m4bwav/pixelwright/releases/tag/v0.7.0)

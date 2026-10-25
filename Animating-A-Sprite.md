@@ -417,6 +417,8 @@ $ echo $?
 1
 ```
 
+The building site above is the default vocabulary. Since 0.7.0 a plan with `"vocabulary": "natural"` raises a timber-framed building on site instead, for a village house seen from above at an angle: stakes and string on its ground diamond, a stone footing, posts and wall plates, the wall timbers and then the infill rising course by course, the gable and rafters, the roof laid from eave to ridge, and a ladder, ending on the still. It runs as the `site` effect, whose colours are sampled from the still, so it adds none. The plan names a `roof` region (and optionally a `lumber` pile), the `groundBase` diamond's corners, `wallHeight` and the `eave` and `ridge` lines; the fields are in [the effects reference](https://github.com/m4bwav/pixelwright/blob/main/skills/pixelwright-animate/references/effects.md). It was not run for this wiki; the repository's tests build a 30-frame strip with it.
+
 ## The review page
 
 The skill puts each sprite's brief in `<batch>/<id>/brief.json` and its frames in `<batch>/<id>/out/`. The forge's frames went there first:
@@ -479,7 +481,7 @@ $ echo $?
 1
 ```
 
-On Linux the `detail` read `[Errno 98] Address already in use`. Extra sections (choose between candidate stills, approve a text brief) come from `<batch>/review-extra.json`; they were not run for this wiki. `review --print-page` prints the page's HTML and exits, for tests. The port in these examples is 8799 because other servers held 8765 (the default) and 8766 on the machine that ran them.
+On Linux the `detail` read `[Errno 98] Address already in use`. Extra sections (choose between candidate stills, approve a text brief) come from `<batch>/review-extra.json`. Since 0.6.3 an extra item with `"display": "full"` shows its images at their own resolution, smoothly scaled, for paintings beside the sprites, and one with `"kind": "info"` is a card of text and images with no buttons. None of the extra sections was run for this wiki. `review --print-page` prints the page's HTML and exits, for tests. The port in these examples is 8799 because other servers held 8765 (the default) and 8766 on the machine that ran them.
 
 ## Engines
 
@@ -487,4 +489,4 @@ The sheet's name carries the frame count, so an importer can slice it without a 
 
 ## Not run for this wiki
 
-The effects `glint`, `dust`, `brighten`, `shift`, `rotate`, `model_rotate`, `bend`, `bands`, `scroll`, `fill`, `arc`, `drone`, `cart` and `external`, and the PixelLab fallback. The repository's animation tests (41) use every effect; see [Development](Development).
+The effects `glint`, `dust`, `brighten`, `shift`, `rotate`, `model_rotate`, `bend`, `bands`, `scroll`, `fill`, `arc`, `drone`, `cart`, `external` and `site`, and the PixelLab fallback. The repository's animation tests (44) use every effect; see [Development](Development).

@@ -20,7 +20,7 @@ $ echo $?
 0
 ```
 
-The plugin lands in Claude Code's plugin cache, under `plugins/cache/pixelwright/pixelwright/0.6.2/` in the configuration folder (`~/.claude` unless `CLAUDE_CONFIG_DIR` says otherwise). That copy held the same files as the tag `v0.6.2`. The release has no zip or other asset; the tag is the release.
+The plugin lands in Claude Code's plugin cache, under `plugins/cache/pixelwright/pixelwright/0.7.0/` in the configuration folder (`~/.claude` unless `CLAUDE_CONFIG_DIR` says otherwise). That copy held the same files as the tag `v0.7.0`. The release has no zip or other asset; the tag is the release.
 
 Other agents (Copilot, Codex, Cursor, Gemini CLI): the README says to point them at the `skills/` folder of a clone. That route was not tested for this wiki.
 
@@ -43,7 +43,7 @@ The wiki's examples ran on three set-ups, with the same output:
 On Python 3.9 with Pillow 11.3.0, every command that writes an image also prints a `DeprecationWarning` on stderr. The JSON on stdout is the same as on the newer set-ups. From `snap`:
 
 ```text
-<plugin>\skills\pixelwright\scripts\pxw.py:1764: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)
+<plugin>\skills\pixelwright\scripts\pxw.py:1994: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)
   Image.fromarray(a.astype(np.uint8), "RGBA").save(path)
 ```
 
@@ -59,8 +59,8 @@ macOS was not run for this wiki; the repository's CI runs the tests on macOS wit
 $ python pxw.py doctor
 {
   "ok": true,
-  "version": "0.6.2",
-  "python": "3.14.7",
+  "version": "0.7.0",
+  "python": "3.14.6",
   "numpy": "2.5.4",
   "pillow": "13.0.0",
   "missing": null,
@@ -85,6 +85,7 @@ $ python pxw.py doctor
     "rotate",
     "scroll",
     "shift",
+    "site",
     "sparks",
     "spill"
   ]
@@ -99,8 +100,8 @@ Without numpy (this run used `python -S`, which hides installed packages) it say
 $ python pxw.py doctor
 {
   "ok": false,
-  "version": "0.6.2",
-  "python": "3.14.7",
+  "version": "0.7.0",
+  "python": "3.14.6",
   "numpy": null,
   "pillow": null,
   "missing": "No module named 'numpy'",
@@ -111,7 +112,7 @@ The version alone:
 
 ```console
 $ python pxw.py --version
-0.6.2
+0.7.0
 $ echo $?
 0
 ```
