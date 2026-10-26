@@ -1,8 +1,12 @@
-No issues had been filed when this page was written (2026-10-24). These questions come from the skills, the README and what the wiki's run showed.
+No issues had been filed when this page was last updated (2026-10-26). These questions come from the skills, the README and what the wiki's run showed.
 
 ## Is my image pixel art, or painted?
 
 Run `snap` alone first. A render with a grid gives a scale above 1 and a `native` size close to what you expected; a painted image gives scale 1 and no `coherence` field ([Making pixel art](Making-Pixel-Art#snap-find-the-grid)). The skills treat painted sprites as their own kind of art: do not snap or quantise them. The gates will not warn you: a painted gradient reduced to 8 colours passed every make gate ([Gates](Gates#artwrights-verdict)).
+
+## Why does `snap` find no grid in a render that 0.7.0 snapped?
+
+Since 0.8.0 `snap` needs enough colour edges to tell a grid from chance: at least 8 edge positions, and a coherence of at least 2.8 divided by their square root. A smooth render, a JPEG above all, has only a few strong edges, and 0.7.0 lined some of them up at scale 57 into a 13x13 mush ([Making pixel art](Making-Pixel-Art#too-few-edges-to-be-a-grid)). If the image really is pixel art at a known size, give `--scale` (and `--offset`), or `"snap": {"scale": S}` in a recipe.
 
 ## Why is `uniform_blocks` 0.0 on my render?
 
@@ -18,7 +22,7 @@ The background step runs by default and clears every border-connected pixel near
 
 ## Do I need artwright?
 
-No. Without it the `aw_pixel` gate says `skipped` and everything else runs. With it, use pixelwright 0.6.1 and artwright 0.4.1 or later together (0.7.0 and 0.4.2 are the newest): with 0.6.0 or artwright 0.4.0, sprites with a dark outline against transparency failed the verdict ([Gates](Gates#artwrights-verdict)).
+No. Without it the `aw_pixel` gate says `skipped` and everything else runs. With it, use pixelwright 0.6.1 and artwright 0.4.1 or later together (pixelwright 0.8.2 and artwright 0.7.0 are the newest; this wiki ran that pair): with 0.6.0 or artwright 0.4.0, sprites with a dark outline against transparency failed the verdict ([Gates](Gates#artwrights-verdict)).
 
 ## I asked for 8 colours and got 7
 

@@ -237,6 +237,22 @@ The full gate record for `use`, from `forge.gates.json`:
     "luma": 40
   },
   "noticeable": true,
+  "drawn_outside_silhouette": 8,
+  "flicker_pixels": 3,
+  "flicker_at": [
+    [
+      26,
+      0
+    ],
+    [
+      17,
+      1
+    ],
+    [
+      24,
+      3
+    ]
+  ],
   "pass": true,
   "frames": 10,
   "sheet": "out-anim/forge-use-10f.png",
@@ -247,7 +263,7 @@ The full gate record for `use`, from `forge.gates.json`:
 }
 ```
 
-[Gates](Gates#animation-gates) explains each field. `--only NAME` builds one animation. Two runs gave the same sheet byte for byte, since effects with randomness (sparks, puffs) are seeded:
+`drawn_outside_silhouette`, `flicker_pixels` and `flicker_at` are new in 0.8.0 and 0.8.1 and are reported only, unless a brief asks for more ([Gates](Gates#flicker-and-cadence)). [Gates](Gates#animation-gates) explains each field. `--only NAME` builds one animation. Two runs gave the same sheet byte for byte, since effects with randomness (sparks, puffs) are seeded:
 
 ```text
 out-use/forge-use-10f.png and out-again/forge-use-10f.png identical: True
@@ -267,6 +283,8 @@ The animation's name sets which frame must equal the still:
 
 ```text
   "noticeable": true,
+  "drawn_outside_silhouette": 0,
+  "flicker_pixels": 0,
   "loop_seam_changed": 32,
   "loop_seam_ok": true,
   "pass": true,
@@ -417,7 +435,7 @@ $ echo $?
 1
 ```
 
-The building site above is the default vocabulary. Since 0.7.0 a plan with `"vocabulary": "natural"` raises a timber-framed building on site instead, for a village house seen from above at an angle: stakes and string on its ground diamond, a stone footing, posts and wall plates, the wall timbers and then the infill rising course by course, the gable and rafters, the roof laid from eave to ridge, and a ladder, ending on the still. It runs as the `site` effect, whose colours are sampled from the still, so it adds none. The plan names a `roof` region (and optionally a `lumber` pile), the `groundBase` diamond's corners, `wallHeight` and the `eave` and `ridge` lines; the fields are in [the effects reference](https://github.com/m4bwav/pixelwright/blob/main/skills/pixelwright-animate/references/effects.md). It was not run for this wiki; the repository's tests build a 30-frame strip with it.
+The building site above is the default vocabulary. Since 0.7.0 a plan with `"vocabulary": "natural"` raises a timber-framed building on site instead, for a village house seen from above at an angle: stakes and string on its ground diamond, a stone footing, posts and wall plates, the wall timbers and then the infill rising course by course, the gable and rafters, the roof laid from eave to ridge, and a ladder, ending on the still. It runs as the `site` effect, whose colours are sampled from the still, so it adds none. The plan names a `roof` region (and optionally a `lumber` pile), the `groundBase` diamond's corners, `wallHeight` and the `eave` and `ridge` lines; the fields are in [the effects reference](https://github.com/m4bwav/pixelwright/blob/main/skills/pixelwright-animate/references/effects.md). Since 0.7.2 the site elements are clipped to the part of the finished building that explains them (string, footing and ladder inside the silhouette, posts and plates on the walls, rafters and laths on the roof), specks under 4 pixels are dropped, and a `site` animation fails its gates when any frame draws where the still is empty (`drawn_outside_silhouette` above 0); `"clip": false` draws the full lines as 0.7.0 did. The skill adds advice from later runs: trace the eave as a change of material at 8x and set aside buildings whose walls and roof are one material (0.7.1), trace the roof polygon on a grid rather than from a colour mask, and put loops shared by many copies out of step with a random hold on frame 0 (0.7.3); open-sided sheds take the ordinary natural plan (0.8.2). None of this was run for this wiki; the repository's tests build a 30-frame strip with it and check the clipping.
 
 ## The review page
 
@@ -489,4 +507,4 @@ The sheet's name carries the frame count, so an importer can slice it without a 
 
 ## Not run for this wiki
 
-The effects `glint`, `dust`, `brighten`, `shift`, `rotate`, `model_rotate`, `bend`, `bands`, `scroll`, `fill`, `arc`, `drone`, `cart`, `external` and `site`, and the PixelLab fallback. The repository's animation tests (44) use every effect; see [Development](Development).
+The effects `glint`, `dust`, `brighten`, `rotate`, `model_rotate` (and its `filter: box`, since 0.8.0), `bend`, `bands`, `scroll`, `fill`, `arc` (and its `perfect` option for clean one-pixel bolts, since 0.8.1), `drone`, `cart`, `external` and `site`, and the PixelLab fallback. `shift` ran only for the cadence report on [Gates](Gates#flicker-and-cadence). The repository's animation tests (50) use every effect; see [Development](Development).

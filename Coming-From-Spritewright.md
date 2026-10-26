@@ -18,7 +18,7 @@ The left column is from the CHANGELOG entry for 0.6.0. Briefs, plans, sheets and
 
 ```console
 $ python sw.py --version
-0.7.0
+0.8.2
 $ echo $?
 0
 ```
@@ -58,7 +58,7 @@ With only the old variable set, `doctor` through the shim still finds artwright:
 
 ## Byte-identical output
 
-The CHANGELOG says the animation effects are byte-identical to spritewright's: the frame builds of the animation tests hash the same before and after the move. That comparison was not repeated for this wiki, since spritewright was never released. What was checked: two runs of 0.6.2 give the same sheet, the shim gives the same sheet as `pxw.py`, and Windows and Linux runs printed the same reports.
+The CHANGELOG says the animation effects are byte-identical to spritewright's: the frame builds of the animation tests hash the same before and after the move. That comparison was not repeated for this wiki, since spritewright was never released. What was checked: two runs of 0.8.2 give the same sheet, the shim gives the same sheet as `pxw.py`, and Windows and Linux runs printed the same reports.
 
 ## Moving over in Claude Code
 

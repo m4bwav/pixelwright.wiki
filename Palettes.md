@@ -295,7 +295,9 @@ Error diffusion is not offered; the make skill says it reads as noise on sprites
 ```console
 $ python pxw.py palette cleared.png x.png --palette pico-8 --dither floyd
 usage: pxw.py palette [-h] [--palette PALETTE] [--colours COLOURS]
-                      [--dither {bayer2,bayer4,bayer8}] [--gpl GPL]
+                      [--dither {bayer2,bayer4,bayer8}]
+                      [--dither-space {srgb,linear}] [--max-step MAX_STEP]
+                      [--gpl GPL]
                       input out
 pxw.py palette: error: argument --dither: invalid choice: 'floyd' (choose from 'bayer2', 'bayer4', 'bayer8')
 $ echo $?
@@ -303,6 +305,83 @@ $ echo $?
 ```
 
 On Linux, Python 3.14.4 printed the choices without quotes: `(choose from bayer2, bayer4, bayer8)`.
+
+### Linear light and a contrast cap
+
+Since 0.8.0 two options change how the dither picks colours. Both are off by default, and the default output is the same as in 0.7.0:
+
+- `--dither-space linear` (in a recipe, `"dither": {"pattern": "bayer4", "space": "linear"}`) chooses between each pixel's two nearest colours in the share that keeps its light. The default, `srgb`, adds the Bayer offset in sRGB, which brightens.
+- `--max-step L` (`"max_step": L`) leaves a pixel undithered where its two nearest colours differ by more than L in OKLab lightness, so the dither only joins neighbouring steps of a ramp.
+
+A flat 128 grey on black and white shows the difference:
+
+```text
+grey.png: 16x16, every pixel 128,128,128; bw.hex: 000000 and ffffff
+```
+
+```console
+$ python pxw.py palette grey.png grey-srgb.png --palette bw.hex --dither bayer4
+{
+  "ok": true,
+  "out": "grey-srgb.png",
+  "palette": [
+    "000000",
+    "ffffff"
+  ],
+  "used": 2,
+  "before": 1
+}
+$ echo $?
+0
+```
+
+```text
+grey-srgb.png: 192 of 256 pixels white (75.0%)
+```
+
+```console
+$ python pxw.py palette grey.png grey-linear.png --palette bw.hex --dither bayer4 --dither-space linear
+{
+  "ok": true,
+  "out": "grey-linear.png",
+  "palette": [
+    "000000",
+    "ffffff"
+  ],
+  "used": 2,
+  "before": 1
+}
+$ echo $?
+0
+```
+
+```text
+grey-linear.png: 48 of 256 pixels white (18.8%)
+```
+
+Grey 128 is about 22% of white's light in linear terms; the 4x4 Bayer cell has 16 levels, and the linear run came out at 3 of 16. The skill's recipe reference gives the same pair of numbers: 75% white in sRGB, about 22% in linear.
+
+Black and white are far apart, so with `--max-step 0.12` nothing is dithered and every pixel takes its nearest colour:
+
+```console
+$ python pxw.py palette grey.png grey-capped.png --palette bw.hex --dither bayer4 --dither-space linear --max-step 0.12
+{
+  "ok": true,
+  "out": "grey-capped.png",
+  "palette": [
+    "000000",
+    "ffffff"
+  ],
+  "used": 1,
+  "before": 1
+}
+$ echo $?
+0
+```
+
+```text
+grey-capped.png: 256 of 256 pixels white (100.0%)
+```
 
 ## Choosing
 

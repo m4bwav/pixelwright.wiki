@@ -38,7 +38,7 @@ $ echo $?
 
 ## artwright's verdict
 
-With artwright installed, `make` runs `aw.py pixel` on the sprite and keeps `clean_pixel_art`, `problems`, `near_duplicate_colour_pairs` and `orphans`. With pixelwright 0.6.1 or later and artwright 0.4.1 or later the [Home](Home) sprite passes (this run: 0.6.2 and 0.4.2):
+With artwright installed, `make` runs `aw.py pixel` on the sprite and keeps `clean_pixel_art`, `problems`, `near_duplicate_colour_pairs` and `orphans`. With pixelwright 0.6.1 or later and artwright 0.4.1 or later the [Home](Home) sprite passes (this run: 0.8.2 and 0.7.0; 0.7.0 and 0.4.2 printed the same):
 
 ```text
     "aw_pixel": {
@@ -125,6 +125,8 @@ $ echo $?
 | `new_colours` | 0 colours appear that are not the still's, `extraColours` or a track's declared colours |
 | `noticeable` | the peak share of changed pixels is at least 8%, or the peak brightness change in the `focal` region is at least 40 |
 | `loop_seam_ok` | loops only: the last-to-first jump changes no more pixels than the largest step inside |
+| `drawn_outside_silhouette` | since 0.7.2: the most pixels any frame draws where the still is transparent. It fails only an animation with a `site` track, which must keep it at 0; for others it is a number |
+| `flicker_pixels` | since 0.8.1: lone pixels that turn on and back off (or the reverse) over three frames with no changed neighbour; `flicker_at` lists up to 8 as `[x, y]`. It fails only when the animation sets `max_flicker_pixels` and the count is above it |
 | `pass` | all of the above |
 
 `changed_share_per_frame` and `focal_mean_abs_luma_delta` are the per-frame numbers behind `noticeable`; `noticeable_thresholds` can be changed per brief or per animation (`"noticeable": {"share": 0.08, "luma": 40}`). `aw_pixel_frames` is artwright's frame check (`aw.py pixel --frames`), or `skipped`; it does not count toward `pass`.
@@ -225,6 +227,22 @@ A smoke loop from the chimney that is too faint and does not close:
     "luma": 40
   },
   "noticeable": false,
+  "drawn_outside_silhouette": 15,
+  "flicker_pixels": 3,
+  "flicker_at": [
+    [
+      26,
+      1
+    ],
+    [
+      25,
+      2
+    ],
+    [
+      22,
+      3
+    ]
+  ],
   "loop_seam_changed": 17,
   "loop_seam_ok": false,
   "pass": false,
@@ -246,6 +264,119 @@ $ python pxw.py frames brief-odd.json out-odd
 $ echo $?
 1
 ```
+
+## Flicker and cadence
+
+Two reports came with 0.8.1. Neither fails an animation by default, and neither changes a sheet.
+
+`flicker_pixels` counts single pixels that blink in for one frame, the thing the timing reference warns about at game size. On the forge's `use` animation it found 3, all in the sky, where the sparks fly; the forge passed. With `"max_flicker_pixels": 0` in the animation, the same tracks fail:
+
+<!-- outputs: check -->
+```json
+{"use": {"frames": 10, "focal": "fire", "fps": 12, "max_flicker_pixels": 0, "tracks": [
+  {"effect": "pulse", "region": "fire", "hot": [255, 250, 220],
+   "curve": [0, 0.5, 1, 1, 0.8, 0.6, 0.4, 0.2, 0.1, 0]},
+  {"effect": "sparks", "region": "sky", "source": [19, 3, 24, 4], "bornFrames": [1, 2, 3],
+   "colours": [[255, 250, 220], [255, 150, 40], [200, 70, 20]]}]}}
+```
+
+```console
+$ python pxw.py frames brief-flicker.json out-flicker
+{
+  "ok": false,
+  "id": "forge",
+  "gates": "out-flicker/forge.gates.json",
+  "animations": {
+    "use": {
+      "pass": false,
+      "frames": 10,
+      "rest_frame_identical": true,
+      "changed_outside_mask": 0,
+      "new_colours": 0,
+      "noticeable": true,
+      "sheet": "out-flicker/forge-use-10f.png"
+    }
+  }
+}
+$ echo $?
+1
+```
+
+From the gates file:
+
+```json
+{
+  "flicker_pixels": 3,
+  "flicker_at": [
+    [
+      26,
+      0
+    ],
+    [
+      17,
+      1
+    ],
+    [
+      24,
+      3
+    ]
+  ],
+  "pass": false
+}
+```
+
+Sparks are meant to move, and the source says pixels that move on do not count. A spark that jumps more than one pixel a frame leaves no changed neighbour behind, though, so it is counted. Set a cap on animations without sparks, or leave room for them.
+
+`cadence_uneven` appears when a `scroll` or `shift` track with an even curve moves in whole-pixel steps of different sizes, which judders. 8 pixels over 6 frames:
+
+<!-- outputs: check -->
+```json
+{"slide": {"frames": 6, "focal": "fire", "tracks": [
+  {"effect": "shift", "part": "fire", "region": "front", "by": [8, 0], "curve": [0, 0.2, 0.4, 0.6, 0.8, 1]}]}}
+```
+
+```console
+$ python pxw.py frames brief-cadence.json out-cadence
+{
+  "ok": true,
+  "id": "forge",
+  "gates": "out-cadence/forge.gates.json",
+  "animations": {
+    "slide": {
+      "pass": true,
+      "frames": 6,
+      "rest_frame_identical": true,
+      "changed_outside_mask": 0,
+      "new_colours": 0,
+      "noticeable": true,
+      "sheet": "out-cadence/forge-slide-6f.png"
+    }
+  }
+}
+$ echo $?
+0
+```
+
+```json
+{
+  "cadence_uneven": [
+    {
+      "track": 0,
+      "effect": "shift",
+      "steps": [
+        2,
+        1,
+        2,
+        1,
+        2
+      ]
+    }
+  ],
+  "pass": true
+}
+```
+
+The steps are 2, 1, 2, 1, 2 pixels. The timing reference's advice is to pick a frame count that divides the distance or the period. The report does not touch `pass`.
 
 ## A check in CI
 

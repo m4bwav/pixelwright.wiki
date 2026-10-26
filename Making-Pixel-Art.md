@@ -40,7 +40,7 @@ $ echo $?
 
 - `scale` is the block size and `offset` where the first block starts. The true values were 6 and 4.
 - `native` is the grid in blocks: 22x22, the 20 sprite blocks plus the ground around them.
-- `coherence` is how well the column and row edges line up with that grid, from 0 to 1. Under 0.5 counts as no grid.
+- `coherence` is how well the column and row edges line up with that grid, from 0 to 1. Under 0.5 counts as no grid. Since 0.8.0 so do too few edges for the coherence to mean anything ([below](#too-few-edges-to-be-a-grid)).
 - `uniform_blocks` is the share of blocks whose inner 60% holds one colour. On this render it is 0.0, since the noise gives every block several colours; each block still takes its most common colour. On a clean upscale it is 1.0, as on the fractional one below.
 - `detected` is true when the scale was found, false when you gave it.
 
@@ -100,6 +100,73 @@ $ echo $?
 0
 ```
 
+### Too few edges to be a grid
+
+A few colour edges always line up with some period by chance. Since 0.8.0 `snap` asks for enough edges first: fewer than 8 edge positions, or a best coherence under 0.5 or under 2.8 divided by the square root of the edge count, means no grid. (The skill's recipe reference says random edges reach about 2.6 divided by that root one time in 20.) One axis with no grid takes the other axis's scale only when that axis rests on 16 or more edges.
+
+The input here is the one the repository's test uses: random colours resized 8x with bicubic filtering, blurred and saved as a JPEG at quality 55, so it has no pixel grid at all:
+
+```text
+smooth.jpg: 768x768 JPEG, quality 55: random colours resized 8x bicubic and blurred
+```
+
+```console
+$ python pxw.py snap smooth.jpg smooth-snapped.png
+{
+  "ok": true,
+  "out": "smooth-snapped.png",
+  "scale": [
+    1,
+    1
+  ],
+  "offset": [
+    0,
+    0
+  ],
+  "native": [
+    768,
+    768
+  ],
+  "uniform_blocks": 1.0,
+  "detected": true
+}
+$ echo $?
+0
+```
+
+0.7.0 snapped the same file at scale 57 into a 13x13 image, with coherence 1.0 across and 0.0 down:
+
+<!-- snippets: skip (the same command, run with the 0.7.0 release) -->
+```console
+$ python pxw.py snap smooth.jpg smooth-old.png
+{
+  "ok": true,
+  "out": "smooth-old.png",
+  "scale": [
+    57.0,
+    57.0
+  ],
+  "offset": [
+    26.0,
+    26.0
+  ],
+  "native": [
+    13,
+    13
+  ],
+  "uniform_blocks": 0.0,
+  "detected": true,
+  "coherence": [
+    1.0,
+    0.0
+  ]
+}
+$ echo $?
+0
+```
+
+This is the one change to default output in 0.8.2. The changelog says 304 real renders came out at the same scale as before.
+
 Forcing the scale and offset (`--scale` is a number, `--offset` is `X,Y`) skips detection:
 
 ```console
@@ -144,7 +211,8 @@ $ python pxw.py bg snapped.png cleared.png
     242,
     236
   ],
-  "cleared": 252
+  "cleared": 252,
+  "enclosed_cleared": 0
 }
 $ echo $?
 0
@@ -165,6 +233,56 @@ $ echo $?
 0
 ```
 
+`enclosed_cleared` (since 0.8.0) counts the pixels cleared by `--holes`, below; it is 0 without it.
+
+### Enclosed holes
+
+The flood fill starts at the border, so ground colour inside a ring, a handle or the gap between an arm and the body stays. `--holes N` (in a recipe, `"background": {"holes": N}`) also clears enclosed patches of the ground colour of N pixels or more. It is off by default, since a window that shows the sky may be meant. The input is a blue square with an 8x8 hole on a magenta ground:
+
+```text
+ring.png: 32x32, a 16x16 blue square with an 8x8 hole of the magenta ground in it, and one magenta pixel at 9,9
+```
+
+```console
+$ python pxw.py bg ring.png ring-bg.png
+{
+  "ok": true,
+  "out": "ring-bg.png",
+  "colour": [
+    255,
+    0,
+    255
+  ],
+  "cleared": 768,
+  "enclosed_cleared": 0
+}
+$ echo $?
+0
+```
+
+```console
+$ python pxw.py bg ring.png ring-holes.png --holes 4
+{
+  "ok": true,
+  "out": "ring-holes.png",
+  "colour": [
+    255,
+    0,
+    255
+  ],
+  "cleared": 832,
+  "enclosed_cleared": 64
+}
+$ echo $?
+0
+```
+
+The 64 pixels of the hole went; the single magenta pixel, smaller than 4, stayed:
+
+```text
+ring-bg.png: hole alpha 255, pixel 9,9 alpha 255; ring-holes.png: hole alpha 0, pixel 9,9 alpha 255
+```
+
 The automatic background step runs inside `make` on every input unless the recipe says `"background": "none"`. On the painted gradient, with no flat ground, it cleared 4,030 of 12,288 pixels:
 
 <!-- outputs: check -->
@@ -179,7 +297,8 @@ The automatic background step runs inside `make` on every input unless the recip
         178,
         198
       ],
-      "cleared": 4030
+      "cleared": 4030,
+      "enclosed_cleared": 0
 ```
 
 ## Palette
@@ -234,6 +353,191 @@ $ echo $?
 ```
 
 On the command line the outline shades come from the image's own colours; inside `make` they come from the recipe's palette, or from the image's colours when the recipe has none.
+
+### Pixel-perfect corners
+
+`--corners` (since 0.8.0; in a recipe, `"clean": {"corners": true}`, or an `"R,G,B"` colour, run after the outline) removes the extra pixel of each stair step in a one-pixel line of the darkest colour. Each removed pixel takes the colour on its outer diagonal, so the line stays joined corner to corner and its ends stay. A diagonal drawn two pixels a row:
+
+```text
+stairs.png: 14x10, a diagonal of 12 pixels, two a row, each row one to the right
+```
+
+```console
+$ python pxw.py clean stairs.png stairs-clean.png --corners
+{
+  "ok": true,
+  "out": "stairs-clean.png",
+  "colours": 1,
+  "corners_fixed": 5
+}
+$ echo $?
+0
+```
+
+```text
+row 0: #.......
+row 1: .#......
+row 2: ..#.....
+row 3: ...#....
+row 4: ....#...
+row 5: .....##.
+```
+
+Real corners, where two arms meet at a right angle, stay. The chest's outline box has four, and nothing changed:
+
+```console
+$ python pxw.py clean chest.png chest-corners.png --corners
+{
+  "ok": true,
+  "out": "chest-corners.png",
+  "colours": 5,
+  "corners_fixed": 0
+}
+$ echo $?
+0
+```
+
+## Swap: recolour a finished sprite
+
+`swap` (since 0.8.0) replaces colours exactly on the opaque pixels of one PNG, or of every PNG in a folder (a sheet's frames), from a JSON map or by position between two palette files. The skill names enemy tiers, team colours and night tiles as its uses. A night version of the chest:
+
+```json
+{"281824": "141428", "a46422": "523a3c", "c83438": "642848", "f8f0e2": "a8b0c8", "78401e": "3c2830"}
+```
+
+```console
+$ python pxw.py swap chest.png chest-night.png --map night.json
+{
+  "ok": true,
+  "out": [
+    "chest-night.png"
+  ],
+  "mapped": 5,
+  "unmapped": [],
+  "note": null
+}
+$ echo $?
+0
+```
+
+A map that leaves out a colour the sprite uses still writes the file, exits 1 and lists the colours it left alone:
+
+```json
+{"281824": "141428", "a46422": "523a3c"}
+```
+
+```console
+$ python pxw.py swap chest.png chest-part.png --map night-part.json
+{
+  "ok": false,
+  "out": [
+    "chest-part.png"
+  ],
+  "mapped": 2,
+  "unmapped": [
+    "78401e",
+    "c83438",
+    "f8f0e2"
+  ],
+  "note": null
+}
+$ echo $?
+1
+```
+
+By palette files, the first colour of `--from` becomes the first of `--to`, and so on in file order:
+
+```text
+281824
+a46422
+c83438
+f8f0e2
+78401e
+```
+
+```text
+201428
+7a4a30
+9a2c40
+d8c8c0
+5a3424
+```
+
+```console
+$ python pxw.py swap chest.png chest-dusk.png --from day.hex --to dusk.hex
+{
+  "ok": true,
+  "out": [
+    "chest-dusk.png"
+  ],
+  "mapped": 5,
+  "unmapped": [],
+  "note": null
+}
+$ echo $?
+0
+```
+
+A folder in, a folder out:
+
+```console
+$ python pxw.py swap chests night-chests --map night.json
+{
+  "ok": true,
+  "out": [
+    "night-chests/f00.png",
+    "night-chests/f01.png"
+  ],
+  "mapped": 5,
+  "unmapped": [],
+  "note": null
+}
+$ echo $?
+0
+```
+
+Two colours mapped to one print a `note` that those parts merge (from the source; not run).
+
+## Fog: a far-layer variant
+
+A recipe's `fog` (since 0.8.0) blends the image toward an air colour before the palette step, which then locks the colours again. The skill's recipe reference suggests about 0.4 for a middle layer and 0.8 for the far one:
+
+<!-- outputs: check -->
+```json
+{"id": "mushroom-mid", "input": "render.png", "palette": 8,
+ "fog": {"colour": "194,195,199", "amount": 0.4}, "crop": {"pad": 1, "size": "32x32"}}
+```
+
+```text
+    "fog": {
+      "colour": "194,195,199",
+      "amount": 0.4
+    },
+```
+
+With PICO-8 and 0.8, every fogged colour landed on the same PICO-8 colour, and the whole mushroom came out as one flat shape:
+
+<!-- outputs: check -->
+```json
+{"id": "mushroom-far", "input": "render.png", "palette": "pico-8",
+ "fog": {"colour": "194,195,199", "amount": 0.8}, "crop": {"pad": 1, "size": "32x32"}}
+```
+
+```text
+    "palette": {
+      "colours": 16,
+      "used": 1,
+      "dither": null
+    },
+```
+
+The spread of brightness over the opaque pixels, for the plain sprite from [Home](Home) and the two fogged ones:
+
+```text
+luminance spread (standard deviation over opaque pixels): out/mushroom.png 70.3 (7 colours), out-fog/mushroom-mid.png 42.1 (6 colours), out-fog-far/mushroom-far.png 0.0 (1 colours)
+```
+
+With a fixed palette, check how many colours a fogged sprite keeps before you use it.
 
 ## Crop
 
@@ -424,7 +728,8 @@ $ python pxw.py make recipe-full.json out-full
         242,
         236
       ],
-      "cleared": 252
+      "cleared": 252,
+      "enclosed_cleared": 0
     },
     "palette": {
       "colours": 7,

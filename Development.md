@@ -2,16 +2,16 @@ The repository is a Claude Code plugin: `.claude-plugin/` (the plugin and market
 
 ## Tests
 
-Three scripts, all offline, with their fixtures drawn in code. Run from the repository root; on the installed 0.7.0 copy (numpy 2.5.4, Pillow 13.0.0):
+Three scripts, all offline, with their fixtures drawn in code. Run from the repository root; on the installed 0.8.2 copy (numpy 2.5.4, Pillow 13.0.0):
 
 ```console
 $ python tests/test_pxw.py
-Ran 44 tests in <s>s
+Ran 50 tests in <s>s
 OK (skipped=4)
 $ echo $?
 0
 $ python tests/test_make.py
-Ran 27 tests in <s>s
+Ran 36 tests in <s>s
 OK
 $ echo $?
 0
@@ -36,7 +36,7 @@ The 4 skipped animation tests are the `model_rotate` ones: the test file skips t
 | macos-latest | 3.9, 3.14 |
 | windows-latest | 3.9, 3.14 |
 
-Ubuntu with 3.9 runs on `ubuntu-24.04` rather than `ubuntu-latest`. The run on the 0.7.0 release commit, `a3f02f5`, passed.
+Ubuntu with 3.9 runs on `ubuntu-24.04` rather than `ubuntu-latest`. The run on the 0.8.2 release commit, `18e320c`, passed.
 
 ## Rules from AGENTS.md
 
@@ -49,14 +49,14 @@ Ubuntu with 3.9 runs on `ubuntu-24.04` rather than `ubuntu-latest`. The run on t
 
 ## Evergreen files
 
-The plugin is maintained as an evergreen unit: `RESEARCH.md` (sources), `CHANGELOG.md` (every change with its reason), `LEARNINGS.md`, `TESTS.md`, `evals/evals.json`, `MAINTENANCE.md` and `evergreen.json` (the refresh schedule). The repository's log says the make eval cases are written but have not yet run in an A/B pass.
+The plugin is maintained as an evergreen unit: `RESEARCH.md` (sources), `CHANGELOG.md` (every change with its reason), `LEARNINGS.md`, `TESTS.md`, `evals/evals.json`, `MAINTENANCE.md` and `evergreen.json` (the refresh schedule). The make eval cases ran in two A/B passes on 2026-10-24 (TESTS.md, T-20261024-2 and T-20261024-3): on synthetic fixtures the skill bought speed, not correctness, and the owner then closed the search for a case the baseline fails (T-20261024-4).
 
 ## This wiki's checks
 
 The program that printed every output on these pages is `ai-docs/notes/2026-10-24-wiki-verify.py`, with its saved output beside it. It draws its pictures in code, installs the plugin with `claude plugin install` into a throwaway configuration folder (or takes `--plugin` with an installed copy), and runs each page's command. For the next release, run it again and compare:
 
 ```sh
-python ai-docs/notes/2026-10-24-wiki-verify.py --install --aw <artwright aw.py> --port 8799 > new.out.txt
+python ai-docs/notes/2026-10-24-wiki-verify.py --install --old <extracted older release> --aw <artwright aw.py> --port 8799 > new.out.txt
 ```
 
 How the wiki was made and how to update it: `ai-docs/notes/2026-10-24-github-wiki.md`.

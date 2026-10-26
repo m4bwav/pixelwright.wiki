@@ -12,6 +12,7 @@ Using it
 
 The releases
 
+- [Versions and upgrading](Versions-And-Upgrading)
 - [Coming from spritewright](Coming-From-Spritewright)
 
 Contributing
@@ -22,4 +23,4 @@ Elsewhere
 
 - [README](https://github.com/m4bwav/pixelwright#readme)
 - [CHANGELOG](https://github.com/m4bwav/pixelwright/blob/main/CHANGELOG.md)
-- [Release v0.7.0](https://github.com/m4bwav/pixelwright/releases/tag/v0.7.0)
+- [Release v0.8.2](https://github.com/m4bwav/pixelwright/releases/tag/v0.8.2)

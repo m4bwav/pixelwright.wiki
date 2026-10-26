@@ -20,7 +20,7 @@ $ echo $?
 0
 ```
 
-The plugin lands in Claude Code's plugin cache, under `plugins/cache/pixelwright/pixelwright/0.7.0/` in the configuration folder (`~/.claude` unless `CLAUDE_CONFIG_DIR` says otherwise). That copy held the same files as the tag `v0.7.0`. The release has no zip or other asset; the tag is the release.
+The plugin lands in Claude Code's plugin cache, under `plugins/cache/pixelwright/pixelwright/0.8.2/` in the configuration folder (`~/.claude` unless `CLAUDE_CONFIG_DIR` says otherwise). That copy held the same files as the tag `v0.8.2`. The release has no zip or other asset; the tag is the release.
 
 Other agents (Copilot, Codex, Cursor, Gemini CLI): the README says to point them at the `skills/` folder of a clone. That route was not tested for this wiki.
 
@@ -36,14 +36,14 @@ The wiki's examples ran on three set-ups, with the same output:
 
 | System | Python | numpy | Pillow |
 |---|---|---|---|
-| Windows 11 | 3.14.7 | 2.5.4 | 13.0.0 (the newest on 2026-10-24) |
+| Windows 11 | 3.14.7 | 2.5.4 | 13.0.0 (the newest on 2026-10-26) |
 | Windows 11 | 3.9.25 | 2.0.2 | 11.3.0 (the newest for Python 3.9) |
 | Ubuntu on WSL | 3.14.4 | 2.5.4 | 13.0.0 |
 
 On Python 3.9 with Pillow 11.3.0, every command that writes an image also prints a `DeprecationWarning` on stderr. The JSON on stdout is the same as on the newer set-ups. From `snap`:
 
 ```text
-<plugin>\skills\pixelwright\scripts\pxw.py:1994: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)
+<plugin>\skills\pixelwright\scripts\pxw.py:2097: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)
   Image.fromarray(a.astype(np.uint8), "RGBA").save(path)
 ```
 
@@ -59,8 +59,8 @@ macOS was not run for this wiki; the repository's CI runs the tests on macOS wit
 $ python pxw.py doctor
 {
   "ok": true,
-  "version": "0.7.0",
-  "python": "3.14.6",
+  "version": "0.8.2",
+  "python": "3.14.7",
   "numpy": "2.5.4",
   "pillow": "13.0.0",
   "missing": null,
@@ -100,8 +100,8 @@ Without numpy (this run used `python -S`, which hides installed packages) it say
 $ python pxw.py doctor
 {
   "ok": false,
-  "version": "0.7.0",
-  "python": "3.14.6",
+  "version": "0.8.2",
+  "python": "3.14.7",
   "numpy": null,
   "pillow": null,
   "missing": "No module named 'numpy'",
@@ -112,7 +112,7 @@ The version alone:
 
 ```console
 $ python pxw.py --version
-0.7.0
+0.8.2
 $ echo $?
 0
 ```
@@ -126,7 +126,7 @@ $ echo $?
 3. the most recently modified `artwright/scripts/aw.py` under `plugins` in the folder `CLAUDE_CONFIG_DIR` names (since 0.6.2);
 4. the same under `~/.claude/plugins`.
 
-With `PIXELWRIGHT_AW` pointing at artwright 0.4.2's `aw.py` (tag `v0.4.2`, released 2026-10-24):
+With `PIXELWRIGHT_AW` pointing at artwright 0.7.0's `aw.py` (tag `v0.7.0`; 0.4.2 printed the same in every case on these pages):
 
 ```text
   "missing": null,
