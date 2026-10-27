@@ -38,7 +38,7 @@ $ echo $?
 
 ## artwright's verdict
 
-With artwright installed, `make` runs `aw.py pixel` on the sprite and keeps `clean_pixel_art`, `problems`, `near_duplicate_colour_pairs` and `orphans`. With pixelwright 0.6.1 or later and artwright 0.4.1 or later the [Home](Home) sprite passes (this run: 0.8.2 and 0.7.0; 0.7.0 and 0.4.2 printed the same):
+With artwright installed, `make` runs `aw.py pixel` on the sprite and keeps `clean_pixel_art`, `problems`, `near_duplicate_colour_pairs` and `orphans`. With pixelwright 0.6.1 or later and artwright 0.4.1 or later the [Home](Home) sprite passes (this run: 0.8.4 and 0.7.0; earlier runs with pixelwright 0.7.0 and artwright 0.4.2 printed the same):
 
 ```text
     "aw_pixel": {
@@ -126,7 +126,7 @@ $ echo $?
 | `noticeable` | the peak share of changed pixels is at least 8%, or the peak brightness change in the `focal` region is at least 40 |
 | `loop_seam_ok` | loops only: the last-to-first jump changes no more pixels than the largest step inside |
 | `drawn_outside_silhouette` | since 0.7.2: the most pixels any frame draws where the still is transparent. It fails only an animation with a `site` track, which must keep it at 0; for others it is a number |
-| `flicker_pixels` | since 0.8.1: lone pixels that turn on and back off (or the reverse) over three frames with no changed neighbour; `flicker_at` lists up to 8 as `[x, y]`. It fails only when the animation sets `max_flicker_pixels` and the count is above it |
+| `flicker_pixels` | since 0.8.1: unique locations where lone pixels turn on and back off (or the reverse) over three frames with no changed neighbour; since 0.8.4, matched travelling pixels are excluded. It fails only when the animation sets `max_flicker_pixels` and the count is above it |
 | `pass` | all of the above |
 
 `changed_share_per_frame` and `focal_mean_abs_luma_delta` are the per-frame numbers behind `noticeable`; `noticeable_thresholds` can be changed per brief or per animation (`"noticeable": {"share": 0.08, "luma": 40}`). `aw_pixel_frames` is artwright's frame check (`aw.py pixel --frames`), or `skipped`; it does not count toward `pass`.
@@ -269,7 +269,9 @@ $ echo $?
 
 Two reports came with 0.8.1. Neither fails an animation by default, and neither changes a sheet.
 
-`flicker_pixels` counts single pixels that blink in for one frame, the thing the timing reference warns about at game size. On the forge's `use` animation it found 3, all in the sky, where the sparks fly; the forge passed. With `"max_flicker_pixels": 0` in the animation, the same tracks fail:
+`flicker_at` is present only when `flicker_pixels` is nonzero. It samples up to 8 unique `[x, y]` pairs in row order, top to bottom then left to right. There is no frame index: a location can blink in more than one three-frame window, and is counted once. Inspect the frames to find the blink. Loops include the last-to-first seam.
+
+`flicker_pixels` counts single pixels that blink in for one frame, the thing the timing reference warns about at game size. On the forge's `use` animation it still found 3 in the 0.8.4 archive run, all in the sky, where the sparks fly; the forge passed. The motion heuristic does not match these locations. With `"max_flicker_pixels": 0` in the animation, the same tracks still fail:
 
 <!-- outputs: check -->
 ```json
@@ -325,7 +327,9 @@ From the gates file:
 }
 ```
 
-Sparks are meant to move, and the source says pixels that move on do not count. A spark that jumps more than one pixel a frame leaves no changed neighbour behind, though, so it is counted. Set a cap on animations without sparks, or leave room for them.
+In 0.8.1 to 0.8.3, a spark jumping more than one pixel per frame could be counted because it left no changed neighbour. Since 0.8.4 the gate matches incoming and outgoing motion steps over three frames, allowing a 1 px difference for rounding or acceleration. Over transparent sky it matches alpha, so the spark may change colour; over opaque art it matches RGBA.
+
+This is a motion heuristic, not particle tracking. Births, deaths, sharp turns and other unmatched motion may still count. Review an animation before setting its cap, and leave room for intentional blinks.
 
 `cadence_uneven` appears when a `scroll` or `shift` track with an even curve moves in whole-pixel steps of different sizes, which judders. 8 pixels over 6 frames:
 

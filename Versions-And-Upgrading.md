@@ -10,6 +10,8 @@ Every release is a tag with a GitHub release and no files attached; `claude plug
 | `v0.6.3` | 2026-10-25 | review page items `display: full` and `kind: info` |
 | `v0.7.0` | 2026-10-25 | natural construction: `assemble` plan `"vocabulary": "natural"`, effect `site` |
 | `v0.8.2` | 2026-10-26 | the versions below |
+| `v0.8.3` | 2026-10-26 | natural plans can lay whole log courses and plank roofs board by board; plans without the new fields are unchanged |
+| `v0.8.4` | 2026-10-26 | flicker motion matching; `flicker_at` format and fog caveats; image output unchanged |
 
 What 0.8.2 holds, from the CHANGELOG:
 
@@ -33,6 +35,18 @@ The wiki's program ran every case on these pages with 0.8.2, and the smooth-rend
 - **The same.** Every sprite, sheet and number on these pages other than those fields and versions, and the three pictures on [Home](Home), [Making pixel art](Making-Pixel-Art) and [Animating a sprite](Animating-A-Sprite) (byte for byte). The CHANGELOG says the same of default outputs on random images for every dither pattern, and that sheets and frames from 0.8.1 match 0.8.0.
 
 `site` animations built with 0.7.0 draw fewer construction lines in 0.8.2 and can now fail on `drawn_outside_silhouette`; that was not run for this wiki (no `site` case). Add `"clip": false` to the track to keep the 0.7.0 frames.
+
+## Upgrading from 0.8.2 to 0.8.3
+
+Natural construction plans can set `"walls": "logs"` with a `course` size in pixels, and `"roofOrder": "boards"` with a `board` size. Whole log courses grow from the front corner out; roof boards are laid side by side from the front rake, each whole from eave to ridge. Plans without these fields are unchanged. This comes from the source and CHANGELOG; the wiki's examples do not use the options.
+
+## Upgrading from 0.8.3 to 0.8.4
+
+The flicker gate now matches a travelling pixel through three frames even when its step exceeds 1 px. Incoming and outgoing steps may differ by 1 px. Over transparent sky the match uses alpha so a spark may change colour; over opaque art it uses RGBA. `flicker_pixels` and its `flicker_at` sample may shrink. An animation capped with `max_flicker_pixels` may now pass without changing a pixel in the sheet.
+
+`flicker_at` keeps the same format: up to 8 unique `[x, y]` pairs in row order, with no frame index. The docs now say this explicitly. Motion matching is a heuristic; unmatched motion and intentional blinks can still count.
+
+Fog output is unchanged. The recipe now warns that a high amount with a sparse palette can reduce every opaque pixel to one colour while the gates still pass. Inspect the result, lower the amount or choose a palette with more steps near the air colour.
 
 ## Upgrading in Claude Code
 

@@ -2,16 +2,16 @@ The repository is a Claude Code plugin: `.claude-plugin/` (the plugin and market
 
 ## Tests
 
-Three scripts, all offline, with their fixtures drawn in code. Run from the repository root; on the installed 0.8.2 copy (numpy 2.5.4, Pillow 13.0.0):
+Three scripts, all offline, with their fixtures drawn in code. Run from the repository root; on the released 0.8.4 tag archive (Python 3.14.6, numpy 2.5.2, Pillow 12.3.0):
 
 ```console
 $ python tests/test_pxw.py
-Ran 50 tests in <s>s
-OK (skipped=4)
+Ran 55 tests in <s>s
+OK
 $ echo $?
 0
 $ python tests/test_make.py
-Ran 36 tests in <s>s
+Ran 37 tests in <s>s
 OK
 $ echo $?
 0
@@ -21,7 +21,7 @@ $ echo $?
 0
 ```
 
-The 4 skipped animation tests are the `model_rotate` ones: the test file skips them when `tifffile` is not installed (`python -m pip install tifffile`). CI installs only numpy and Pillow, so CI skips them too.
+Four animation tests cover `model_rotate`: the test file skips them when `tifffile` is not installed (`python -m pip install tifffile`). The 0.8.4 run above skipped none. CI installs only numpy and Pillow, so CI skips those four tests.
 
 `check_skills.py` checks the manifest version against `VERSION` in `pxw.py`, and each skill's front matter, description (at most 1,024 characters) and length (at most 200 lines). It follows relative links in every markdown file and checks LF line endings. It fails on any committed image except `.github/images/banner.jpg`, and on a home-folder path, a key, AI attribution or a name from the untracked `.private-names.txt` in any file.
 
@@ -37,6 +37,8 @@ The 4 skipped animation tests are the `model_rotate` ones: the test file skips t
 | windows-latest | 3.9, 3.14 |
 
 Ubuntu with 3.9 runs on `ubuntu-24.04` rather than `ubuntu-latest`. The run on the 0.8.2 release commit, `18e320c`, passed.
+
+The 0.8.4 fix merged in [PR #17](https://github.com/m4bwav/pixelwright/pull/17), merge commit `f3b448ed`, and is published as [v0.8.4](https://github.com/m4bwav/pixelwright/releases/tag/v0.8.4). The archive verification ran the three scripts shown above.
 
 ## Rules from AGENTS.md
 

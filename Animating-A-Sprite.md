@@ -263,7 +263,7 @@ The full gate record for `use`, from `forge.gates.json`:
 }
 ```
 
-`drawn_outside_silhouette`, `flicker_pixels` and `flicker_at` are new in 0.8.0 and 0.8.1 and are reported only, unless a brief asks for more ([Gates](Gates#flicker-and-cadence)). [Gates](Gates#animation-gates) explains each field. `--only NAME` builds one animation. Two runs gave the same sheet byte for byte, since effects with randomness (sparks, puffs) are seeded:
+`drawn_outside_silhouette`, `flicker_pixels` and `flicker_at` arrived in 0.8.0 and 0.8.1. The silhouette count fails a `site` animation above zero; flicker fails only with an animation's explicit `max_flicker_pixels` cap ([Gates](Gates#flicker-and-cadence)). `flicker_at` samples up to 8 unique `[x, y]` pairs, in row order, without frame indices. Since 0.8.4, matched travelling pixels are excluded from flicker. [Gates](Gates#animation-gates) explains each field. `--only NAME` builds one animation. Two runs gave the same sheet byte for byte, since effects with randomness (sparks, puffs) are seeded:
 
 ```text
 out-use/forge-use-10f.png and out-again/forge-use-10f.png identical: True
@@ -507,4 +507,4 @@ The sheet's name carries the frame count, so an importer can slice it without a 
 
 ## Not run for this wiki
 
-The effects `glint`, `dust`, `brighten`, `rotate`, `model_rotate` (and its `filter: box`, since 0.8.0), `bend`, `bands`, `scroll`, `fill`, `arc` (and its `perfect` option for clean one-pixel bolts, since 0.8.1), `drone`, `cart`, `external` and `site`, and the PixelLab fallback. `shift` ran only for the cadence report on [Gates](Gates#flicker-and-cadence). The repository's animation tests (50) use every effect; see [Development](Development).
+The effects `glint`, `dust`, `brighten`, `rotate`, `model_rotate` (and its `filter: box`, since 0.8.0), `bend`, `bands`, `scroll`, `fill`, `arc` (and its `perfect` option for clean one-pixel bolts, since 0.8.1), `drone`, `cart`, `external` and `site`, and the PixelLab fallback. `shift` ran only for the cadence report on [Gates](Gates#flicker-and-cadence). The repository's animation tests (55) use every effect; see [Development](Development).

@@ -500,7 +500,7 @@ Two colours mapped to one print a `note` that those parts merge (from the source
 
 ## Fog: a far-layer variant
 
-A recipe's `fog` (since 0.8.0) blends the image toward an air colour before the palette step, which then locks the colours again. The skill's recipe reference suggests about 0.4 for a middle layer and 0.8 for the far one:
+A recipe's `fog` (since 0.8.0) blends the image toward an air colour before the palette step, which then locks the colours again. Start around 0.4 and inspect the sprite at native size:
 
 <!-- outputs: check -->
 ```json
@@ -537,7 +537,7 @@ The spread of brightness over the opaque pixels, for the plain sprite from [Home
 luminance spread (standard deviation over opaque pixels): out/mushroom.png 70.3 (7 colours), out-fog/mushroom-mid.png 42.1 (6 colours), out-fog-far/mushroom-far.png 0.0 (1 colours)
 ```
 
-With a fixed palette, check how many colours a fogged sprite keeps before you use it.
+With a fixed palette, check how many colours a fogged sprite keeps before you use it. Every make gate can pass after this collapse: `within_budget` only caps the number of colours, and no gate requires contrast or a minimum colour count. Lower the fog amount or choose a palette with more steps near the air colour. The recipe reference carries this warning from 0.8.4.
 
 ## Crop
 
