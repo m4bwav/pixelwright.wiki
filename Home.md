@@ -72,3 +72,7 @@ Inputs were pictures drawn in code: the mushroom render, a forge still, a gradie
 - [README](https://github.com/m4bwav/pixelwright#readme) and [CHANGELOG](https://github.com/m4bwav/pixelwright/blob/main/CHANGELOG.md)
 - [Release v0.8.4](https://github.com/m4bwav/pixelwright/releases/tag/v0.8.4)
 - [Issues](https://github.com/m4bwav/pixelwright/issues)
+
+## Works with other plugins
+
+artwright, sfxwright, askwright, grindwright: see [Works with](Works-with) for what each pairing does.

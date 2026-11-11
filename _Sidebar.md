@@ -9,6 +9,7 @@ Using it
 - [Commands](Commands)
 - [Gates](Gates)
 - [FAQ](FAQ)
+- [Works with](Works-with)
 
 The releases
 
