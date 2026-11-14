@@ -39,3 +39,7 @@ pixelwright works on its own. These plugins either call it or are called by it. 
 **Example.** A character's base sprite is repainted, and grindwright notices and queues every strip built from it.
 
 **Use both when** a game has many sprites and keeps changing. grindwright remembers what depends on what.
+
+## fractalwright
+
+[fractalwright](https://github.com/m4bwav/fractalwright): fractalwright's renders become pixel-art fractals through pixelwright's grid snap and palette lock.
