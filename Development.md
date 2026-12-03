@@ -1,4 +1,4 @@
-The repository is a Claude Code plugin: `.claude-plugin/` (the plugin and marketplace manifests), `skills/` (the three skills, `pxw.py` and the `sw.py` shim), `tests/`, `evals/`, and the evergreen files at the root. Rules for agents working in it are in [AGENTS.md](https://github.com/m4bwav/pixelwright/blob/main/AGENTS.md); `CLAUDE.md` imports it.
+The repository is an agent plugin: `.claude-plugin/` (the plugin and marketplace manifests), `skills/` (the three skills, `pxw.py` and the `sw.py` shim), `tests/`, `evals/`, and the evergreen files at the root. Rules for agents working in it are in [AGENTS.md](https://github.com/m4bwav/pixelwright/blob/main/AGENTS.md); `CLAUDE.md` imports it.
 
 ## Tests
 

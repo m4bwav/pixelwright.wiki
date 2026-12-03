@@ -1,15 +1,66 @@
-`pxw.py` has 18 commands (`swap` is new in 0.8.0). Each prints one JSON object on stdout (indented two spaces), except `review`, which prints one line of JSON and then serves until stopped, and `--version`, which prints the version.
+`pxw.py` has 47 commands in 1.0.0. The tables below cover the 18 that 0.8.4 had, in depth; [Added after 0.8.4](#added-after-084) lists the other 29 with their arguments. Each prints one JSON object on stdout (indented two spaces), except `review`, which prints one line of JSON and then serves until stopped, and `--version`, which prints the version.
 
 ```console
 $ python pxw.py --help
 usage: pxw.py [-h] [--version]
-              {make,snap,bg,palette,clean,swap,crop,tile,palettes,frames,grid,mask,buildup,assemble,contact,pack,review,doctor} ...
+              {make,snap,bg,palette,clean,swap,ramp,crop,tile,fit,pad,unpad,locality,action-inputs,dirs,font,rotate,stack,carve,tileset,palettes,frames,grid,mask,buildup,assemble,collapse,contact,breathe,idle-breathe,anim,loop,loopcheck,gait,fxcheck,nineslice,overlap,shadow,normals,pack,aseprite,iso,pixelize,tells,atlas,review,doctor} ...
 
 pxw.py (pixelwright): real pixel art made from a render, and sprite animation
 made in code from a still.
 
 positional arguments:
-  {make,snap,bg,palette,clean,swap,crop,tile,palettes,frames,grid,mask,buildup,assemble,contact,pack,review,doctor}
+  {make,snap,bg,palette,clean,swap,ramp,crop,tile,fit,pad,unpad,locality,action-inputs,dirs,font,rotate,stack,carve,tileset,palettes,frames,grid,mask,buildup,assemble,collapse,contact,breathe,idle-breathe,anim,loop,loopcheck,gait,fxcheck,nineslice,overlap,shadow,normals,pack,aseprite,iso,pixelize,tells,atlas,review,doctor}
+    ramp                hue-shifted colour ramp from a base colour, or check a
+                        ramp for chalky lights
+    pad                 sprite into an edit model's canvas at an integer
+                        scale, box in a sidecar
+    unpad               crop the pad box from an edited canvas and box-
+                        downscale
+    locality            before/after gate: an image edit changed only inside
+                        its edit boxes
+    action-inputs       first/last-frame stills on a floor strip for an i2v
+                        character action
+    dirs                cut a 3x3 eight-direction ring, a 2x2 four-view sheet
+                        or a 6x4 walk/attack/hurt sheet into frames, gated
+    font                atlas sheet (one character per grid cell) to a TTF,
+                        empty cells reported
+    rotate              rotate pixel art without new colours (RotSprite or
+                        nearest)
+    stack               sprite stack: slices (bottom first) to a sheet of N
+                        turned angles
+    carve               four orthographic views (TOP, SIDE, FRONT, BACK) to a
+                        slice strip (visual hull)
+    tileset             dedupe cells (flip-aware) to tiles.png + tilemap.json
+    breathe             sleep loop from a prone (death) frame: breathing + z
+    idle-breathe        standing idle breath from one still: chest rows widen,
+                        head and legs fixed
+    anim                animated GIF/frames from an image model -> one grid,
+                        one palette, pinned sheet
+    loop                cycle period (lag profile) and whole-cycle loop window
+                        of aligned frames
+    loopcheck           loop gate: seam over the median step, jump frames
+                        (flow-off >= 3), jolt
+    gait                ground speed of a walk-in-place cycle from its contact
+                        foot
+    fxcheck             effect sheet gates: one-shot ends empty, no edge
+                        clipping, dup/empty frames, loop seam
+    nineslice           9-slice gate: margins whose middle strips repeat
+                        exactly, stretched preview
+    overlap             silhouette-overlap gate: repaint outline vs its guide
+                        render (IoU)
+    shadow              drop-shadow sprite + feet anchor JSON (Phaser, Godot,
+                        Unity) for a 2D prop
+    normals             normal map for 2D lights from a sprite, sheet or GIF
+    aseprite            frames (or one strip with --sheet W) to a tagged
+                        .aseprite file; no frames = summarise OUT
+    iso                 square top-down texture to a 2:1 isometric diamond
+                        tile, no new colours
+    pixelize            flat lineless hi-res art to pixel art: source palette,
+                        majority vote per cell, no blends
+    tells               generated-art tells: speckle share, even detail, exact
+                        mirror (native scale)
+    atlas               mixed-size sprites shelf-packed into pages +
+                        TexturePacker hash JSON, edges extruded
 
 options:
   -h, --help            show this help message and exit
@@ -72,6 +123,42 @@ Examples of each: [Animating a sprite](Animating-A-Sprite).
 ## Both
 
 `doctor` takes nothing and prints `version`, `python`, `numpy`, `pillow`, `missing`, `aw` and `effects` ([Getting started](Getting-Started#check-the-set-up)). `--version` prints the version alone.
+
+## Added after 0.8.4
+
+Each prints one JSON object and exits 1 when its gate fails, like the rest. `python pxw.py <command> --help` lists the arguments; the [CHANGELOG](https://github.com/m4bwav/pixelwright/blob/main/CHANGELOG.md) says when each arrived and why. Several are shown end to end on [Recipes](Recipes).
+
+| Command | What it does | Arguments |
+|---|---|---|
+| `collapse` | rubble, collapse and clear strips from a still and a pit plan | `--name NAME [--frames FRAMES] [--seed SEED] [--clear-to CLEAR_TO] still plan outdir` |
+| `fit` | console budgets: unique tiles and colours per cell for Game Boy (`gb`) or NES; exits 1 with `cells_over` | `[--target {gb,nes}] [--cell CELL] [--tiles TILES] [--colours COLOURS] [--area AREA] [--flip] input` |
+| `ramp` | hue-shifted colour ramp from a base colour, or check a ramp for chalky lights | `[--base BASE] [--check CHECK] [--steps STEPS] [--shift SHIFT] [--ratio RATIO] [--top TOP] [--gpl GPL]` |
+| `pad` | sprite into an edit model's canvas at an integer scale, box in a sidecar | `[--canvas CANVAS] [--margin MARGIN] [--border BORDER] [--box BOX] [--beside] input out` |
+| `unpad` | crop the pad box from an edited canvas and box- downscale | `--box BOX [--tol TOL] [--before BEFORE] [--edit EDIT] [--threshold THRESHOLD] [--max-changed MAX_CHANGED] [--max-mae MAX_MAE] input out` |
+| `locality` | before/after gate: an image edit changed only inside its edit boxes | `[--box BOX] [--edit EDIT] [--protect PROTECT] [--margin MARGIN] [--threshold THRESHOLD] [--max-changed MAX_CHANGED] [--max-mae MAX_MAE] [--max-component MAX_COMPONENT] [--diff DIFF] before after` |
+| `action-inputs` | first/last-frame stills on a floor strip for an i2v character action | `[--last LAST] [--name NAME] [--size SIZE] [--multiple MULTIPLE] [--fill FILL] [--ground GROUND] [--strip STRIP] [--bg BG] [--floor FLOOR] [--shade SHADE] [--tol TOL] [--max-overlap MAX_OVERLAP] input outdir` |
+| `dirs` | cut a 3x3 eight-direction ring, a 2x2 four-view sheet or a 6x4 walk/attack/hurt sheet into frames, gated | `[--grid {3x3,2x2,6x4}] [--names NAMES] [--repeat REPEAT] [--bg BG] [--tol TOL] input outdir` |
+| `font` | atlas sheet (one character per grid cell) to a TTF, empty cells reported | `--grid GRID --chars CHARS [--px PX] [--baseline BASELINE] [--mono] [--gap GAP] [--fill FILL] [--name NAME] [--bg BG] [--tol TOL] input out` |
+| `rotate` | rotate pixel art without new colours (RotSprite or nearest) | `--deg DEG [--pivot PIVOT] [--method {rotsprite,nearest}] input out` |
+| `stack` | sprite stack: slices (bottom first) to a sheet of N turned angles | `[--angles ANGLES] [--shift SHIFT] [--method {nearest,rotsprite}] [--count COUNT] [--gif GIF] [--ms MS] [--squash SQUASH] [--outline OUTLINE] input out` |
+| `carve` | four orthographic views (TOP, SIDE, FRONT, BACK) to a slice strip (visual hull) | `[--slices SLICES] [--round] [--side-nose {left,right}] [--bg-tol BG_TOL] input out` |
+| `tileset` | dedupe cells (flip-aware) to tiles.png + tilemap.json | `[--cell CELL] [--flip] [--columns COLUMNS] input outdir` |
+| `breathe` | sleep loop from a prone (death) frame: breathing + z | `[--frame-size FRAME_SIZE] [--pick PICK] [--scrub SCRUB] [--rise RISE] [--frames FRAMES] [--head {left,right}] [--no-z] [--fps FPS] [--name NAME] prone outdir` |
+| `idle-breathe` | standing idle breath from one still: chest rows widen, head and legs fixed | `[--frames FRAMES] [--gain GAIN] [--neck-row NECK_ROW] [--chest-row CHEST_ROW] [--hip-row HIP_ROW] [--axis-x AXIS_X] [--name NAME] still outdir` |
+| `anim` | animated GIF/frames from an image model -> one grid, one palette, pinned sheet | `[--name NAME] [--key KEY] [--tol TOL] [--neutral-greys] [--grey-chroma GREY_CHROMA] [--keep-spill] [--fringe FRINGE] [--scale SCALE] [--max MAX] [--colours COLOURS] [--palette PALETTE] [--max-extra MAX_EXTRA] [--accent ACCENT] [--accent-min ACCENT_MIN] [--anchor {bottom,none}] [--only ONLY] [--sheet SHEET] [--sheet-cut {gutter,equal}] [--zoom ZOOM] [--extrude EXTRUDE] [--tag TAG] [--sort {luma,hue,sat,val}] [--slots SLOTS] [--align-feet] [--find-loop] [--loop-min LOOP_MIN] [--ground-speed] [--fps FPS] [--period-min PERIOD_MIN] [--period-max PERIOD_MAX] [--slot-height SLOT_HEIGHT] [--light-layer] [--hold [HOLD]] [--alpha-band ALPHA_BAND] [--hold-once] [--light-steps LIGHT_STEPS] [--light-floor LIGHT_FLOOR] [--hue-tol HUE_TOL] [--max-jitter MAX_JITTER] [--max-overlap MAX_OVERLAP] inputs [inputs ...] outdir` |
+| `loop` | cycle period (lag profile) and whole-cycle loop window of aligned frames | `[--frame-width FRAME_WIDTH] [--min MIN] [--max MAX] input` |
+| `loopcheck` | loop gate: seam over the median step, jump frames (flow-off >= 3), jolt | `[--frame-width FRAME_WIDTH] [--find-loop] [--loop-min LOOP_MIN] input` |
+| `gait` | ground speed of a walk-in-place cycle from its contact foot | `[--frame-width FRAME_WIDTH] [--fps FPS] [--feet-row FEET_ROW] [--facing {auto,left,right}] [--pole-width POLE_WIDTH] input` |
+| `fxcheck` | effect sheet gates: one-shot ends empty, no edge clipping, dup/empty frames, loop seam | `[--loop] [--hold] [--wisps [WISPS]] sheet` |
+| `nineslice` | 9-slice gate: margins whose middle strips repeat exactly, stretched preview | `[--margins MARGINS] [--size SIZE] [--out OUT] input` |
+| `overlap` | silhouette-overlap gate: repaint outline vs its guide render (IoU) | `[--warn WARN] [--fail FAIL] [--tol TOL] guide repaints [repaints ...]` |
+| `shadow` | drop-shadow sprite + feet anchor JSON (Phaser, Godot, Unity) for a 2D prop | `[--name NAME] [--guide GUIDE] [--style {soft,pixel}] [--shape {ellipse,cast}] [--base BASE] [--width WIDTH] [--squash SQUASH] [--shear SHEAR] [--offset OFFSET] [--blur BLUR] [--opacity OPACITY] [--color COLOR] [--tol TOL] input outdir` |
+| `normals` | normal map for 2D lights from a sprite, sheet or GIF | `[--name NAME] [--frame-size FRAME_SIZE] [--green-down] [--strength STRENGTH] [--shape SHAPE] [--detail DETAIL] [--relit] [--zoom ZOOM] input outdir` |
+| `aseprite` | frames (or one strip with --sheet W) to a tagged .aseprite file; no frames = summarise OUT | `[--sheet SHEET] [--duration DURATION] [--tag TAG] out [frames ...]` |
+| `iso` | square top-down texture to a 2:1 isometric diamond tile, no new colours | `[--scale {1,2,3,4}] inp out` |
+| `pixelize` | flat lineless hi-res art to pixel art: source palette, majority vote per cell, no blends | `--height HEIGHT [--colours COLOURS] [--coverage COVERAGE] [--bg-tol BG_TOL] [--outline OUTLINE] [--seed SEED] inp out` |
+| `tells` | generated-art tells: speckle share, even detail, exact mirror (native scale) | `[--tile TILE] [--json] inp` |
+| `atlas` | mixed-size sprites shelf-packed into pages + TexturePacker hash JSON, edges extruded | `[--max MAX] [--pad PAD] [--extrude EXTRUDE] out images [images ...]` |
 
 ## Exit codes
 

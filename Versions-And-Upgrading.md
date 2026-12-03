@@ -12,6 +12,69 @@ Every release is a tag with a GitHub release and no files attached; `claude plug
 | `v0.8.2` | 2026-10-26 | the versions below |
 | `v0.8.3` | 2026-10-26 | natural plans can lay whole log courses and plank roofs board by board; plans without the new fields are unchanged |
 | `v0.8.4` | 2026-10-26 | flicker motion matching; `flicker_at` format and fog caveats; image output unchanged |
+| `v0.8.5` | 2026-10-28 | chimneys on the roof stay in the roof polygon |
+| `v0.8.6` | 2026-10-29 | the pit build order for dug sites |
+| `v0.8.7` | 2026-10-29 | a round scaffold for natural construction |
+| `v0.8.8` | 2026-10-29 | review --link |
+| `v0.8.9` | 2026-10-29 | a square scaffold for square buildings, lighter planking |
+| `v0.8.10` | 2026-10-29 | adding a part to a still that already has strips |
+| `v0.8.11` | 2026-10-30 | pit props only where they stand against the sky |
+| `v0.8.12` | 2026-10-30 | `propGround: "clear"` for a fenced yard |
+| `v0.8.13` | 2026-11-01 | props one at a time, `propGround` per prop |
+| `v0.8.14` | 2026-11-01 | stone buildings and small structures (docs only) |
+| `v0.8.15` | 2026-11-01 | fires lit last, stack mouths with their rim (docs only) |
+| `v0.8.16` | 2026-11-02 | a still showing the working state gets a cold idle still (docs only) |
+| `v0.8.17` | 2026-11-02 | a changed still re-makes every strip and review media resting on it (docs only) |
+| `v0.8.18` | 2026-11-02 | fill a dark opening by fading its rim inward (docs only) |
+| `v0.8.19` | 2026-11-02 | no scaffold on low or wide sites; buildings in a painted yard rise with the rim (docs only) |
+| `v0.8.20` | 2026-11-03 | upgrade strips (`before`: the old level comes down, the new one rises) |
+| `v0.8.21` | 2026-11-03 | upgrades build over the old level; the scaffold's back half stands behind it |
+| `v0.8.22` | 2026-11-03 | an upgrade's back footing, string, post and plates stand behind the old building |
+| `v0.8.23` | 2026-11-03 | learning on old-roof scraps in upgrade strips |
+| `v0.9.0` | 2026-11-04 | pixel type reference from Arcade Game Typography |
+| `v0.9.1` | 2026-11-04 | `roofFaces` frames a complex roof one face at a time |
+| `v0.9.2` | 2026-11-05 | learnings consolidated, 83 active to 10 |
+| `v0.10.0` | 2026-11-06 | `collapse` command for rubble, collapse and clear strips |
+| `v0.10.1` | 2026-11-06 | `collapse` leaves a fenced yard open |
+| `v0.10.2` | 2026-11-06 | `collapse` pit plans leave no dirt ghost of a fallen prop |
+| `v0.11.0` | 2026-11-06 | `stack` on moving effects, `detached_pixels_late` on upgrades |
+| `v0.12.0` | 2026-11-09 | `anim` cleans an image model's effect GIF into one sheet |
+| `v0.13.0` | 2026-11-09 | `normals` writes normal maps for 2D lights |
+| `v0.13.1` | 2026-11-09 | character actions from a video model (docs) |
+| `v0.13.2` | 2026-11-09 | code-drawn route and craft rules (docs) |
+| `v0.13.3` | 2026-11-09 | explosion pattern and engine game-feel layers (docs) |
+| `v0.14.0` | 2026-11-10 | `pxw.py breathe` sleep loop from a prone frame |
+| `v0.15.0` | 2026-11-10 | `pxw.py anim --sheet RxC` cuts one model sprite sheet into frames |
+| `v0.16.0` | 2026-11-11 | `pxw.py fit` console tile and colour budgets, `gameboy` palette |
+| `v0.17.0` | 2026-11-12 | `pxw.py pad`/`unpad` for edit models, `pxw.py dirs` ring-sheet cutter |
+| `v0.18.0` | 2026-11-12 | `pxw.py dirs --grid 2x2` and the Klein 4B spritesheet LoRA route |
+| `v0.19.0` | 2026-11-12 | `pxw.py font` (atlas to TTF) and the Ref2Font route row |
+| `v0.19.1` | 2026-11-13 | pose from a mannequin render (Qwen-Image-Edit-2511, AnyPose fix) |
+| `v0.19.2` | 2026-11-14 | raised descenders or a taller cell for lowercase pixel type |
+| `v0.19.3` | 2026-11-17 | code-drawn cost baseline; skeletal-sprite route noted |
+| `v0.20.0` | 2026-11-17 | `anim --slots` (ten characters from one clip) and the `overlap` gate |
+| `v0.21.0` | 2026-11-17 | walk/combat sheet route and `dirs --grid 6x4` |
+| `v0.21.1` | 2026-11-17 | non-square output cells note for pixel type |
+| `v0.22.0` | 2026-11-18 | `pxw.py shadow` (drop shadow + feet anchor) and the colour-match note |
+| `v0.23.0` | 2026-11-19 | RotSprite rotate, FS dither, ramps, palette sort, tilesets, sheet tags, thick outlines, onion skin |
+| `v0.24.0` | 2026-11-19 | sparks bounce off a floor; pixelfx hand-off |
+| `v0.25.0` | 2026-11-19 | elastic grid snap, Atkinson dither, sprite stack, colour cycle |
+| `v0.27.0` | 2026-11-19 | cadence_mixed, contact and sound frames, Williams timing rules |
+| `v0.28.0` | 2026-11-20 | action-inputs, first/last-frame stills on a floor strip |
+| `v0.29.0` | 2026-11-20 | chroma key with spill clamp in `pxw.py bg` |
+| `v0.30.0` | 2026-11-21 | dead_hold, cycle_same_silhouette, sound_before_contact; in-between ladder |
+| `v0.31.0` | 2026-11-21 | rigid_shape_drift (report-only) |
+| `v0.33.0` | 2026-12-02 | anim --light-layer and fxcheck (effect sheets) |
+| `v0.34.0` | 2026-12-02 | aseprite export, iso tiles, doctor without numpy |
+| `v0.35.0` | 2026-12-02 | fxcheck wisps and hold endings, tail and centre reports |
+| `v0.36.0` | 2026-12-02 | pxw.py locality and unpad --before/--edit (edit locality gate); pxw.py gait and anim --ground-speed (walk speed from the contact foot); loop period (lag profile) for anim --find-loop and pxw.py loop; anim --hold (temporal palette hysteresis) |
+| `v0.37.0` | 2026-12-02 | pxw.py pixelize (flat lineless master to pixel art by majority vote) |
+| `v0.37.1` | 2026-12-02 | pixelfx ready-made effects as the first FX route |
+| `v0.38.0` | 2026-12-02 | pxw.py pad --beside (new cast member at the master's pixel size) |
+| `v0.39.0` | 2026-12-03 | pxw.py carve (four views to slices), stack --squash and --outline |
+| `v0.40.0` | 2026-12-03 | pxw.py nineslice (9-slice margins gate and stretched preview) |
+| `v0.41.0` | 2026-12-03 | sprite-gen harvest: measured key, run-length pitch, loop gate, idle breath |
+| `v1.0.0` | 2026-12-03 | first stable release: formats frozen until 2.0; `loopcheck` on a folder skips a strip saved beside the frames and reads `f_10` after `f_9` |
 
 What 0.8.2 holds, from the CHANGELOG:
 
@@ -47,6 +110,15 @@ The flicker gate now matches a travelling pixel through three frames even when i
 `flicker_at` keeps the same format: up to 8 unique `[x, y]` pairs in row order, with no frame index. The docs now say this explicitly. Motion matching is a heuristic; unmatched motion and intentional blinks can still count.
 
 Fog output is unchanged. The recipe now warns that a high amount with a sparse palette can reduce every opaque pixel to one colour while the gates still pass. Inspect the result, lower the amount or choose a palette with more steps near the air colour.
+
+## Upgrading from 0.8.4 to 1.0.0
+
+Almost everything added since 0.8.4 is a new command or an opt-in option; recipes and briefs written for 0.8.4 still run. These defaults changed, from the CHANGELOG (not re-run for this wiki):
+
+- **`snap` when no grid is found** (0.41.0): it now falls back to the modal same-colour run length (`--pitch-fallback runlen`, the default) instead of giving up at scale 1. A soft render that 0.8.4 left alone may now be downscaled; pass `--scale 1` to keep it.
+- **`loop_seam_ok`** (0.41.0): a loop now also fails when the seam is more than twice the median step or any frame jumps (flow-off of 3 or more). The old rule is still reported as `loop_seam_ok_max`.
+- **`anim --find-loop`** (0.36.0, 0.41.0): it picks whole cycles first and, since 0.41.0, matches velocity as well as position, so the window it picks can change.
+- **`loopcheck` on a folder** (1.0.0): frames are read in natural order and a file of another size (the strip `idle-breathe` saves beside its frames) is skipped; 0.41.0 crashed on that folder.
 
 ## Upgrading in Claude Code
 

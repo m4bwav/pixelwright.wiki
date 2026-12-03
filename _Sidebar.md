@@ -3,6 +3,7 @@
 Using it
 
 - [Getting started](Getting-Started)
+- [Recipes](Recipes)
 - [Making pixel art](Making-Pixel-Art)
 - [Palettes](Palettes)
 - [Animating a sprite](Animating-A-Sprite)
@@ -24,4 +25,4 @@ Elsewhere
 
 - [README](https://github.com/m4bwav/pixelwright#readme)
 - [CHANGELOG](https://github.com/m4bwav/pixelwright/blob/main/CHANGELOG.md)
-- [Release v0.8.4](https://github.com/m4bwav/pixelwright/releases/tag/v0.8.4)
+- [Release v1.0.0](https://github.com/m4bwav/pixelwright/releases/tag/v1.0.0)

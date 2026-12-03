@@ -1,1 +1,1 @@
-This wiki describes pixelwright 0.8.4 and was last updated on 2026-10-26. The plugin is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/pixelwright/issues). On GitHub: [release v0.8.4](https://github.com/m4bwav/pixelwright/releases/tag/v0.8.4).
+This wiki describes pixelwright 1.0.0 and was last updated on 2026-12-03. The plugin is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/pixelwright/issues). On GitHub: [release v1.0.0](https://github.com/m4bwav/pixelwright/releases/tag/v1.0.0).
