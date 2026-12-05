@@ -9,6 +9,7 @@ Using it
 - [Animating a sprite](Animating-A-Sprite)
 - [Commands](Commands)
 - [Gates](Gates)
+- [Tutorial cards](Tutorial-Cards)
 - [FAQ](FAQ)
 - [Works with](Works-with)
 

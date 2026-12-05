@@ -159,6 +159,7 @@ Each prints one JSON object and exits 1 when its gate fails, like the rest. `pyt
 | `pixelize` | flat lineless hi-res art to pixel art: source palette, majority vote per cell, no blends | `--height HEIGHT [--colours COLOURS] [--coverage COVERAGE] [--bg-tol BG_TOL] [--outline OUTLINE] [--seed SEED] inp out` |
 | `tells` | generated-art tells: speckle share, even detail, exact mirror (native scale) | `[--tile TILE] [--json] inp` |
 | `atlas` | mixed-size sprites shelf-packed into pages + TexturePacker hash JSON, edges extruded | `[--max MAX] [--pad PAD] [--extrude EXTRUDE] out images [images ...]` |
+| `tutorial` (since 1.4.0) | animated tutorial card GIF, still and report from a JSON spec, for a README or wiki ([Tutorial cards](Tutorial-Cards)) | `[--name NAME] [--scale 2] [--ms 100] [--max-frames 240] [--still N] spec outdir` |
 
 ## Exit codes
 
