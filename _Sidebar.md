@@ -4,6 +4,7 @@ Using it
 
 - [Getting started](Getting-Started)
 - [Recipes](Recipes)
+- [Effects catalog](Effects-Catalog)
 - [Making pixel art](Making-Pixel-Art)
 - [Palettes](Palettes)
 - [Animating a sprite](Animating-A-Sprite)
