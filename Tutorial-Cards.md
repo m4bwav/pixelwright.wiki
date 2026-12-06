@@ -1,5 +1,3 @@
-# Tutorial cards
-
 A tutorial card is a square animated GIF that teaches one idea: a title band, a few labelled panels that each loop
 their own example, short notes with the key word highlighted, and do or don't tags. Pixel artists post their
 tutorials this way. `pxw.py tutorial` (since 1.4.0) renders one from a JSON spec, so a README or wiki page can

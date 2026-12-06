@@ -1,5 +1,14 @@
 pixelwright needs an agent that reads skills (Claude Code, or another agent pointed at the `skills/` folder) and Python 3.9 or later with numpy and Pillow. artwright is optional.
 
+New to this? Do these in order, skipping any you already have.
+
+1. Python 3.9 or later. Skip if `python --version` prints 3.9 or later; otherwise see [Install Python](Install-Python).
+2. numpy and Pillow: `python -m pip install numpy pillow` ([details](Install-Python#add-numpy-and-pillow)).
+3. The plugin, as in [Install in Claude Code](#install-in-claude-code) below.
+4. Run `python pxw.py doctor` as in [Check the set-up](#check-the-set-up).
+
+Stuck? See [Troubleshooting](Troubleshooting).
+
 ## Install in Claude Code
 
 The marketplace is the repository itself. This installation recording used 0.8.2 with Claude Code 2.1.281, into an empty configuration folder:

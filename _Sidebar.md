@@ -1,8 +1,13 @@
 [Home](Home)
 
-Using it
+Setup
 
 - [Getting started](Getting-Started)
+- [Install Python](Install-Python)
+- [Troubleshooting](Troubleshooting)
+
+Using it
+
 - [Recipes](Recipes)
 - [Effects catalog](Effects-Catalog)
 - [Making pixel art](Making-Pixel-Art)
