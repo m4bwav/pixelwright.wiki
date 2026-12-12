@@ -8,6 +8,7 @@ Setup
 
 Using it
 
+- [Gallery](Gallery)
 - [Recipes](Recipes)
 - [Effects catalog](Effects-Catalog)
 - [Making pixel art](Making-Pixel-Art)

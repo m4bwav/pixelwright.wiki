@@ -1,4 +1,4 @@
-Twenty effects pixelwright makes, most from one still sprite, each shown as it comes out. Every sprite here is drawn in code and every effect is a `pxw.py` command, so the whole page is rebuilt by one script: `python .github/make_effects.py ../pixelwright.wiki/images/effects`. Built with pxw.py 1.14.1 on 2026-12-05. `pxw.py` stands for `skills/pixelwright/scripts/pxw.py`.
+Thirty effects pixelwright makes, most from one still sprite, each shown as it comes out. Every sprite here is drawn in code and every effect is a `pxw.py` command, so the whole page is rebuilt by one script: `python .github/make_effects.py ../pixelwright.wiki/images/effects`. Sections 1 to 20 built with pxw.py 1.14.1 on 2026-12-05, 21 to 30 with 1.19.0 on 2026-12-11. `pxw.py` stands for `skills/pixelwright/scripts/pxw.py`.
 
 None of these add colours the sprite did not already have (except the shine band and the flash palette, which are one chosen colour or set). That is the point: the effects drop into a palette-locked game without repainting.
 
@@ -18,6 +18,20 @@ None of these add colours the sprite did not already have (except the shine band
 | [Size ladder](#17-size-ladder) | [Isometric tiles and circles](#18-isometric-tiles-and-circles) | [Tutorial card](#19-tutorial-card) |
 
 And two more: [a model's effect GIF, cleaned](#10-a-models-effect-gif-cleaned) (wider) and [attack timing](#20-attack-timing).
+
+
+From a frames brief (one still, tracks of effects; see [Animating a sprite](Animating-A-Sprite)):
+
+| | | |
+|:-:|:-:|:-:|
+| [![Rain-drop sparkle](images/effects/twinkle.gif)](#21-rain-drop-sparkle) | [![Lamp glow](images/effects/lamp-glow.gif)](#22-lamp-glow) | [![Forge sparks](images/effects/sparks.gif)](#23-forge-sparks) |
+| [Rain-drop sparkle](#21-rain-drop-sparkle) | [Lamp glow](#22-lamp-glow) | [Forge sparks](#23-forge-sparks) |
+| [![Chimney smoke](images/effects/puffs.gif)](#24-chimney-smoke) | [![Lava colour cycle](images/effects/lava-cycle.gif)](#25-lava-colour-cycle) | [![Banner sway](images/effects/banner-bend.gif)](#26-banner-sway) |
+| [Chimney smoke](#24-chimney-smoke) | [Lava colour cycle](#25-lava-colour-cycle) | [Banner sway](#26-banner-sway) |
+| [![Electric arc](images/effects/arc.gif)](#27-electric-arc) | [![Tank fill](images/effects/fill.gif)](#28-tank-fill) | [![Blade glint](images/effects/glint.gif)](#29-blade-glint) |
+| [Electric arc](#27-electric-arc) | [Tank fill](#28-tank-fill) | [Blade glint](#29-blade-glint) |
+
+And [rain over a scene](#30-rain-over-a-scene) (wider).
 
 ## 1. Hit flash
 
@@ -223,6 +237,112 @@ pxw.py strike strike.png --frame-width 24 --ms 120,80,40,60,120,160
 ```
 
 The frames are drawn by the script; `strike` reads them. It finds the phases from the biggest leaps (here startup, smear, follow-through, recovery), sums each phase's time and flags a startup too long for the weight class or a missing follow-through hold. The GIF plays at twice the checked times so the phases are easy to see.
+
+## 21. Rain-drop sparkle
+
+![A rune greatsword with pale blue motes falling round it, each a dot, then a cross, then a dot](images/effects/twinkle.gif)
+
+```json
+{"effect": "twinkle", "box": [2, 2, 38, 38], "count": 14, "life": 6, "loop": 12,
+ "fall": 0.5, "slant": -0.25, "colours": [[200, 222, 255], [96, 120, 176]], "seed": 7}
+```
+
+Each mote falls a short slant as a dot with a 1 px streak, opens into a plus or an x with dim arms, and closes to a dot. Phases are seeded and spread so the field always shimmers and the strip loops when `loop` equals the frame count. Keep the colours a shade or two from the item's cold highlight, not pure white.
+
+## 22. Lamp glow
+
+![A street lamp's pane warms up, lights its housing and post, and dims](images/effects/lamp-glow.gif)
+
+```json
+[{"effect": "brighten", "region": "metal", "gain": 0.9, "hotspot": [12, 9], "radius": 14, "floor": 0.1},
+ {"effect": "pulse", "region": "glass", "hot": [255, 240, 190], "strength": 1.0}]
+```
+
+`pulse` pushes the pane toward a hot colour; `brighten` with a `hotspot` lights the metal less with distance, so the housing keeps its shading. Give the brief warm `extraColours`, or the light snaps back to the still's dark palette.
+
+## 23. Forge sparks
+
+![Sparks leap from a glowing ingot on an anvil and skip along the floor](images/effects/sparks.gif)
+
+```json
+{"effect": "sparks", "source": [17, 19, 21, 20], "bornFrames": [0, 1, 2, 6, 7], "count": 18,
+ "colours": [[255, 240, 180], [255, 170, 60], [200, 80, 30]], "vy": [-2.4, -1.0], "floor": 31, "bounce": 0.45}
+```
+
+1 px sparks with a half-strength tail, cooling through the colour list as they age. `floor` and `bounce` make them hit the ground and skip.
+
+## 24. Chimney smoke
+
+![Smoke puffs rise from a chimney, drift right, grow and thin](images/effects/puffs.gif)
+
+```json
+{"effect": "puffs", "source": [29, 11], "bornFrames": [0, 3, 6, 9], "colours": [[200, 200, 210], [150, 150, 164]],
+ "life": 9, "vx": [0.2, 0.6], "r0": 1.5, "grow": 0.35}
+```
+
+Two shades, binary alpha, no soft edges. `vx` is a range.
+
+## 25. Lava colour cycle
+
+![A lava channel flows as its colours step along their ramp](images/effects/lava-cycle.gif)
+
+```json
+{"effect": "cycle", "region": "flow", "ramp": "auto", "steps": 5, "curve": [0, 0.1, ..., 0.9]}
+```
+
+Colour cycling: every pixel on the ramp steps one place along it, so nothing moves but the flow reads clearly, and no colour leaves the ramp.
+
+## 26. Banner sway
+
+![A red banner sways from its rail; the top holds and the hem swings](images/effects/banner-bend.gif)
+
+```json
+{"effect": "bend", "part": "cloth", "amp": 2, "power": 1.5, "curve": [0, 0.5, 0.9, 1, ..., -1, -0.5]}
+```
+
+Each row moves sideways by depth to the power `power`, so the rail stays fixed and the hem moves most.
+
+## 27. Electric arc
+
+![An electric arc jumps between two copper-capped posts, a new shape each frame](images/effects/arc.gif)
+
+```json
+{"effect": "arc", "paths": [[9, 8, 38, 8]], "colours": [[230, 240, 255], [120, 150, 255]], "jag": 2.5,
+ "curve": [1, 1, 0, 1, 1, 1, 0, 0, 1, 1]}
+```
+
+A jagged one-pixel bolt with glow pixels beside it; a curve of 0 drops it for a frame, which reads as flicker.
+
+## 28. Tank fill
+
+![A glass tank fills with green liquid from the bottom](images/effects/fill.gif)
+
+```json
+{"effect": "fill", "region": "liquid", "hot": [200, 255, 200], "curve": [0, 0.09, ..., 1]}
+```
+
+The empty part is dimmed and the level line runs hot. Good for charge bars and progress in a building.
+
+## 29. Blade glint
+
+![A highlight sweeps up a sword's blade](images/effects/glint.gif)
+
+```json
+{"effect": "glint", "region": "blade", "hot": [240, 246, 255], "width": 3, "slope": -1,
+ "curve": [0, 0, 0.15, ..., 1, 1]}
+```
+
+The brief version of section 2's shine: a band across one region, with `slope` matching the blade's angle. Combine it with section 21 for a rare item.
+
+## 30. Rain over a scene
+
+![Thin rain streaks fall over a night street with lit windows](images/effects/rain.gif)
+
+```
+pxw.py rain rain --bg street.png --size 48x32 --adapt
+```
+
+One short streak held at each of four spots, copies started on different frames, shades only just above the scene. `--adapt` lifts the scene pixel under each drop, so the strip fits this scene only; without it the strip is a transparent overlay that tiles over any scene.
 
 ## Make your own
 
