@@ -89,6 +89,17 @@ The chest rows widen and settle; the head and legs do not move a pixel. `loopche
 
 ![idle breath](images/recipes/idle-breathe-8x.gif)
 
+## Snow that only shows in the light
+
+```sh
+python pxw.py snow snow --bg street.png --light 43,8,40,40,8 --flakes 160
+python pxw.py snow snow2 --bg station.png --light 70,18,65,135,24 --light 136,27,55,118,21 --flakes 900
+```
+
+Give each lamp as `x,y,spread,reach,width`: the centre of its light bar, the cone's half-angle past the bar's ends, how far the light reaches and the bar's width. Check `shown_in_light` is 1.0 and `lift_light_corr` is well above 0. If flakes read as rain, lower `--speed`; if they glare, lower `--lift` or raise `--falloff`. Without `--light` the snow falls over the whole scene, as a plain overlay would. Lamps that are not cones (a window, a doorway) take a hand-painted grey `--mask` instead.
+
+![snow under a lamp](images/effects/snow.gif)
+
 ## Clean a model's effect GIF into one sheet
 
 A video or image model's explosion GIF has its own grid, drifting colours and a background. `anim` puts every frame on one grid and one palette and pins them to a sheet (`fx/boom_sheet.png` and `.json`); `fxcheck` then checks that a one-shot ends empty, nothing is clipped at the edges and no frame is a duplicate:

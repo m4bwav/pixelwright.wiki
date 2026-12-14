@@ -10,8 +10,8 @@ Every picture pixelwright's docs show, in one place. All of them are drawn in co
 | **Rain-drop sparkle** | **Blade glint** | **Shine sweep** |
 | [![Lamp glow](images/effects/lamp-glow.gif)](Effects-Catalog#22-lamp-glow) | [![Electric arc](images/effects/arc.gif)](Effects-Catalog#27-electric-arc) | [![Rain over a scene](images/effects/rain.gif)](Effects-Catalog#30-rain-over-a-scene) |
 | **Lamp glow** | **Electric arc** | **Rain over a scene** |
-| [![Normal-map lighting](images/effects/normal-map-light.gif)](Effects-Catalog#7-normal-map-lighting) |  |  |
-| **Normal-map lighting** |  |  |
+| [![Normal-map lighting](images/effects/normal-map-light.gif)](Effects-Catalog#7-normal-map-lighting) | [![Snow under a lamp](images/effects/snow.gif)](Effects-Catalog#31-snow-under-a-lamp) |  |
+| **Normal-map lighting** | **Snow under a lamp** |  |
 
 ## Particles and liquids
 

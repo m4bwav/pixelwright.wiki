@@ -31,7 +31,7 @@ From a frames brief (one still, tracks of effects; see [Animating a sprite](Anim
 | [![Electric arc](images/effects/arc.gif)](#27-electric-arc) | [![Tank fill](images/effects/fill.gif)](#28-tank-fill) | [![Blade glint](images/effects/glint.gif)](#29-blade-glint) |
 | [Electric arc](#27-electric-arc) | [Tank fill](#28-tank-fill) | [Blade glint](#29-blade-glint) |
 
-And [rain over a scene](#30-rain-over-a-scene) (wider).
+And [rain over a scene](#30-rain-over-a-scene) and [snow under a lamp](#31-snow-under-a-lamp) (wider).
 
 ## 1. Hit flash
 
@@ -343,6 +343,16 @@ pxw.py rain rain --bg street.png --size 48x32 --adapt
 ```
 
 One short streak held at each of four spots, copies started on different frames, shades only just above the scene. `--adapt` lifts the scene pixel under each drop, so the strip fits this scene only; without it the strip is a transparent overlay that tiles over any scene.
+
+## 31. Snow under a lamp
+
+![Single-pixel snow shows only in a street lamp's light, brighter near the lamp](images/effects/snow.gif)
+
+```
+pxw.py snow snow --bg street.png --light 43,8,40,40,8 --flakes 160
+```
+
+At night, snow is seen only where light falls on it. `--light x,y,spread,reach,width` places a lamp's light bar and its cone (repeat it per lamp, or pass a grey `--mask`); flakes outside the cone are left out, and each flake lifts the scene pixel under it, much more near the lamp (`--lift 0.8`, `--falloff 1.5`). Flakes are single pixels falling straight down in two layers (`--speed 0.6` px a frame and twice that), and the loop wraps through the lit rows only, so it stays short. The JSON reports `shown_in_light` and `lift_light_corr`. Measured from a lamp-lit snow loop posted to r/PixelArt; written fresh.
 
 ## Make your own
 
