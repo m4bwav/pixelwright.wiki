@@ -55,20 +55,20 @@ A slanted band crosses only the opaque pixels; the sheet starts and ends on the 
 
 ## 3. Glitch
 
-![A knight corrupts, scrambles, blinks out and snaps back](images/effects/glitch.gif)
+![A woman in a blue dress corrupts, scrambles, blinks out and snaps back](images/effects/glitch.gif)
 
 ```
-pxw.py glitch knight.png glitch --frames 10 --amount 3 --seed 4 --name knight
+pxw.py glitch woman.png glitch --frames 10 --amount 4 --seed 4 --name woman
 ```
 
 Strip shifts, a V-sync bar, scanlines, a noise frame and a blank frame, planned in a loop that starts and ends still. All from the sprite's own colours; `--seed` makes it repeatable.
 
 ## 4. Idle breathing
 
-![A knight's chest rises and falls; head and feet stay put](images/effects/idle-breathe.gif)
+![A woman's chest rises and falls; head and feet stay put](images/effects/idle-breathe.gif)
 
 ```
-pxw.py idle-breathe knight.png idle --frames 8 --neck-row 8 --chest-row 11 --hip-row 15 --name knight
+pxw.py idle-breathe woman.png idle --frames 8 --neck-row 16 --chest-row 21 --hip-row 28 --name woman
 ```
 
 The chest rows widen and the head rides up a pixel while the feet stay pinned. One still in, a game-ready idle loop out. Its sibling `breathe` makes a sleeping loop from a lying-down frame.
@@ -105,23 +105,23 @@ pxw.py normals mush.png nrm --name mush
 
 ## 8. Palette swaps
 
-![One knight in blue, red and green team colours, PICO-8, Game Boy, darker and lighter](images/effects/palette-swaps.gif)
+![One woman in blue, red and green dresses, PICO-8, Game Boy, darker and lighter](images/effects/palette-swaps.gif)
 
 ```
-pxw.py palette knight.png k-pico.png --palette pico-8
-pxw.py palette knight.png k-gb.png --palette gameboy
-pxw.py swap knight.png k-dark.png --step -1
-pxw.py swap knight.png k-light.png --step +1
+pxw.py palette woman.png w-pico.png --palette pico-8
+pxw.py palette woman.png w-gb.png --palette gameboy
+pxw.py swap woman.png w-dark.png --step -1
+pxw.py swap woman.png w-light.png --step +1
 ```
 
 One sprite, many versions: PICO-8 and Game Boy palettes, and a step down or up each colour's own ramp for night and highlight variants. `swap --map` recolours named colours (the team colours here are a plain cloth recolour in the script); `--from`/`--to` swap palette files index for index.
 
 ## 9. Parallax loop
 
-![A knight walks over grass while hills and stars scroll at different speeds](images/effects/parallax.gif)
+![A woman walks over grass while hills and stars scroll at different speeds](images/effects/parallax.gif)
 
 ```
-pxw.py parallax sky.png far.png near.png ground.png par --width 96 --height 48 --speeds 0,1,2,4 --overlay walk.png:4 --delay 70
+pxw.py parallax sky.png far.png near.png ground.png par --width 192 --height 96 --speeds 0,1,2,4 --overlay walk.png:4 --delay 70
 ```
 
 Back-to-front layers moving a whole number of pixels per frame, so the loop is exactly `--width` frames and seamless, with a walk cycle drawn on top. `--plan` lists which speeds and cycle lengths fit before you render.
@@ -138,7 +138,7 @@ Left is what an image model hands back: soft "HD pixel art", a drifting grid, no
 
 ## 11. Sleeping breath
 
-![A knight lying on its side breathes slowly while a z floats up](images/effects/sleep-breathe.gif)
+![A woman lying on her side breathes slowly while a z floats up](images/effects/sleep-breathe.gif)
 
 ```
 pxw.py breathe prone.png sleep --frames 8 --head right --name sleep
