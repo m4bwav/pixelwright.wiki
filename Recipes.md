@@ -117,7 +117,7 @@ Give each lamp as `x,y,spread,reach,width`: the centre of its light bar, the con
 python pxw.py frames pool.json out
 ```
 
-Tracks run in order on each frame, so put the reflection last and it shows everything above it. Scene loops look smoothest at 24 frames and 50 ms (20 fps): each step is one pixel or one shade, never a jump. The same pattern works for `foam` round rocks, `sway` over a field, `bokeh` or `billow` over a skyline, and `relight` for day to night; each one's options are in the [Effects catalog](Effects-Catalog#39-scanline-glint-and-a-reflection), sections 32 to 45.
+Tracks run in order on each frame, so put the reflection last and it shows everything above it. Scene loops look smoothest at 24 frames and 50 ms (20 fps): each step is one pixel or one shade, never a jump. The same pattern works for `foam` round rocks, `sway` over a field, `bokeh` or `billow` over a skyline, and `relight` for day to night; each one's options are in the [Effects catalog](Effects-Catalog#39-scanline-glint-and-a-reflection), sections 32 to 45. For a neon city in the rain, `python pxw.py neonrain out --bg city.png --floor 34` does rain and pool in one command ([section 46](Effects-Catalog#46-neon-rain-into-a-mirrored-pool)).
 
 ![crystal glint and reflection](images/effects/scan-reflect.gif) ![rapids](images/effects/rapids-foam.gif) ![day to night](images/effects/day-to-night.gif)
 

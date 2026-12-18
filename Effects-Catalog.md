@@ -1,4 +1,4 @@
-Forty-five effects pixelwright makes, most from one still sprite, each shown as it comes out. Every sprite here is drawn in code and every effect is a `pxw.py` command, so the whole page is rebuilt by one script: `python .github/make_effects.py ../pixelwright.wiki/images/effects`. Sections 1 to 20 built with pxw.py 1.14.1 on 2026-12-05, 21 to 30 with 1.19.0 on 2026-12-11, 32 to 45 with 1.38.0 on 2026-12-17, when every GIF was rebuilt at 512 px or more on its long side. `pxw.py` stands for `skills/pixelwright/scripts/pxw.py`.
+Forty-six effects pixelwright makes, most from one still sprite, each shown as it comes out. Every sprite here is drawn in code and every effect is a `pxw.py` command, so the whole page is rebuilt by one script: `python .github/make_effects.py ../pixelwright.wiki/images/effects`. Sections 1 to 20 built with pxw.py 1.14.1 on 2026-12-05, 21 to 30 with 1.19.0 on 2026-12-11, 32 to 45 with 1.38.0 on 2026-12-17 (when every GIF was rebuilt at 512 px or more on its long side), 46 with 1.39.0 on 2026-12-18. `pxw.py` stands for `skills/pixelwright/scripts/pxw.py`.
 
 None of these add colours the sprite did not already have (except the shine band and the flash palette, which are one chosen colour or set). That is the point: the effects drop into a palette-locked game without repainting.
 
@@ -19,7 +19,7 @@ None of these add colours the sprite did not already have (except the shine band
 
 And two more: [a model's effect GIF, cleaned](#10-a-models-effect-gif-cleaned) (wider) and [attack timing](#20-attack-timing).
 
-New in 1.37 and 1.38 (sections 32 to 45, 24-frame loops at 20 fps):
+New in 1.37 to 1.39 (sections 32 to 46, 24-frame loops at 20 fps):
 
 | | | |
 |:-:|:-:|:-:|
@@ -31,8 +31,8 @@ New in 1.37 and 1.38 (sections 32 to 45, 24-frame loops at 20 fps):
 | [Day to night](#38-day-to-night) | [Scanline glint and a reflection](#39-scanline-glint-and-a-reflection) | [Smoke along a bent plume](#40-smoke-along-a-bent-plume) |
 | [![A spirit made of dots](images/effects/stipple-spirit.gif)](#41-a-spirit-made-of-dots) | [![Bokeh in a night forest](images/effects/bokeh.gif)](#42-bokeh-in-a-night-forest) | [![Wind through wheat](images/effects/wheat-sway.gif)](#43-wind-through-wheat) |
 | [A spirit made of dots](#41-a-spirit-made-of-dots) | [Bokeh in a night forest](#42-bokeh-in-a-night-forest) | [Wind through wheat](#43-wind-through-wheat) |
-| [![Snow with a wobble](images/effects/snow-wobble.gif)](#44-snow-with-a-wobble) | [![Glitch with an rgb split](images/effects/glitch-split.gif)](#45-glitch-with-an-rgb-split) |  |
-| [Snow with a wobble](#44-snow-with-a-wobble) | [Glitch with an rgb split](#45-glitch-with-an-rgb-split) |  |
+| [![Snow with a wobble](images/effects/snow-wobble.gif)](#44-snow-with-a-wobble) | [![Glitch with an rgb split](images/effects/glitch-split.gif)](#45-glitch-with-an-rgb-split) | [![Neon rain into a mirrored pool](images/effects/neon-rain.gif)](#46-neon-rain-into-a-mirrored-pool) |
+| [Snow with a wobble](#44-snow-with-a-wobble) | [Glitch with an rgb split](#45-glitch-with-an-rgb-split) | [Neon rain into a mirrored pool](#46-neon-rain-into-a-mirrored-pool) |
 
 
 
@@ -510,6 +510,16 @@ pxw.py glitch woman.png glitch --split 1 --frames 16 --amount 3
 ```
 
 Section 1's glitch with `--split`: red shifts right and blue left on the glitch frames. It adds colours, so leave it off for strict palettes.
+
+## 46. Neon rain into a mirrored pool
+
+![Rain in every sign colour falls on a night street and lands in a wet pool that mirrors the signs](images/effects/neon-rain.gif)
+
+```
+pxw.py neonrain neonrain --bg neon-city.png --floor 34 --drops 100 --depth 1 --seed 3
+```
+
+New in 1.39. The rain takes its colours from the scene's lit pixels (the six signs here), and the street below `--floor` becomes a pool of short dashes that mirror the signs above and blink on and off as drops land. 40 frames at 60 ms, the timing of the wallpaper it was measured on. Under four lit colours it warns that plain `rain` will read the same. `--depth` sets how far down the reflection reaches; `--orbs` adds drifting lights.
 
 ## Make your own
 
