@@ -1,4 +1,4 @@
-Thirty effects pixelwright makes, most from one still sprite, each shown as it comes out. Every sprite here is drawn in code and every effect is a `pxw.py` command, so the whole page is rebuilt by one script: `python .github/make_effects.py ../pixelwright.wiki/images/effects`. Sections 1 to 20 built with pxw.py 1.14.1 on 2026-12-05, 21 to 30 with 1.19.0 on 2026-12-11. `pxw.py` stands for `skills/pixelwright/scripts/pxw.py`.
+Forty-five effects pixelwright makes, most from one still sprite, each shown as it comes out. Every sprite here is drawn in code and every effect is a `pxw.py` command, so the whole page is rebuilt by one script: `python .github/make_effects.py ../pixelwright.wiki/images/effects`. Sections 1 to 20 built with pxw.py 1.14.1 on 2026-12-05, 21 to 30 with 1.19.0 on 2026-12-11, 32 to 45 with 1.38.0 on 2026-12-17, when every GIF was rebuilt at 512 px or more on its long side. `pxw.py` stands for `skills/pixelwright/scripts/pxw.py`.
 
 None of these add colours the sprite did not already have (except the shine band and the flash palette, which are one chosen colour or set). That is the point: the effects drop into a palette-locked game without repainting.
 
@@ -18,6 +18,22 @@ None of these add colours the sprite did not already have (except the shine band
 | [Size ladder](#17-size-ladder) | [Isometric tiles and circles](#18-isometric-tiles-and-circles) | [Tutorial card](#19-tutorial-card) |
 
 And two more: [a model's effect GIF, cleaned](#10-a-models-effect-gif-cleaned) (wider) and [attack timing](#20-attack-timing).
+
+New in 1.37 and 1.38 (sections 32 to 45, 24-frame loops at 20 fps):
+
+| | | |
+|:-:|:-:|:-:|
+| [![A moon turns](images/effects/moon-spin.gif)](#32-a-moon-turns) | [![Light flowing in a crystal](images/effects/crystal-flow.gif)](#33-light-flowing-in-a-crystal) | [![Rapids round rocks](images/effects/rapids-foam.gif)](#34-rapids-round-rocks) |
+| [A moon turns](#32-a-moon-turns) | [Light flowing in a crystal](#33-light-flowing-in-a-crystal) | [Rapids round rocks](#34-rapids-round-rocks) |
+| [![Lightning](images/effects/lightning.gif)](#35-lightning) | [![Dissolve and return](images/effects/dissolve.gif)](#36-dissolve-and-return) | [![Block wipe](images/effects/block-wipe.gif)](#37-block-wipe) |
+| [Lightning](#35-lightning) | [Dissolve and return](#36-dissolve-and-return) | [Block wipe](#37-block-wipe) |
+| [![Day to night](images/effects/day-to-night.gif)](#38-day-to-night) | [![Scanline glint and a reflection](images/effects/scan-reflect.gif)](#39-scanline-glint-and-a-reflection) | [![Smoke along a bent plume](images/effects/smoke-billow.gif)](#40-smoke-along-a-bent-plume) |
+| [Day to night](#38-day-to-night) | [Scanline glint and a reflection](#39-scanline-glint-and-a-reflection) | [Smoke along a bent plume](#40-smoke-along-a-bent-plume) |
+| [![A spirit made of dots](images/effects/stipple-spirit.gif)](#41-a-spirit-made-of-dots) | [![Bokeh in a night forest](images/effects/bokeh.gif)](#42-bokeh-in-a-night-forest) | [![Wind through wheat](images/effects/wheat-sway.gif)](#43-wind-through-wheat) |
+| [A spirit made of dots](#41-a-spirit-made-of-dots) | [Bokeh in a night forest](#42-bokeh-in-a-night-forest) | [Wind through wheat](#43-wind-through-wheat) |
+| [![Snow with a wobble](images/effects/snow-wobble.gif)](#44-snow-with-a-wobble) | [![Glitch with an rgb split](images/effects/glitch-split.gif)](#45-glitch-with-an-rgb-split) |  |
+| [Snow with a wobble](#44-snow-with-a-wobble) | [Glitch with an rgb split](#45-glitch-with-an-rgb-split) |  |
+
 
 
 From a frames brief (one still, tracks of effects; see [Animating a sprite](Animating-A-Sprite)):
@@ -353,6 +369,147 @@ pxw.py snow snow --bg street.png --light 43,8,40,40,8 --flakes 160
 ```
 
 At night, snow is seen only where light falls on it. `--light x,y,spread,reach,width` places a lamp's light bar and its cone (repeat it per lamp, or pass a grey `--mask`); flakes outside the cone are left out, and each flake lifts the scene pixel under it, much more near the lamp (`--lift 0.8`, `--falloff 1.5`). Flakes are single pixels falling straight down in two layers (`--speed 0.6` px a frame and twice that), and the loop wraps through the lit rows only, so it stays short. The JSON reports `shown_in_light` and `lift_light_corr`. Measured from a lamp-lit snow loop posted to r/PixelArt; written fresh.
+
+## 32. A moon turns
+
+![A cratered moon turns once on its axis](images/effects/moon-spin.gif)
+
+```json
+{"effect": "spin", "region": "ball", "turns": 1, "curve": [0, 0.02, ..., 0.98]}
+```
+
+The surface slides fast across the middle and slow at the rim, and the far side is the front mirrored, so one turn loops with no new colours. Paint the ball flat and put its outline outside the region: baked light or a rim ring would turn with the surface. 48 frames at about 17 fps.
+
+## 33. Light flowing in a crystal
+
+![Lava-lamp light drifts inside a violet crystal](images/effects/crystal-flow.gif)
+
+```json
+{"effect": "flow", "region": "gem", "scale": 6, "speed": 1, "loop": 24, "curve": [0, 0.04, ..., 0.96]}
+```
+
+Travelling waves plus the crystal's own shading, cut back into its own ramp with a 4x4 ordered dither. The outline and brightest highlight stay where they were painted. 24 frames at 20 fps.
+
+## 34. Rapids round rocks
+
+![White foam dashes stream past three rocks in a river](images/effects/rapids-foam.gif)
+
+```json
+{"effect": "foam", "region": "water", "rocks": "rocks", "dir": [1, 0], "streak": [0, 1], "count": 18, "loop": 24}
+```
+
+Short dashes ride the current, laid across it (`streak`), and foam collars hug the upstream side of each rock, holding their shape and flickering at the edges. Only the water moves.
+
+## 35. Lightning
+
+![A forked lightning bolt strikes the hills and lights the sky](images/effects/lightning.gif)
+
+```json
+{"effect": "bolt", "region": "sky", "top": [30, 0], "ground": 42, "branches": 2, "flash": [150, 160, 210], "strength": 0.35, "strikes": [4, 5, 15]}
+```
+
+One- or two-frame strikes, each a new 1 px zigzag with short forks, plus a flash of the sky snapped to the scene's colours. The sky region is a mask, so the hills stay dark.
+
+## 36. Dissolve and return
+
+![The heroine dissolves pixel by pixel and comes back](images/effects/dissolve.gif)
+
+```json
+{"effect": "dissolve", "region": "her", "cell": 1, "curve": [0, 0.08, ..., 1, ..., 0.08]}
+```
+
+Each pixel has a fixed threshold, so what went stays gone and the way back is the same path run backward. `cell` 2 or more eats blocks instead.
+
+## 37. Block wipe
+
+![A dark block snaps across a village scene and back](images/effects/block-wipe.gif)
+
+```json
+{"effect": "wipe", "region": "all", "colour": [20, 18, 30], "dir": "right", "steps": 6}
+```
+
+A scene transition in hard jumps with no easing, like the old consoles' screen wipes.
+
+## 38. Day to night
+
+![A village fades from day to night and back in stepped palette swaps](images/effects/day-to-night.gif)
+
+```json
+{"effect": "relight", "region": "all", "steps": 4, "dark": 0.55, "tint": [30, 40, 100], "tintStrength": 0.3}
+```
+
+Every colour moves toward a darker, bluer version in four hard steps, one shade per step, so the gates still pass. `map` pins a colour's night version (here the lit windows stay warm).
+
+## 39. Scanline glint and a reflection
+
+![A floating crystal with a level glint sweeping down it, reflected in rippling water](images/effects/scan-reflect.gif)
+
+```json
+[{"effect": "glint", "region": "gem", "scan": true, "width": 2},
+ {"effect": "mirror", "region": "water", "axis": 40, "dim": 0.45, "shimmer": 1, "wave": 5, "loop": 24}]
+```
+
+`glint` with `scan` is a level band moving down. `mirror` reflects the frame as built so far, so the glint shows in the water too, and `shimmer` slides each row sideways in a loop.
+
+## 40. Smoke along a bent plume
+
+![Grey smoke rolls from a factory chimney along a bent plume](images/effects/smoke-billow.gif)
+
+```json
+{"effect": "billow", "spine": [[43, 13], [46, 6], [56, 2], [70, 0]], "widen": 1.6, "clumps": 7, "loop": 24}
+```
+
+Round clumps travel a fixed path and widen as they go, each shaded light to dark from the `light` side. Unlike `puffs` they do not thin out, so the plume stands still while it boils.
+
+## 41. A spirit made of dots
+
+![A ghostly figure made of cyan dots re-scattered every frame](images/effects/stipple-spirit.gif)
+
+```json
+{"effect": "stipple", "region": "spirit", "density": 0.45, "loop": 24, "colours": [[120, 230, 255], [60, 150, 220], [200, 250, 255]]}
+```
+
+The region is the heroine's silhouette as a mask image; each frame scatters a new set of dots inside it. Good for holograms, spirits and teleports.
+
+## 42. Bokeh in a night forest
+
+![Warm bokeh orbs and rings rise in front of dark trees](images/effects/bokeh.gif)
+
+```json
+{"effect": "bokeh", "region": "all", "count": 12, "maxR": 4, "rings": 0.4, "speeds": 2, "loop": 24}
+```
+
+Filled dots and 1 px rings rise straight up at whole crossings per loop, change colour as they climb and hide near the top.
+
+## 43. Wind through wheat
+
+![A wave of wind runs through a wheat field](images/effects/wheat-sway.gif)
+
+```json
+{"effect": "sway", "region": "field", "amp": 2, "wavelength": 40, "power": 1.5, "root": "bottom", "loop": 24}
+```
+
+Pixels slide sideways by whole pixels, more the higher they sit above the root row, along a wave that travels across the field. Nothing new is drawn.
+
+## 44. Snow with a wobble
+
+![Lamp-lit snow drifting side to side as it falls](images/effects/snow-wobble.gif)
+
+```
+pxw.py snow snow --bg street.png --light 43,8,40,40,8 --flakes 160 --wobble 1
+```
+
+Section 31's snow with `--wobble`: each flake sways sideways as it falls instead of dropping straight.
+
+## 45. Glitch with an RGB split
+
+![The heroine glitches with red and blue channels torn apart](images/effects/glitch-split.gif)
+
+```
+pxw.py glitch woman.png glitch --split 1 --frames 16 --amount 3
+```
+
+Section 1's glitch with `--split`: red shifts right and blue left on the glitch frames. It adds colours, so leave it off for strict palettes.
 
 ## Make your own
 

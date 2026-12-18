@@ -8,6 +8,7 @@ Contents:
 - [A seamless tile, then an isometric one](#a-seamless-tile-then-an-isometric-one)
 - [A colour ramp that does not go chalky](#a-colour-ramp-that-does-not-go-chalky)
 - [An idle loop from one still](#an-idle-loop-from-one-still)
+- [A living scene from one still: water, weather, light](#a-living-scene-from-one-still-water-weather-light)
 - [Clean a model's effect GIF into one sheet](#clean-a-models-effect-gif-into-one-sheet)
 - [Lights, shadows and rotations for an engine](#lights-shadows-and-rotations-for-an-engine)
 - [Ship: atlas, Aseprite, tileset](#ship-atlas-aseprite-tileset)
@@ -99,6 +100,26 @@ python pxw.py snow snow2 --bg station.png --light 70,18,65,135,24 --light 136,27
 Give each lamp as `x,y,spread,reach,width`: the centre of its light bar, the cone's half-angle past the bar's ends, how far the light reaches and the bar's width. Check `shown_in_light` is 1.0 and `lift_light_corr` is well above 0. If flakes read as rain, lower `--speed`; if they glare, lower `--lift` or raise `--falloff`. Without `--light` the snow falls over the whole scene, as a plain overlay would. Lamps that are not cones (a window, a doorway) take a hand-painted grey `--mask` instead.
 
 ![snow under a lamp](images/effects/snow.gif)
+
+## A living scene from one still: water, weather, light
+
+```json
+{"id": "pool", "still": "pool.png", "motion": "pool",
+ "regions": {"gem": {"rects": [[12, 2, 36, 44]], "alpha": true}, "water": {"rects": [[0, 41, 48, 64]]}},
+ "animations": {"loop": {"frames": 24, "rest": "none", "focal": "gem", "tracks": [
+   {"effect": "glint", "region": "gem", "scan": true, "hot": [255, 240, 255], "width": 2,
+    "curve": [0, 0.042, 0.083, 0.125, 0.167, 0.208, 0.25, 0.292, 0.333, 0.375, 0.417, 0.458,
+              0.5, 0.542, 0.583, 0.625, 0.667, 0.708, 0.75, 0.792, 0.833, 0.875, 0.917, 0.958]},
+   {"effect": "mirror", "region": "water", "axis": 40, "dim": 0.45, "shimmer": 1, "wave": 5, "loop": 24}]}}}
+```
+
+```sh
+python pxw.py frames pool.json out
+```
+
+Tracks run in order on each frame, so put the reflection last and it shows everything above it. Scene loops look smoothest at 24 frames and 50 ms (20 fps): each step is one pixel or one shade, never a jump. The same pattern works for `foam` round rocks, `sway` over a field, `bokeh` or `billow` over a skyline, and `relight` for day to night; each one's options are in the [Effects catalog](Effects-Catalog#39-scanline-glint-and-a-reflection), sections 32 to 45.
+
+![crystal glint and reflection](images/effects/scan-reflect.gif) ![rapids](images/effects/rapids-foam.gif) ![day to night](images/effects/day-to-night.gif)
 
 ## Clean a model's effect GIF into one sheet
 

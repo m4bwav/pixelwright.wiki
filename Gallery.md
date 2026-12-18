@@ -80,3 +80,15 @@ Every picture pixelwright's docs show, in one place. All of them are drawn in co
 |:-:|:-:|
 | ![A forge's use animation](images/forge-use-8x.gif) | ![One still, three animations](images/tutorials/one-still-three-animations.gif) |
 | A forge's use animation from one still ([Animating a sprite](Animating-A-Sprite)) | `pxw.py tutorial` ([Tutorial cards](Tutorial-Cards)) |
+
+## New in 1.37 and 1.38
+
+Loops at 20 fps; click one for its brief.
+
+| | | |
+|---|---|---|
+| [![A moon turns](images/effects/moon-spin.gif)](Effects-Catalog#32-a-moon-turns) | [![Light flowing in a crystal](images/effects/crystal-flow.gif)](Effects-Catalog#33-light-flowing-in-a-crystal) | [![Rapids round rocks](images/effects/rapids-foam.gif)](Effects-Catalog#34-rapids-round-rocks) |
+| [![Lightning](images/effects/lightning.gif)](Effects-Catalog#35-lightning) | [![Dissolve and return](images/effects/dissolve.gif)](Effects-Catalog#36-dissolve-and-return) | [![Block wipe](images/effects/block-wipe.gif)](Effects-Catalog#37-block-wipe) |
+| [![Day to night](images/effects/day-to-night.gif)](Effects-Catalog#38-day-to-night) | [![Scanline glint and a reflection](images/effects/scan-reflect.gif)](Effects-Catalog#39-scanline-glint-and-a-reflection) | [![Smoke along a bent plume](images/effects/smoke-billow.gif)](Effects-Catalog#40-smoke-along-a-bent-plume) |
+| [![A spirit made of dots](images/effects/stipple-spirit.gif)](Effects-Catalog#41-a-spirit-made-of-dots) | [![Bokeh in a night forest](images/effects/bokeh.gif)](Effects-Catalog#42-bokeh-in-a-night-forest) | [![Wind through wheat](images/effects/wheat-sway.gif)](Effects-Catalog#43-wind-through-wheat) |
+| [![Snow with a wobble](images/effects/snow-wobble.gif)](Effects-Catalog#44-snow-with-a-wobble) | [![Glitch with an RGB split](images/effects/glitch-split.gif)](Effects-Catalog#45-glitch-with-an-rgb-split) |  |
