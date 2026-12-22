@@ -63,7 +63,7 @@ Inputs were pictures drawn in code: the mushroom render, a forge still, a gradie
 - [Making pixel art](Making-Pixel-Art): the make pipeline step by step on the render, and the recipe.
 - [Palettes](Palettes): PICO-8, palette files, a set's own colours, extracting N colours, dithering.
 - [Animating a sprite](Animating-A-Sprite): a brief, regions, frames, construction, the review page.
-- [Commands](Commands): every `pxw.py` command; the 0.8.4 set in depth, with its options, output fields, streams and exit codes.
+- [Commands](Commands): the `pxw.py` commands in use; the 0.8.4 set in depth, with its options, output fields, streams and exit codes.
 - [Command list](Command-List): every command of `pxw.py` 1.40.1 with its options, from the tool's own help.
 - [Gates](Gates): what each make and animation gate checks, failing examples, a CI check.
 - [Versions and upgrading](Versions-And-Upgrading): each release, and what changed up to 1.0.0.

@@ -523,4 +523,4 @@ New in 1.39. The rain takes its colours from the scene's lit pixels (the six sig
 
 ## Make your own
 
-Every effect is listed with all its options in [Commands](Commands), and the end-to-end jobs are in [Recipes](Recipes). For an effect sheet you made elsewhere, `pxw.py fxcheck` checks that a one-shot ends empty, nothing clips the edge and the loop seam is clean.
+Every effect is listed with all its options in the [command list](Command-List), and the end-to-end jobs are in [Recipes](Recipes). For an effect sheet you made elsewhere, `pxw.py fxcheck` checks that a one-shot ends empty, nothing clips the edge and the loop seam is clean.
