@@ -15,6 +15,7 @@ Using it
 - [Palettes](Palettes)
 - [Animating a sprite](Animating-A-Sprite)
 - [Commands](Commands)
+- [Command list](Command-List)
 - [Gates](Gates)
 - [Tutorial cards](Tutorial-Cards)
 - [FAQ](FAQ)

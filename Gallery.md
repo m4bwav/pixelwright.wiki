@@ -1,5 +1,3 @@
-# Gallery
-
 Every picture pixelwright's docs show, in one place. All of them are drawn in code and run through `pxw.py`; nothing is hand-touched. Click a picture for the command or brief that made it. Rebuild them all with `python .github/make_gallery.py ../pixelwright.wiki/images/recipes` and `python .github/make_effects.py ../pixelwright.wiki/images/effects`.
 
 ## Light, sparkle and weather
@@ -72,7 +70,11 @@ Every picture pixelwright's docs show, in one place. All of them are drawn in co
 
 ![ramp](images/recipes/ramp-blue.png)
 
-`ramp --base 3a7bd5`: a hue-shifted six-step ramp.
+A hue-shifted six-step ramp:
+
+```sh
+python skills/pixelwright/scripts/pxw.py ramp --base 3a7bd5
+```
 
 ## A building and a tutorial card
 
