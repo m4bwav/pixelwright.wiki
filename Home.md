@@ -64,7 +64,7 @@ Inputs were pictures drawn in code: the mushroom render, a forge still, a gradie
 - [Palettes](Palettes): PICO-8, palette files, a set's own colours, extracting N colours, dithering.
 - [Animating a sprite](Animating-A-Sprite): a brief, regions, frames, construction, the review page.
 - [Commands](Commands): the `pxw.py` commands in use; the 0.8.4 set in depth, with its options, output fields, streams and exit codes.
-- [Command list](Command-List): every command of `pxw.py` 1.40.1 with its options, from the tool's own help.
+- [Command list](Command-List): every command of `pxw.py` 1.41.0 with its options, from the tool's own help.
 - [Gates](Gates): what each make and animation gate checks, failing examples, a CI check.
 - [Versions and upgrading](Versions-And-Upgrading): each release, and what changed up to 1.0.0.
 - [Coming from spritewright](Coming-From-Spritewright): what was renamed and what still works.

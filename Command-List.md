@@ -1,6 +1,6 @@
 <!-- wikiwright commands: written from the tool's own help. Run the command again instead of editing. -->
 
-Every command of `pxw.py` 1.40.1, printed from the tool's own help.
+Every command of `pxw.py` 1.41.0, printed from the tool's own help.
 
 | command | what it does |
 |---|---|
@@ -720,6 +720,11 @@ options:
   --rot {0,1,2,3,all}  quarter turn (default all)
   --out OUT            PNG: each rotation drawn right, and below it the pixels a painted order
                        gets wrong in red
+
+ok and exit 0 mean only that wrong_px is 0 at every turn. Identical boxes, or flat parts
+overlapping in one plane, exit 0 with an arbitrary order, so a script must read no_order as well.
+no_order also counts overlaps hidden behind a third part: a listed group can sometimes be painted
+right in another order.
 ```
 
 </details>
