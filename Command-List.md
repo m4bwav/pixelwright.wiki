@@ -1,6 +1,6 @@
 <!-- wikiwright commands: written from the tool's own help. Run the command again instead of editing. -->
 
-Every command of `pxw.py` 1.41.2, printed from the tool's own help.
+Every command of `pxw.py` 1.42.0, printed from the tool's own help.
 
 | command | what it does |
 |---|---|
@@ -77,6 +77,7 @@ Every command of `pxw.py` 1.41.2, printed from the tool's own help.
 | [`normals`](#normals) | normal map for 2D lights from a sprite, sheet or GIF |
 | [`pack`](#pack) | join frames of one size into a strip |
 | [`aseprite`](#aseprite) | frames (or one strip with --sheet W) to a tagged .aseprite file; no frames = summarise OUT |
+| [`layers`](#layers) | cut a still into named layers, the pixels each part hides filled in |
 | [`iso`](#iso) | square top-down texture to a 2:1 isometric diamond tile, no new colours |
 | [`pixelize`](#pixelize) | flat lineless hi-res art to pixel art: source palette, majority vote per cell, no blends |
 | [`tells`](#tells) | generated-art tells: speckle share, even detail, exact mirror (native scale) |
@@ -91,13 +92,13 @@ Every command of `pxw.py` 1.41.2, printed from the tool's own help.
 
 ```text
 usage: pxw.py [-h] [--version]
-              {make,find,tech,snap,bg,holes,islands,debris,intact,limbcut,rigid,palette,clean,swap,ramp,crop,tile,fit,flash,isoorder,isolines,isocircle,tutorial,parallax,strike,screen,pad,unpad,locality,action-inputs,dirs,font,rotate,stack,cubenet,ladder,legible,carve,tileset,palettes,frames,grid,mask,buildup,assemble,collapse,contact,breathe,idle-breathe,anim,loop,loopcheck,gait,fxcheck,squash,rain,neonrain,snow,shine,glitch,cycle-mirror,loopplan,lines,clusters,ysort,nineslice,overlap,touchup,reflect,shadow,normals,pack,aseprite,iso,pixelize,tells,aa,blocks,offgrid,atlas,review,doctor} ...
+              {make,find,tech,snap,bg,holes,islands,debris,intact,limbcut,rigid,palette,clean,swap,ramp,crop,tile,fit,flash,isoorder,isolines,isocircle,tutorial,parallax,strike,screen,pad,unpad,locality,action-inputs,dirs,font,rotate,stack,cubenet,ladder,legible,carve,tileset,palettes,frames,grid,mask,buildup,assemble,collapse,contact,breathe,idle-breathe,anim,loop,loopcheck,gait,fxcheck,squash,rain,neonrain,snow,shine,glitch,cycle-mirror,loopplan,lines,clusters,ysort,nineslice,overlap,touchup,reflect,shadow,normals,pack,aseprite,layers,iso,pixelize,tells,aa,blocks,offgrid,atlas,review,doctor} ...
 
 pxw.py (pixelwright): real pixel art made from a render, and sprite animation made in code from a
 still.
 
 positional arguments:
-  {make,find,tech,snap,bg,holes,islands,debris,intact,limbcut,rigid,palette,clean,swap,ramp,crop,tile,fit,flash,isoorder,isolines,isocircle,tutorial,parallax,strike,screen,pad,unpad,locality,action-inputs,dirs,font,rotate,stack,cubenet,ladder,legible,carve,tileset,palettes,frames,grid,mask,buildup,assemble,collapse,contact,breathe,idle-breathe,anim,loop,loopcheck,gait,fxcheck,squash,rain,neonrain,snow,shine,glitch,cycle-mirror,loopplan,lines,clusters,ysort,nineslice,overlap,touchup,reflect,shadow,normals,pack,aseprite,iso,pixelize,tells,aa,blocks,offgrid,atlas,review,doctor}
+  {make,find,tech,snap,bg,holes,islands,debris,intact,limbcut,rigid,palette,clean,swap,ramp,crop,tile,fit,flash,isoorder,isolines,isocircle,tutorial,parallax,strike,screen,pad,unpad,locality,action-inputs,dirs,font,rotate,stack,cubenet,ladder,legible,carve,tileset,palettes,frames,grid,mask,buildup,assemble,collapse,contact,breathe,idle-breathe,anim,loop,loopcheck,gait,fxcheck,squash,rain,neonrain,snow,shine,glitch,cycle-mirror,loopplan,lines,clusters,ysort,nineslice,overlap,touchup,reflect,shadow,normals,pack,aseprite,layers,iso,pixelize,tells,aa,blocks,offgrid,atlas,review,doctor}
     make                build sprites from a recipe: snap, cut, palette and clean-up steps on a
                         render, then the gates
     find                find pixel art in folders; --study writes native-pixel copies
@@ -206,6 +207,7 @@ positional arguments:
     pack                join frames of one size into a strip
     aseprite            frames (or one strip with --sheet W) to a tagged .aseprite file; no frames
                         = summarise OUT
+    layers              cut a still into named layers, the pixels each part hides filled in
     iso                 square top-down texture to a 2:1 isometric diamond tile, no new colours
     pixelize            flat lineless hi-res art to pixel art: source palette, majority vote per
                         cell, no blends
@@ -2183,7 +2185,9 @@ Frames (or one strip with --sheet W) to a tagged .aseprite file; no frames = sum
 <details><summary>Usage and options</summary>
 
 ```text
-usage: pxw.py aseprite [-h] [--sheet SHEET] [--duration DURATION] [--tag TAG] out [frames ...]
+usage: pxw.py aseprite [-h] [--sheet SHEET] [--duration DURATION] [--tag TAG] [--layer NAME=FILES]
+                       [--name NAME]
+                       out [frames ...]
 
 positional arguments:
   out
@@ -2194,6 +2198,32 @@ options:
   --sheet SHEET        cut one horizontal strip into frames W pixels wide
   --duration DURATION  ms per frame, one value or a comma list
   --tag TAG            name:FROM-TO[:forward|reverse|pingpong], frames from 0; repeatable
+  --layer NAME=FILES   a layer above the frames: one still, a comma list with one file per frame,
+                       or a strip with --sheet; repeatable, bottom first
+  --name NAME          name of the bottom layer (default: Layer 1)
+```
+
+</details>
+
+## layers
+
+Cut a still into named layers, the pixels each part hides filled in
+
+<details><summary>Usage and options</summary>
+
+```text
+usage: pxw.py layers [-h] --part NAME=MASK [--fill FILL] [--base BASE] still outdir
+
+positional arguments:
+  still
+  outdir
+
+options:
+  -h, --help        show this help message and exit
+  --part NAME=MASK  mask PNG (white = the part) or x0,y0,x1,y1 (x1 and y1 not included);
+                    repeatable, front part first
+  --fill FILL       px each lower layer grows under the parts in front (default 3)
+  --base BASE       name of the layer that keeps the rest
 ```
 
 </details>
