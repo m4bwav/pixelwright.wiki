@@ -17,6 +17,7 @@ Give the output file, then the frames in order. `--duration` takes one value in 
 python pxw.py aseprite walk.aseprite walk0.png walk1.png walk2.png walk3.png --duration 100,80,100,80 --tag walk:0-3
 ```
 
+<!-- outputs: check -->
 ```json
 {
   "ok": true,
@@ -46,6 +47,7 @@ python pxw.py aseprite strip.aseprite walk-strip.png --sheet 16 --duration 100 -
 
 A width that does not divide the strip stops with exit code 1 and writes nothing:
 
+<!-- outputs: check -->
 ```json
 {
   "ok": false,
@@ -55,6 +57,7 @@ A width that does not divide the strip stops with exit code 1 and writes nothing
 
 So do frames of different sizes:
 
+<!-- outputs: check -->
 ```json
 {
   "ok": false,
@@ -70,6 +73,7 @@ With no frames, the command summarises a file it wrote. Each tag is its name, fi
 python pxw.py aseprite strip.aseprite
 ```
 
+<!-- outputs: check -->
 ```json
 {
   "ok": true,
