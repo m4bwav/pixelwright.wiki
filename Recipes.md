@@ -154,6 +154,6 @@ python pxw.py aseprite idle.aseprite idle/knight_?.png --tag idle:0-7
 python pxw.py tileset level.png tiles --cell 16 --flip
 ```
 
-`atlas` shelf-packs mixed sizes into pages with TexturePacker hash JSON and extruded edges. `aseprite` writes a tagged `.aseprite` file. `tileset` removes duplicate cells (flips count as duplicates with `--flip`) and writes `tiles.png` and `tilemap.json`.
+`atlas` shelf-packs mixed sizes into pages with TexturePacker hash JSON and extruded edges. `aseprite` writes a tagged `.aseprite` file with a timing for each frame ([Aseprite](Aseprite)). `tileset` removes duplicate cells (flips count as duplicates with `--flip`) and writes `tiles.png` and `tilemap.json`.
 
 Every picture on this page comes from `.github/images/gallery/make_gallery.py` in the repository, which draws the inputs in code.

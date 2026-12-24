@@ -18,6 +18,7 @@ Using it
 - [Command list](Command-List)
 - [Gates](Gates)
 - [Tutorial cards](Tutorial-Cards)
+- [Aseprite](Aseprite)
 - [FAQ](FAQ)
 - [Works with](Works-with)
 

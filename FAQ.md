@@ -32,6 +32,10 @@ Median cut made 8 and merged two that look alike. Ask for one or two more.
 
 No. It has no network code apart from `review`, which serves on 127.0.0.1 only. Palettes from Lospec or elsewhere are files you download yourself; only PICO-8 ships, because it is CC0 and other palettes carry their own licences.
 
+## Does it work with Aseprite?
+
+Yes. `aseprite` writes frames, timings and tags to an `.aseprite` file, and `touchup` reports what a person changed by hand afterwards. Aseprite itself is optional ([Aseprite](Aseprite)).
+
 ## What about PixelLab?
 
 `pxw.py` never calls it. The skills name PixelLab as a paid route: for a new sprite before make, and as the fallback for motion code cannot fake (a dome opening, an arm unfolding). They say to ask the person first, naming what it is for and what it costs, and to read the key from `PIXELLAB_API_KEY`, never from a file. Its frames come back through the `external` effect, which takes only the region and snaps it to the still's palette. Not run for this wiki.

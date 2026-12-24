@@ -17,7 +17,7 @@ $ echo $?
 0
 ```
 
-PICO-8's 16 colours ship because they are CC0. With `--gpl` the command also writes the palette as a GIMP palette, for Aseprite or GIMP:
+PICO-8's 16 colours ship because they are CC0. With `--gpl` the command also writes the palette as a GIMP palette, for [Aseprite](Aseprite) or GIMP:
 
 ```console
 $ python pxw.py palette cleared.png q.png --palette pico-8 --gpl pico.gpl
