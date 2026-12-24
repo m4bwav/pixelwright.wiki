@@ -106,7 +106,7 @@ python pxw.py aseprite strip.aseprite
 }
 ```
 
-This reader is for pixelwright's own exports. Do not rely on it for a layered or indexed file saved in Aseprite; export a PNG from there instead.
+This reader is for pixelwright's own exports. It refuses an indexed file, and it does not merge layers, so for a file saved in Aseprite export a PNG from there instead.
 
 ## What the file holds
 
@@ -117,7 +117,11 @@ This reader is for pixelwright's own exports. Do not rely on it for a layered or
 
 ## Carry the palette over
 
-`palette` with `--gpl` writes the locked colours as a GIMP palette, which Aseprite can load. See [Palettes](Palettes).
+`palette` with `--gpl` writes the locked colours as a GIMP palette, which Aseprite can load. See [Palettes](Palettes). To turn the sprite into an indexed Aseprite file with that palette, run Aseprite's own command line:
+
+```sh
+aseprite --batch q.png --palette pico.gpl --color-mode indexed --save-as x.aseprite
+```
 
 ## Learn from a hand edit
 
@@ -149,4 +153,4 @@ An Aseprite MCP server lets an agent draw inside the editor. pixelwright does no
 
 ## What was tested
 
-The outputs on this page come from the 1.41.2 release. pixelwright's tests write files and read them back, and when the command was added a separate reader, the `aseprite` package on PyPI, read a 4-frame file too. Opening a file in the Aseprite application, loading the palette there and running an MCP server were not tested for this page.
+The outputs on this page come from the 1.41.2 release. pixelwright's tests write files and read them back, and when the command was added a separate reader, the `aseprite` package on PyPI, read a 4-frame file too. The exports were also opened in Aseprite 1.3.18.7 on Windows, in batch mode. Every frame matched pixel for pixel, the timings and tags were right, the palette loaded, and `touchup` found a pixel that had been changed and saved in Aseprite. Not tested: an Aseprite MCP server.
