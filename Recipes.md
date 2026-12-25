@@ -10,6 +10,7 @@ Contents:
 - [A seamless tile, then an isometric one](#a-seamless-tile-then-an-isometric-one)
 - [Tile families: ground without a visible grid](#tile-families-ground-without-a-visible-grid)
 - [Many icons from one sheet](#many-icons-from-one-sheet)
+- [One template, many skins](#one-template-many-skins)
 - [Check a cut-out and a strip](#check-a-cut-out-and-a-strip)
 - [A colour ramp that does not go chalky](#a-colour-ramp-that-does-not-go-chalky)
 - [An idle loop from one still](#an-idle-loop-from-one-still)
@@ -169,6 +170,25 @@ python pxw.py items sheet.png icons --sheet 2x3 --names potion,ring,melon,sword,
 Every icon is on the same canvas, in one palette, at one pixel size. Items may sit off-centre: a shape is never sliced, and a loose part such as the torch's sparks goes with its item. The ring's inside is cut out because the background is a colour; on a white sheet it would be kept and listed in `background_inside`, since an egg is white too (`--holes 1` cuts it).
 
 The command exits 1 and names the cells that are `missing`, `cut_off` by the image edge, `joined` (two items touch), `off_grid` or `too_big` for `--size`. It cannot tell what an item is, so compare the picture with your names.
+
+## One template, many skins
+
+Since 1.51.0. An interface sheet holds panels, buttons, bars and icons of different sizes, so `items` cannot cut it. `uikit` takes a template of named rectangles. Draw the layout once as flat boxes, let an image model restyle it as often as you like, and cut every answer with the same file:
+
+```json
+{"size": [128, 96], "parts": {"panel": {"rect": [4, 4, 48, 40], "margins": [8, 8, 8, 8]},
+ "button.normal": [60, 4, 40, 14], "button.hover": [60, 24, 40, 14], "bar.fill": [4, 66, 48, 8], "icon-coin": [106, 4, 16, 16]}}
+```
+
+```sh
+python pxw.py uikit sheet.png kit.json out --view v.png
+```
+
+![two sheets with one layout, and a dialog put together from each](images/recipes/uikit.png)
+
+Left, two sheets with the same layout; right, a dialog put together from the parts. The red studs stand over their rectangles, as generated parts often do. A shape goes whole to the rectangle that holds most of it, so nothing is sliced. `out/kit.json` holds each part's file, offset and nine-slice margins, and all states of a button (`button.normal`, `button.hover`) get one canvas.
+
+The sheet needs a transparent background (`bg sheet.png clean.png --key auto` first). The command exits 1 when a part is empty, two shapes are joined, something lies outside all rectangles or the states of a button differ in size. `states_look_alike` is a hint: image models like to draw normal, hover and pressed the same. No template yet? `--propose kit.json` writes the rectangles of the shapes it sees, and you name them.
 
 ## Check a cut-out and a strip
 

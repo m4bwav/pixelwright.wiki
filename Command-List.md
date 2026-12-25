@@ -1,6 +1,6 @@
 <!-- wikiwright commands: written from the tool's own help. Run the command again instead of editing. -->
 
-Every command of `pxw.py` 1.50.1, printed from the tool's own help.
+Every command of `pxw.py` 1.51.0, printed from the tool's own help.
 
 | command | what it does |
 |---|---|
@@ -38,6 +38,7 @@ Every command of `pxw.py` 1.50.1, printed from the tool's own help.
 | [`locality`](#locality) | before/after gate: an image edit changed only inside its edit boxes |
 | [`action-inputs`](#action-inputs) | first/last-frame stills on a floor strip for an i2v character action |
 | [`dirs`](#dirs) | cut a 3x3 eight-direction ring, a 2x2 four-view sheet or a 6x4 walk/attack/hurt sheet into frames, gated |
+| [`uikit`](#uikit) | cut a sheet of interface parts by a template of named rectangles: a new sheet is a new skin |
 | [`items`](#items) | cut one generated sheet of separate things into a sprite each: one pixel grid, one palette, gated |
 | [`font`](#font) | atlas sheet (one character per grid cell) to a TTF, empty cells reported |
 | [`rotate`](#rotate) | rotate pixel art without new colours (RotSprite or nearest) |
@@ -99,13 +100,13 @@ Every command of `pxw.py` 1.50.1, printed from the tool's own help.
 
 ```text
 usage: pxw.py [-h] [--version]
-              {make,find,tech,snap,bg,holes,islands,debris,intact,limbcut,rigid,palette,clean,swap,ramp,crop,tile,tilecheck,tilevary,tilelay,fit,flash,isoorder,isolines,isocircle,tutorial,parallax,strike,screen,pad,unpad,locality,action-inputs,dirs,items,font,rotate,stack,cubenet,ladder,legible,carve,tileset,palettes,frames,grid,mask,buildup,assemble,collapse,contact,breathe,idle-breathe,anim,loop,loopcheck,motion,halo,gait,fxcheck,squash,rain,neonrain,snow,shine,glitch,cycle-mirror,loopplan,lines,clusters,ysort,nineslice,overlap,touchup,reflect,shadow,normals,pack,aseprite,layers,iso,pixelize,rendersheet,tells,aa,blocks,offgrid,atlas,review,doctor} ...
+              {make,find,tech,snap,bg,holes,islands,debris,intact,limbcut,rigid,palette,clean,swap,ramp,crop,tile,tilecheck,tilevary,tilelay,fit,flash,isoorder,isolines,isocircle,tutorial,parallax,strike,screen,pad,unpad,locality,action-inputs,dirs,uikit,items,font,rotate,stack,cubenet,ladder,legible,carve,tileset,palettes,frames,grid,mask,buildup,assemble,collapse,contact,breathe,idle-breathe,anim,loop,loopcheck,motion,halo,gait,fxcheck,squash,rain,neonrain,snow,shine,glitch,cycle-mirror,loopplan,lines,clusters,ysort,nineslice,overlap,touchup,reflect,shadow,normals,pack,aseprite,layers,iso,pixelize,rendersheet,tells,aa,blocks,offgrid,atlas,review,doctor} ...
 
 pxw.py (pixelwright): real pixel art made from a render, and sprite animation made in code from a
 still.
 
 positional arguments:
-  {make,find,tech,snap,bg,holes,islands,debris,intact,limbcut,rigid,palette,clean,swap,ramp,crop,tile,tilecheck,tilevary,tilelay,fit,flash,isoorder,isolines,isocircle,tutorial,parallax,strike,screen,pad,unpad,locality,action-inputs,dirs,items,font,rotate,stack,cubenet,ladder,legible,carve,tileset,palettes,frames,grid,mask,buildup,assemble,collapse,contact,breathe,idle-breathe,anim,loop,loopcheck,motion,halo,gait,fxcheck,squash,rain,neonrain,snow,shine,glitch,cycle-mirror,loopplan,lines,clusters,ysort,nineslice,overlap,touchup,reflect,shadow,normals,pack,aseprite,layers,iso,pixelize,rendersheet,tells,aa,blocks,offgrid,atlas,review,doctor}
+  {make,find,tech,snap,bg,holes,islands,debris,intact,limbcut,rigid,palette,clean,swap,ramp,crop,tile,tilecheck,tilevary,tilelay,fit,flash,isoorder,isolines,isocircle,tutorial,parallax,strike,screen,pad,unpad,locality,action-inputs,dirs,uikit,items,font,rotate,stack,cubenet,ladder,legible,carve,tileset,palettes,frames,grid,mask,buildup,assemble,collapse,contact,breathe,idle-breathe,anim,loop,loopcheck,motion,halo,gait,fxcheck,squash,rain,neonrain,snow,shine,glitch,cycle-mirror,loopplan,lines,clusters,ysort,nineslice,overlap,touchup,reflect,shadow,normals,pack,aseprite,layers,iso,pixelize,rendersheet,tells,aa,blocks,offgrid,atlas,review,doctor}
     make                build sprites from a recipe: snap, cut, palette and clean-up steps on a
                         render, then the gates
     find                find pixel art in folders; --study writes native-pixel copies
@@ -158,6 +159,8 @@ positional arguments:
     action-inputs       first/last-frame stills on a floor strip for an i2v character action
     dirs                cut a 3x3 eight-direction ring, a 2x2 four-view sheet or a 6x4
                         walk/attack/hurt sheet into frames, gated
+    uikit               cut a sheet of interface parts by a template of named rectangles: a new
+                        sheet is a new skin
     items               cut one generated sheet of separate things into a sprite each: one pixel
                         grid, one palette, gated
     font                atlas sheet (one character per grid cell) to a TTF, empty cells reported
@@ -303,8 +306,8 @@ options:
                         walk each cell edge to the nearest strong boundary (auto: when either axis
                         coherence < 0.7)
   --detector {auto,coherence}
-                        auto also checks for blurred, compressed, wide, drifting or
-                        bent grids; coherence is the detector of 1.45 and older alone
+                        auto also checks for blurred, compressed, wide, drifting or bent grids;
+                        coherence is the detector of 1.45 and older alone
   --pitch-fallback {runlen,off}
                         no grid found: snap at the modal same-colour run length (elastic); off
                         keeps the image
@@ -1141,6 +1144,34 @@ options:
   --repeat REPEAT       2x2: silhouette overlap that counts as a repeated view
   --bg BG               hex background (default: the top-left pixel)
   --tol TOL
+```
+
+</details>
+
+## uikit
+
+Cut a sheet of interface parts by a template of named rectangles: a new sheet is a new skin
+
+<details><summary>Usage and options</summary>
+
+```text
+usage: pxw.py uikit [-h] [--reach REACH] [--view VIEW] [--propose TEMPLATE] [--gap GAP]
+                    sheet [template] [outdir]
+
+positional arguments:
+  sheet               the sheet with a transparent background, at the template's size or 2, 3, 4
+                      ... times it
+  template            JSON: {"size": [w, h], "parts": {"panel": [x, y, w, h], "button.hover":
+                      ...}}
+  outdir
+
+options:
+  -h, --help          show this help message and exit
+  --reach REACH       px (of the template) a shape may stand over its rectangle (default 3)
+  --view VIEW         also write the sheet with the rectangles drawn on it; red: empty or too far
+                      over
+  --propose TEMPLATE  write a first template from the shapes on the sheet instead
+  --gap GAP           with --propose: shapes this many px apart are one part (default 2)
 ```
 
 </details>
