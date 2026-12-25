@@ -1,6 +1,6 @@
 <!-- wikiwright commands: written from the tool's own help. Run the command again instead of editing. -->
 
-Every command of `pxw.py` 1.45.0, printed from the tool's own help.
+Every command of `pxw.py` 1.48.1, printed from the tool's own help.
 
 | command | what it does |
 |---|---|
@@ -283,7 +283,7 @@ Find the pixel grid of an enlarged or generated image and write it at native siz
 
 ```text
 usage: pxw.py snap [-h] [--scale SCALE] [--offset OFFSET] [--max MAX] [--elastic {auto,on,off}]
-                   [--pitch-fallback {runlen,off}]
+                   [--detector {auto,coherence}] [--pitch-fallback {runlen,off}]
                    input out
 
 positional arguments:
@@ -298,6 +298,9 @@ options:
   --elastic {auto,on,off}
                         walk each cell edge to the nearest strong boundary (auto: when either axis
                         coherence < 0.7)
+  --detector {auto,coherence}
+                        auto also checks for blurred, compressed, wide or drifting grids;
+                        coherence is the detector of 1.45 and older alone
   --pitch-fallback {runlen,off}
                         no grid found: snap at the modal same-colour run length (elastic); off
                         keeps the image
@@ -494,7 +497,8 @@ usage: pxw.py palette [-h] [--palette PALETTE] [--colours COLOURS]
                       [--dither {bayer2,bayer4,bayer8,fs,atkinson}]
                       [--dither-strength DITHER_STRENGTH] [--sort {luma,hue,sat,val}]
                       [--dither-space {srgb,linear}] [--max-step MAX_STEP] [--gpl GPL]
-                      [--reduce {median,merge}] [--merge-threshold MERGE_THRESHOLD] [--hue-gate]
+                      [--reduce {median,merge,cluster}] [--merge-threshold MERGE_THRESHOLD]
+                      [--hue-gate]
                       input out
 
 positional arguments:
@@ -514,9 +518,10 @@ options:
   --dither-space {srgb,linear}
   --max-step MAX_STEP   no dither between colours further apart in OKLab lightness
   --gpl GPL
-  --reduce {median,merge}
-                        --colours picker: median cut (averaged boxes) or merge (frequency-ordered
-                        OKLab, no invented colours)
+  --reduce {median,merge,cluster}
+                        --colours picker: median cut (averaged boxes), merge (frequency-ordered
+                        OKLab) or cluster (k-means in OKLab, nearest to the source); the last two
+                        invent no colours
   --merge-threshold MERGE_THRESHOLD
                         OKLab distance that joins a colour to a cluster
   --hue-gate            exit 1 when an area changes hue at the snap (shift.hue_areas; always

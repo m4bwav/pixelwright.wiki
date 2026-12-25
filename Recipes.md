@@ -3,6 +3,8 @@ Short, tested routes for jobs that come up often. Each one is a few `pxw.py` com
 Contents:
 
 - [A game sprite from an image model's render](#a-game-sprite-from-an-image-models-render)
+- [Rescue a blurred or compressed enlargement](#rescue-a-blurred-or-compressed-enlargement)
+- [Remove a painted checkerboard](#remove-a-painted-checkerboard)
 - [Match a sprite to the rest of the set](#match-a-sprite-to-the-rest-of-the-set)
 - [A Game Boy or PICO-8 version](#a-game-boy-or-pico-8-version)
 - [A seamless tile, then an isometric one](#a-seamless-tile-then-an-isometric-one)
@@ -36,6 +38,32 @@ python pxw.py make recipe.json out
 | ![render](images/recipes/make-render.png) | ![sprite](images/recipes/make-sprite-8x.png) |
 
 When the grid is wrong, look at it alone first: `python pxw.py snap render.png snapped.png` reports the scale and offset it found. If the render is flat hi-res art with no grid at all, use `pixelize` instead: `python pxw.py pixelize art.png out.png --height 32 --colours 12`. To see whether a sprite still carries generator tells (speckle, even detail, an exact mirror), run `python pxw.py tells out/mushroom.png`. More: [Making pixel art](Making-Pixel-Art).
+
+## Rescue a blurred or compressed enlargement
+
+Since 1.46.0. A sprite that was enlarged smoothly, saved as a JPEG or shot from a screen has no hard edges left. `snap` finds its grid from the rhythm of the colour changes. This 48x48 sprite was enlarged 6.4 times with bilinear filtering and saved at JPEG quality 60:
+
+```sh
+python pxw.py snap blurry.jpg clean.png
+python pxw.py palette clean.png final.png --colours 16 --reduce cluster
+```
+
+![the blurred JPEG beside the sprite that snap returns](images/recipes/snap-rescue.png)
+
+`"pitch_source": "spectrum"` says that this second detector found the grid, and `contrast` how clear it was (near 0 is clear, near 0.7 is a guess). Check `native` against the size you expect. When it is wrong, give the scale: `--scale 6.4`. Warped enlargements and very plain drawings are the usual misses. `--detector coherence` gives the result of 1.45.
+
+## Remove a painted checkerboard
+
+Since 1.47.0. Asked for a transparent background, many image models paint the grey and white squares instead. `bg` recognises them along the border and clears both greys. Cut first, on the full-size picture, then snap:
+
+```sh
+python pxw.py bg board.png cut.png
+python pxw.py snap cut.png sprite.png
+```
+
+![the picture with painted squares beside the finished sprite on green](images/recipes/checkerboard-cut.png)
+
+`checkerboard` in the output holds the two greys. The hint about a blend halo needs no action here, because `snap` drops that rim. Squares seen through a ring or under an arm stay; `--holes 30` clears those too.
 
 ## Match a sprite to the rest of the set
 

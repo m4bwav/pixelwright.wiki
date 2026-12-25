@@ -80,6 +80,9 @@ Every release is a tag with a GitHub release and no files attached; `claude plug
 | `v1.43.0` | 2026-12-25 | `tilecheck`, `tilevary`, `tilelay` ([Tile families](Recipes#tile-families-ground-without-a-visible-grid)) |
 | `v1.44.0` | 2026-12-25 | `halo`, `motion` ([Check a cut-out and a strip](Recipes#check-a-cut-out-and-a-strip)) |
 | `v1.45.0` | 2026-12-25 | `items` ([Many icons from one sheet](Recipes#many-icons-from-one-sheet)); `halo --fix` exits 1 when the rim is still there |
+| `v1.46.0`, `v1.46.1` | 2026-12-25 | `snap` finds the grid of blurred, compressed and wide enlargements ([Rescue](Recipes#rescue-a-blurred-or-compressed-enlargement)) and takes the middle of each cell. Results change where the two detectors disagree; `--detector coherence` gives the old ones |
+| `v1.47.0` | 2026-12-25 | `bg` clears a painted transparency checkerboard ([Recipe](Recipes#remove-a-painted-checkerboard)) |
+| `v1.48.0`, `v1.48.1` | 2026-12-25 | `palette --reduce cluster`; an unknown `reduce` in a recipe is now an error; `snap` finds the grid behind a few big shapes |
 
 What 0.8.2 holds, from the CHANGELOG:
 

@@ -20,13 +20,17 @@ Yes. A 5.5x upscale read as 5.498, with the right 20x20 native size ([Making pix
 
 The background step runs by default and clears every border-connected pixel near the most common border colour. On art with no flat ground it eats into the picture: 4,030 of 12,288 pixels of the painted gradient. Put `"background": "none"` in the recipe.
 
+## Why is there a grey and white checkerboard in my sprite?
+
+The image model painted it. Run `bg` on the full-size picture before `snap` ([recipe](Recipes#remove-a-painted-checkerboard)).
+
 ## Do I need artwright?
 
 No. Without it the `aw_pixel` gate says `skipped` and everything else runs. With it, use pixelwright 0.6.1 and artwright 0.4.1 or later together. The current archive run used pixelwright 0.8.4 with artwright 0.7.0. With pixelwright 0.6.0 or artwright 0.4.0, sprites with a dark outline against transparency failed the verdict ([Gates](Gates#artwrights-verdict)).
 
 ## I asked for 8 colours and got 7
 
-Median cut made 8 and merged two that look alike. Ask for one or two more.
+Median cut made 8 and merged two that look alike. Ask for one or two more, or use `--reduce cluster`, which also stays nearer to the source.
 
 ## Does `pxw.py` use the network?
 

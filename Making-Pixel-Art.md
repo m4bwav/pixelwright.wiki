@@ -100,6 +100,8 @@ $ echo $?
 0
 ```
 
+Since 1.46.0 a second detector checks this one. When it finds a clear grid of another size, its result is used and the output says `"pitch_source": "spectrum"`, with `contrast` in place of the coherence ([Rescue a blurred or compressed enlargement](Recipes#rescue-a-blurred-or-compressed-enlargement)).
+
 ### Too few edges to be a grid
 
 A few colour edges always line up with some period by chance. Since 0.8.0 `snap` asks for enough edges first: fewer than 8 edge positions, or a best coherence under 0.5 or under 2.8 divided by the square root of the edge count, means no grid. (The skill's recipe reference says random edges reach about 2.6 divided by that root one time in 20.) One axis with no grid takes the other axis's scale only when that axis rests on 16 or more edges.
@@ -235,6 +237,8 @@ $ echo $?
 
 `enclosed_cleared` (since 0.8.0) counts the pixels cleared by `--holes`, below; it is 0 without it.
 
+Two neutral greys that take turns along the border are a painted transparency checkerboard. Since 1.47.0 `bg` clears both and reports them as `checkerboard` ([Remove a painted checkerboard](Recipes#remove-a-painted-checkerboard)).
+
 ### Enclosed holes
 
 The flood fill starts at the border, so ground colour inside a ring, a handle or the gap between an arm and the body stays. `--holes N` (in a recipe, `"background": {"holes": N}`) also clears enclosed patches of the ground colour of N pixels or more. It is off by default, since a window that shows the sky may be meant. The input is a blue square with an 8x8 hole on a magenta ground:
@@ -334,6 +338,8 @@ $ python pxw.py palette cleared.png pico.png --palette pico-8
 $ echo $?
 0
 ```
+
+Without a palette, `--colours N` picks the colours from the image. `--reduce` says how: `median` (the default), `merge` (joins the closest pair again and again, keeps tiny accents best) or `cluster` (since 1.48.0). On 68 sprites at 16 colours `cluster` came nearest to the source: a mean colour error of 1.3, against 1.8 for `merge` and 3.0 for `median`.
 
 ## Clean
 
