@@ -1,6 +1,6 @@
 <!-- wikiwright commands: written from the tool's own help. Run the command again instead of editing. -->
 
-Every command of `pxw.py` 1.52.0, printed from the tool's own help.
+Every command of `pxw.py` 1.54.0, printed from the tool's own help.
 
 | command | what it does |
 |---|---|
@@ -584,22 +584,24 @@ Recolour by an exact colour map: team colours, enemy tiers, night tiles
 
 ```text
 usage: pxw.py swap [-h] [--map MAP] [--from SRC] [--to DST] [--ramp RAMP] [--step STEP]
-                   [--mask MASK] [--palette PALETTE]
+                   [--mask MASK] [--palette PALETTE] [--by {touch,colour}]
                    input out
 
 positional arguments:
-  input              a PNG, or a folder of PNGs (frames)
-  out                a PNG, or a folder when input is one
+  input                a PNG, or a folder of PNGs (frames)
+  out                  a PNG, or a folder when input is one
 
 options:
-  -h, --help         show this help message and exit
-  --map MAP          JSON object: each hex colour to its replacement
-  --from SRC         palette file, index to index with --to
+  -h, --help           show this help message and exit
+  --map MAP            JSON object: each hex colour to its replacement
+  --from SRC           palette file, index to index with --to
   --to DST
-  --ramp RAMP        palette file, dark to light: each colour to the entry at its lightness rank
-  --step STEP        +N lighter or -N darker along each colour's palette ramp
-  --mask MASK        with --step: only pixels white in this PNG
-  --palette PALETTE  with --step: ramps from this palette (default: the image's own colours)
+  --ramp RAMP          palette file, dark to light: each colour to the entry at its lightness rank
+  --step STEP          +N lighter or -N darker along each colour's palette ramp
+  --mask MASK          with --step: only pixels white in this PNG
+  --palette PALETTE    with --step: ramps from this palette (default: the image's own colours)
+  --by {touch,colour}  with --step and no --palette: find ramps by which colours touch (default),
+                       or by hue and chroma alone, as before 1.53.0
 ```
 
 </details>
@@ -2390,7 +2392,7 @@ Normal map for 2D lights from a sprite, sheet or GIF
 ```text
 usage: pxw.py normals [-h] [--name NAME] [--frame-size FRAME_SIZE] [--green-down]
                       [--strength STRENGTH] [--shape SHAPE] [--detail DETAIL] [--relit]
-                      [--zoom ZOOM]
+                      [--materials JSON] [--zoom ZOOM]
                       input outdir
 
 positional arguments:
@@ -2407,6 +2409,10 @@ options:
   --shape SHAPE         silhouette volume
   --detail DETAIL       how much painted lightness becomes relief
   --relit               also write <name>_relit.png: source | normals | lit from upper left
+  --materials JSON      also write <name>_m.png (R glow, G roughness, B metal) and <name>_e.png
+                        (the glowing pixels alone): {"lamp": {"colours": ["ffe28a"], "glow": 1,
+                        "box": [x, y, w, h]}, "steel": {"colours": [...], "rough": 0.3, "metal":
+                        1}}; with --relit also <name>_dark.png
   --zoom ZOOM
 ```
 

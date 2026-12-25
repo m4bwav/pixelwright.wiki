@@ -10,6 +10,8 @@ Contents:
 - [A seamless tile, then an isometric one](#a-seamless-tile-then-an-isometric-one)
 - [Tile families: ground without a visible grid](#tile-families-ground-without-a-visible-grid)
 - [Hexagon tiles](#hexagon-tiles)
+- [One step lighter or darker](#one-step-lighter-or-darker)
+- [What glows and what shines](#what-glows-and-what-shines)
 - [Many icons from one sheet](#many-icons-from-one-sheet)
 - [One template, many skins](#one-template-many-skins)
 - [Check a cut-out and a strip](#check-a-cut-out-and-a-strip)
@@ -171,6 +173,43 @@ Left, 32 px tiles cut straight out of a paving and a floor; right, the tiles `he
 Give it a texture larger than the tile, or one that wraps. Rows such as boards and bricks have to fit: for a pointy tile their spacing divides 3/4 of its height, so 4, 6, 8 or 12 px on a 32 px tile (the floor above has 12). With `--flat` it has to divide half of the height.
 
 `hextile hex.png --check` tests a finished tile and exits 1 on a gap, an extra pixel or a seam. It follows the outline only: it caught the paving on the left, not the floor. Look at the `--map` picture. On ground with small, even marks, such as water, a straight cut is already fine.
+
+## One step lighter or darker
+
+A damaged, frozen or hidden version of a sprite often needs every colour one step along its own ramp. Since 1.53.0 `swap --step` works out the ramps from which colours touch:
+
+```sh
+python pxw.py swap king.png king-dark.png --step -1
+```
+
+![a king: as drawn, the old way one step lighter and darker, the new way one step lighter and darker](images/recipes/swap-step.png)
+
+From the left: the king as drawn; one step lighter and darker by colour alone, as before 1.53.0, where the robe turns to skin and the face to fur; one step lighter and darker now. `steps` in the output lists every move, so you can see what went where.
+
+- The lightest tone of a material stays with `+1` and the darkest with `-1`: there is nothing further on the ramp. No new colours are made.
+- It is right in about 94 of 100 steps on test sprites, so look at the result. Above, with `-1`, the darkest tone of the fur took a red from the robe it touches.
+- `--mask` limits the change to one part. `--palette colours.hex` takes the steps from your own list of colours instead. `--by colour` is the way it worked before.
+
+## What glows and what shines
+
+A normal map alone lets a lantern go dark with the room, and steel looks like cloth. Since 1.54.0 you can say which colours glow, shine or are metal:
+
+```json
+{"flame": {"colours": ["fff0a8", "f8b84a"], "glow": 1, "box": [30, 20, 12, 14]},
+ "steel": {"colours": ["6c7488", "9aa4b8", "ccd6e4"], "rough": 0.35, "metal": 1}}
+```
+
+```sh
+python pxw.py normals guard.png out --materials materials.json --relit
+```
+
+![a guard with a lantern: by day, in the dark with the normal map alone, in the dark with the materials, the packed map, the glowing pixels](images/recipes/materials.png)
+
+From the left: the sprite by day, in the dark with the normal map alone, in the dark with the materials, the packed map (red glow, green roughness, blue metal) and the glowing pixels alone.
+
+- The trim on the shirt has the flame's colour. The `box` (x, y, width, height) keeps the glow to the lantern.
+- The command exits 1 on a colour the sprite lacks and on pixels that are in two materials. `areas` in the output shows where each material was found.
+- In Unity's 2D renderer the packed map goes in as `_MaskTex`, where a light can add to the red channel only. In Godot, put the glowing pixels on a second, unlit sprite above the first. Both are from the engines' documents and were not tried in an engine.
 
 ## Many icons from one sheet
 
