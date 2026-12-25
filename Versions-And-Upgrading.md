@@ -87,6 +87,7 @@ Every release is a tag with a GitHub release and no files attached; `claude plug
 | `v1.49.0` | 2026-12-25 | `rendersheet` ([A 3D model in every direction](Recipes#a-3d-model-in-every-direction)) |
 | `v1.49.1` | 2026-12-25 | `snap` finds the size of plain drawings after a smooth enlargement ([Recipe](Recipes#rescue-a-blurred-or-compressed-enlargement)) |
 | `v1.50.0` | 2026-12-25 | `snap` reads grids that wave or drift; it takes about twice as long ([Recipe](Recipes#a-grid-that-bends)) |
+| `v1.50.1` | 2026-12-25 | `halo` finds and removes rims two pixels wide ([Recipe](Recipes#check-a-cut-out-and-a-strip)); `tilecheck` calls fewer false seams on flat tiles; `tilevary --keep-colours` keeps the ground ([Recipe](Recipes#tile-families-ground-without-a-visible-grid)) |
 
 What 0.8.2 holds, from the CHANGELOG:
 

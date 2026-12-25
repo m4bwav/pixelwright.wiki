@@ -144,6 +144,16 @@ python pxw.py tilelay map grass.png family/*.png --feature flower.png
 
 PowerShell does not expand `family/*.png`; name the files there.
 
+A feature tile can come from an image model: hand it the tile, ask for one flower in the middle, and give the answer to `tilevary`. Such a model shifts every colour of the ground a little, and the tile then shows as a patch. `--keep-colours` takes only what was really added, since 1.50.1 without the shifted ground:
+
+```sh
+python pxw.py tilevary meadow.png family --from flower.png --keep-colours
+```
+
+![flower tiles in a meadow, as the model gave them and after --keep-colours](images/recipes/tile-feature.png)
+
+Here it took 8 of 1,024 pixels, the flower. That flower is drawn; from a real edit model it took 10 to 46 pixels of a 32 px tile.
+
 ## Many icons from one sheet
 
 Since 1.45.0. Ask an image model for sixteen items on one sheet, "a 4 by 4 grid of sixteen separate small items, evenly spaced with wide empty gaps, on a flat solid bright green background", and they share light, outline and pixel size. Then:
@@ -170,7 +180,11 @@ python pxw.py halo gem.png --view halo.png --fix gem-clean.png
 
 ![the gem on black, white and magenta, and its rim marked](images/recipes/halo-view.png)
 
-`halo` names the colour (`white` here) and the share of the edge that carries it. Without `--fix` it exits 1 from a share of 0.2 up; with it, the exit code is about the file it wrote. It sees a rim one pixel wide, so bring a large cut-out to native size first. A black background looks like a dark outline and is not found.
+`halo` names the colour (`white` here) and the share of the edge that carries it. Without `--fix` it exits 1 from a share of 0.2 up; with it, the exit code is about the file it wrote. It sees a rim of one or two pixels (`rim_px` in the output; two since 1.50.1), so bring a large cut-out to native size first. A black background looks like a dark outline and is not found.
+
+![a lantern with a white rim two pixels wide, and after halo --fix](images/recipes/halo-two-px.png)
+
+The lantern lost 214 of its 216 rim pixels and none of its own. The two that stayed sit in the corners above the foot; look for such corners after `--fix`.
 
 `motion` shows where a strip, a GIF or a folder of frames changes:
 

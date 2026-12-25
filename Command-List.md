@@ -1,6 +1,6 @@
 <!-- wikiwright commands: written from the tool's own help. Run the command again instead of editing. -->
 
-Every command of `pxw.py` 1.50.0, printed from the tool's own help.
+Every command of `pxw.py` 1.50.1, printed from the tool's own help.
 
 | command | what it does |
 |---|---|
