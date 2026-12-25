@@ -51,7 +51,11 @@ python pxw.py palette clean.png final.png --colours 16 --reduce cluster
 
 ![the blurred JPEG beside the sprite that snap returns](images/recipes/snap-rescue.png)
 
-`"pitch_source": "spectrum"` says that this second detector found the grid, and `contrast` how clear it was (near 0 is clear, near 0.7 is a guess). Check `native` against the size you expect. When it is wrong, give the scale: `--scale 6.4`. Warped enlargements and very plain drawings are the usual misses. `--detector coherence` gives the result of 1.45.
+`"pitch_source": "refit"` in the output says that `snap` enlarged the sprite again and got the same picture, so the size is sure. Since 1.49.1 this also works for plain drawings, which have few edges to measure. Of these four, enlarged 4.4, 6.4, 7.3 and 9.3 times and saved at JPEG quality 70, 15 of 16 come back at their size; 1.48.2 got none:
+
+![four plain drawings as blurred JPEGs, above the sprites that snap returns](images/recipes/snap-plain.png)
+
+It needs the whole picture. On a crop, `"pitch_source": "spectrum"` names the second detector, and `contrast` how clear the grid was (near 0 is clear, near 0.7 is a guess). Check `native` against the size you expect. When it is wrong, give the scale: `--scale 6.4`. Warped enlargements are the usual miss. `--detector coherence` gives the result of 1.45.
 
 ### Finished sprites stay as they are
 

@@ -6,7 +6,7 @@ It does not render images: an image generator such as ComfyUI or PixelLab does. 
 
 **1.0.0** (2026-12-03) is the first stable release: the commands, the make recipe and the animation brief keep their meaning until 2.0. Since 0.8.4, the last version these pages described, `pxw.py` grew from 18 commands to 47: tiles and isometric tiles, ramps, RotSprite rotation, sprite stacks, normal maps, shadows, atlases, `.aseprite` export ([Aseprite](Aseprite)), model-animation cleanup (`anim`, `loopcheck`, `fxcheck`) and more. [Recipes](Recipes) shows the common jobs end to end; [Gallery](Gallery) shows every picture on one page; [Effects catalog](Effects-Catalog) shows forty-six animated effects with the command or brief behind each; [Commands](Commands) lists every command; [Versions and upgrading](Versions-And-Upgrading) has the release list. The longer pages (Making pixel art, Palettes, Animating a sprite, Gates) were written and checked against 0.8.4; what they show still works in 1.0.0, but they do not cover the newer commands.
 
-Newest, from 1.43.0 to 1.49.0: [a 3D model in every direction](Recipes#a-3d-model-in-every-direction), [rescue a blurred enlargement](Recipes#rescue-a-blurred-or-compressed-enlargement), [remove a painted checkerboard](Recipes#remove-a-painted-checkerboard), [tile families](Recipes#tile-families-ground-without-a-visible-grid), [many icons from one sheet](Recipes#many-icons-from-one-sheet), and [checks for a cut-out and a strip](Recipes#check-a-cut-out-and-a-strip).
+Newest, from 1.43.0 to 1.49.1: [a 3D model in every direction](Recipes#a-3d-model-in-every-direction), [rescue a blurred enlargement](Recipes#rescue-a-blurred-or-compressed-enlargement), [remove a painted checkerboard](Recipes#remove-a-painted-checkerboard), [tile families](Recipes#tile-families-ground-without-a-visible-grid), [many icons from one sheet](Recipes#many-icons-from-one-sheet), and [checks for a cut-out and a strip](Recipes#check-a-cut-out-and-a-strip).
 
 | A model's render | `make` | `normals --relit` | `idle-breathe` |
 |:---:|:---:|:---:|:---:|
@@ -66,7 +66,7 @@ Inputs were pictures drawn in code: the mushroom render, a forge still, a gradie
 - [Palettes](Palettes): PICO-8, palette files, a set's own colours, extracting N colours, dithering.
 - [Animating a sprite](Animating-A-Sprite): a brief, regions, frames, construction, the review page.
 - [Commands](Commands): the `pxw.py` commands in use; the 0.8.4 set in depth, with its options, output fields, streams and exit codes.
-- [Command list](Command-List): every command of `pxw.py` 1.49.0 with its options, from the tool's own help.
+- [Command list](Command-List): every command of `pxw.py` 1.49.1 with its options, from the tool's own help.
 - [Gates](Gates): what each make and animation gate checks, failing examples, a CI check.
 - [Versions and upgrading](Versions-And-Upgrading): each release, and what changed up to 1.0.0.
 - [Coming from spritewright](Coming-From-Spritewright): what was renamed and what still works.
