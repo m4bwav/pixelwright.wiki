@@ -54,7 +54,7 @@ python pxw.py palette clean.png final.png --colours 16 --reduce cluster
 
 ### Finished sprites stay as they are
 
-Since 1.48.2 `snap` is safe to run on a folder that mixes enlargements with finished sprites. Up to 1.48.1 it shrank four of these five to about half size or less; now all five come back pixel for pixel, at their own size and after a 6x enlargement:
+Since 1.48.2 `snap` is safe to run on a folder that mixes enlargements with finished sprites. Up to 1.48.1 it shrank four of these five, the 32x36 ghost to 6x8. Now all five come back pixel for pixel, at their own size and after a clean 6x enlargement:
 
 ```sh
 python pxw.py snap key.png out.png
