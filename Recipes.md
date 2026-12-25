@@ -15,6 +15,7 @@ Contents:
 - [An idle loop from one still](#an-idle-loop-from-one-still)
 - [A living scene from one still: water, weather, light](#a-living-scene-from-one-still-water-weather-light)
 - [Clean a model's effect GIF into one sheet](#clean-a-models-effect-gif-into-one-sheet)
+- [A 3D model in every direction](#a-3d-model-in-every-direction)
 - [Lights, shadows and rotations for an engine](#lights-shadows-and-rotations-for-an-engine)
 - [Ship: atlas, Aseprite, tileset](#ship-atlas-aseprite-tileset)
 
@@ -232,6 +233,31 @@ python pxw.py fxcheck fx/boom_sheet.json
 ```
 
 If `anim` finds no shared grid (soft "HD pixel art" has none), measure one art pixel on a zoomed frame and pass `--scale`. For loops, add `--find-loop` to `anim` and `--loop` to `fxcheck`. Before generating an effect at all, check whether a ready-made pixelfx effect fits; the make skill lists that route first.
+
+## A 3D model in every direction
+
+A unit that turns needs the same shape in every facing. Build it once in 3D, render it turned, and reduce all renders together. Factorio's objects are rendered from 3D models too ([Friday Facts 19](https://www.factorio.com/blog/post/fff-19), [146](https://factorio.com/blog/post/fff-146)); the pixel grid and the palette are pixelwright's part. Needs [polywright](https://github.com/m4bwav/polywright) 1.4.0 and Blender for the renders; the tank is polywright's `examples/tank.py`.
+
+<!-- snippets: skip (needs Blender and polywright) -->
+```sh
+python pw.py bpy examples/tank.py -- /full/path/tank.blend
+python pw.py directions tank.blend --out renders --directions 8 --canvas 64
+python pxw.py rendersheet renders out --name tank --keep barrel,antenna --tint team,radar
+```
+
+| One render | `rendersheet`: eight facings, one palette |
+|:---:|:---:|
+| ![render](images/recipes/rendersheet-render.png) | ![eight facings](images/recipes/rendersheet-tank.png) |
+
+A rigged GLB with several clips works the same way: `pw.py directions hero.glb --clip Walk --frames 6 --canvas 32x48` gives a sheet with a row per facing.
+
+![walking figure in four facings](images/recipes/rendersheet-walk.gif)
+
+- `--keep` names thin parts that must not break up; `--tint` writes a grey mask sheet for team colours; `--outline auto` draws an outline.
+- The shadow is a sheet of its own with its own cell size and pivot. Draw all shadows first, then the units.
+- `tank.json` holds the cell of every facing and frame and the pivot, which is the same pixel in all of them.
+- A warning such as `no palette colour is near barrel` means the palette is too small: raise `--colours`.
+- Look at `tank_preview.png` before you use the sheet. Renders from another program work too: the file layout is in [from-3d.md](https://github.com/m4bwav/pixelwright/blob/main/skills/pixelwright-make/references/from-3d.md).
 
 ## Lights, shadows and rotations for an engine
 

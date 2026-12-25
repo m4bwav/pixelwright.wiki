@@ -84,6 +84,7 @@ Every release is a tag with a GitHub release and no files attached; `claude plug
 | `v1.47.0` | 2026-12-25 | `bg` clears a painted transparency checkerboard ([Recipe](Recipes#remove-a-painted-checkerboard)) |
 | `v1.48.0`, `v1.48.1` | 2026-12-25 | `palette --reduce cluster`; an unknown `reduce` in a recipe is now an error; `snap` finds the grid behind a few big shapes |
 | `v1.48.2` | 2026-12-25 | `snap` returns finished sprites unchanged ([Recipe](Recipes#finished-sprites-stay-as-they-are)) |
+| `v1.49.0` | 2026-12-25 | `rendersheet` ([A 3D model in every direction](Recipes#a-3d-model-in-every-direction)) |
 
 What 0.8.2 holds, from the CHANGELOG:
 

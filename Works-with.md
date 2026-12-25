@@ -10,6 +10,16 @@ pixelwright works on its own. These plugins either call it or are called by it. 
 
 **Use both when** you want an outside check on the result, not only pixelwright's own gates.
 
+## polywright
+
+[polywright](https://github.com/m4bwav/polywright): `pw.py directions` renders a 3D model in 4, 8 or 16 facings with its shadow, part colours and normals, and `rendersheet` makes one pixel art sheet of it.
+
+**Handoff.** A folder with the renders and `directions.json` (canvas, scale, pivot, facings, part colours). `rendersheet` also reads such a folder from any other renderer.
+
+**Example.** [A 3D model in every direction](Recipes#a-3d-model-in-every-direction).
+
+**Use both when** a unit has to turn or walk in eight facings and must stay the same unit.
+
 ## sfxwright
 
 [sfxwright](https://github.com/m4bwav/sfxwright): pixelwright makes no sound. With sfxwright installed, the actions that need sound go to it (`synth retro` suits pixel games and needs no model), and its `sounds.json` pairs files with strips.

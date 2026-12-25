@@ -1,6 +1,6 @@
 <!-- wikiwright commands: written from the tool's own help. Run the command again instead of editing. -->
 
-Every command of `pxw.py` 1.48.1, printed from the tool's own help.
+Every command of `pxw.py` 1.49.0, printed from the tool's own help.
 
 | command | what it does |
 |---|---|
@@ -86,6 +86,7 @@ Every command of `pxw.py` 1.48.1, printed from the tool's own help.
 | [`layers`](#layers) | cut a still into named layers, the pixels each part hides filled in |
 | [`iso`](#iso) | square top-down texture to a 2:1 isometric diamond tile, no new colours |
 | [`pixelize`](#pixelize) | flat lineless hi-res art to pixel art: source palette, majority vote per cell, no blends |
+| [`rendersheet`](#rendersheet) | a 3D model rendered to N facings (polywright's pw.py directions) to one pixel art sheet: one palette, grid and pivot, plus shadow, tint and normal sheets |
 | [`tells`](#tells) | generated-art tells: speckle share, even detail, exact mirror (native scale) |
 | [`aa`](#aa) | anti-alias check: halftone value between its two colours, no AA on 1:1 or straight steps, concentric bands |
 | [`blocks`](#blocks) | is it pixel art everywhere: block size, then per-tile grid and flatness; --expect WxH, --heatmap, --fix (snap to the found grid) |
@@ -98,13 +99,13 @@ Every command of `pxw.py` 1.48.1, printed from the tool's own help.
 
 ```text
 usage: pxw.py [-h] [--version]
-              {make,find,tech,snap,bg,holes,islands,debris,intact,limbcut,rigid,palette,clean,swap,ramp,crop,tile,tilecheck,tilevary,tilelay,fit,flash,isoorder,isolines,isocircle,tutorial,parallax,strike,screen,pad,unpad,locality,action-inputs,dirs,items,font,rotate,stack,cubenet,ladder,legible,carve,tileset,palettes,frames,grid,mask,buildup,assemble,collapse,contact,breathe,idle-breathe,anim,loop,loopcheck,motion,halo,gait,fxcheck,squash,rain,neonrain,snow,shine,glitch,cycle-mirror,loopplan,lines,clusters,ysort,nineslice,overlap,touchup,reflect,shadow,normals,pack,aseprite,layers,iso,pixelize,tells,aa,blocks,offgrid,atlas,review,doctor} ...
+              {make,find,tech,snap,bg,holes,islands,debris,intact,limbcut,rigid,palette,clean,swap,ramp,crop,tile,tilecheck,tilevary,tilelay,fit,flash,isoorder,isolines,isocircle,tutorial,parallax,strike,screen,pad,unpad,locality,action-inputs,dirs,items,font,rotate,stack,cubenet,ladder,legible,carve,tileset,palettes,frames,grid,mask,buildup,assemble,collapse,contact,breathe,idle-breathe,anim,loop,loopcheck,motion,halo,gait,fxcheck,squash,rain,neonrain,snow,shine,glitch,cycle-mirror,loopplan,lines,clusters,ysort,nineslice,overlap,touchup,reflect,shadow,normals,pack,aseprite,layers,iso,pixelize,rendersheet,tells,aa,blocks,offgrid,atlas,review,doctor} ...
 
 pxw.py (pixelwright): real pixel art made from a render, and sprite animation made in code from a
 still.
 
 positional arguments:
-  {make,find,tech,snap,bg,holes,islands,debris,intact,limbcut,rigid,palette,clean,swap,ramp,crop,tile,tilecheck,tilevary,tilelay,fit,flash,isoorder,isolines,isocircle,tutorial,parallax,strike,screen,pad,unpad,locality,action-inputs,dirs,items,font,rotate,stack,cubenet,ladder,legible,carve,tileset,palettes,frames,grid,mask,buildup,assemble,collapse,contact,breathe,idle-breathe,anim,loop,loopcheck,motion,halo,gait,fxcheck,squash,rain,neonrain,snow,shine,glitch,cycle-mirror,loopplan,lines,clusters,ysort,nineslice,overlap,touchup,reflect,shadow,normals,pack,aseprite,layers,iso,pixelize,tells,aa,blocks,offgrid,atlas,review,doctor}
+  {make,find,tech,snap,bg,holes,islands,debris,intact,limbcut,rigid,palette,clean,swap,ramp,crop,tile,tilecheck,tilevary,tilelay,fit,flash,isoorder,isolines,isocircle,tutorial,parallax,strike,screen,pad,unpad,locality,action-inputs,dirs,items,font,rotate,stack,cubenet,ladder,legible,carve,tileset,palettes,frames,grid,mask,buildup,assemble,collapse,contact,breathe,idle-breathe,anim,loop,loopcheck,motion,halo,gait,fxcheck,squash,rain,neonrain,snow,shine,glitch,cycle-mirror,loopplan,lines,clusters,ysort,nineslice,overlap,touchup,reflect,shadow,normals,pack,aseprite,layers,iso,pixelize,rendersheet,tells,aa,blocks,offgrid,atlas,review,doctor}
     make                build sprites from a recipe: snap, cut, palette and clean-up steps on a
                         render, then the gates
     find                find pixel art in folders; --study writes native-pixel copies
@@ -228,6 +229,9 @@ positional arguments:
     iso                 square top-down texture to a 2:1 isometric diamond tile, no new colours
     pixelize            flat lineless hi-res art to pixel art: source palette, majority vote per
                         cell, no blends
+    rendersheet         a 3D model rendered to N facings (polywright's pw.py directions) to one
+                        pixel art sheet: one palette, grid and pivot, plus shadow, tint and normal
+                        sheets
     tells               generated-art tells: speckle share, even detail, exact mirror (native
                         scale)
     aa                  anti-alias check: halftone value between its two colours, no AA on 1:1 or
@@ -2462,6 +2466,45 @@ options:
   --bg-tol BG_TOL      opaque input: corner colour keyed out within this
   --outline OUTLINE    auto (dark of the dominant hue), none, or a hex colour
   --seed SEED
+```
+
+</details>
+
+## rendersheet
+
+A 3D model rendered to N facings (polywright's pw.py directions) to one pixel art sheet: one palette, grid and pivot, plus shadow, tint and normal sheets
+
+<details><summary>Usage and options</summary>
+
+```text
+usage: pxw.py rendersheet [-h] [--name NAME] [--colours COLOURS] [--palette PALETTE]
+                          [--coverage COVERAGE] [--keep KEEP] [--keep-cover KEEP_COVER]
+                          [--tint TINT] [--outline OUTLINE] [--shadow-alpha SHADOW_ALPHA]
+                          [--no-settle] [--ground GROUND] [--zoom ZOOM] [--turn-ms TURN_MS]
+                          renders outdir
+
+positional arguments:
+  renders               folder with directions.json and the renders
+  outdir
+
+options:
+  -h, --help            show this help message and exit
+  --name NAME           file name stem
+  --colours COLOURS     palette size learnt from all renders together
+  --palette PALETTE     a palette instead: a built-in name, a file, or from:<png>[,<png>] (match a
+                        set)
+  --coverage COVERAGE   a pixel less covered than this is clear
+  --keep KEEP           comma list of thin parts (barrel, antenna) that win a pixel from --keep-
+                        cover up
+  --keep-cover KEEP_COVER
+  --tint TINT           comma list of parts to write as a grey mask sheet for team colours
+  --outline OUTLINE     none, auto (dark of the dominant hue), or a hex colour
+  --shadow-alpha SHADOW_ALPHA
+                        opacity of the shadow sheet's pixels, 1-255
+  --no-settle           leave lone pixels as the vote made them
+  --ground GROUND       ground colour of the previews
+  --zoom ZOOM           preview enlargement
+  --turn-ms TURN_MS
 ```
 
 </details>
