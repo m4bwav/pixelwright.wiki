@@ -1,6 +1,6 @@
 <!-- wikiwright commands: written from the tool's own help. Run the command again instead of editing. -->
 
-Every command of `pxw.py` 1.51.0, printed from the tool's own help.
+Every command of `pxw.py` 1.52.0, printed from the tool's own help.
 
 | command | what it does |
 |---|---|
@@ -23,6 +23,7 @@ Every command of `pxw.py` 1.51.0, printed from the tool's own help.
 | [`tile`](#tile) | make a texture repeat without a seam, using only its own colours |
 | [`tilecheck`](#tilecheck) | repeat faults of a ground tile; with variants, the gate for mixing them |
 | [`tilevary`](#tilevary) | variants of a ground tile with the same border, so any two sit side by side |
+| [`hextile`](#hextile) | a hexagon tile from a texture, exact to the pixel and with its three seams closed; or check one |
 | [`tilelay`](#tilelay) | lay a tile family over a map: tilemap, and a preview beside the naive repeat |
 | [`fit`](#fit) | count unique cells and colours per cell against a console's limits (Game Boy, NES) |
 | [`flash`](#flash) | hit-flash frames: palette swap onto a target palette and its inverse, no new colours |
@@ -100,13 +101,13 @@ Every command of `pxw.py` 1.51.0, printed from the tool's own help.
 
 ```text
 usage: pxw.py [-h] [--version]
-              {make,find,tech,snap,bg,holes,islands,debris,intact,limbcut,rigid,palette,clean,swap,ramp,crop,tile,tilecheck,tilevary,tilelay,fit,flash,isoorder,isolines,isocircle,tutorial,parallax,strike,screen,pad,unpad,locality,action-inputs,dirs,uikit,items,font,rotate,stack,cubenet,ladder,legible,carve,tileset,palettes,frames,grid,mask,buildup,assemble,collapse,contact,breathe,idle-breathe,anim,loop,loopcheck,motion,halo,gait,fxcheck,squash,rain,neonrain,snow,shine,glitch,cycle-mirror,loopplan,lines,clusters,ysort,nineslice,overlap,touchup,reflect,shadow,normals,pack,aseprite,layers,iso,pixelize,rendersheet,tells,aa,blocks,offgrid,atlas,review,doctor} ...
+              {make,find,tech,snap,bg,holes,islands,debris,intact,limbcut,rigid,palette,clean,swap,ramp,crop,tile,tilecheck,tilevary,hextile,tilelay,fit,flash,isoorder,isolines,isocircle,tutorial,parallax,strike,screen,pad,unpad,locality,action-inputs,dirs,uikit,items,font,rotate,stack,cubenet,ladder,legible,carve,tileset,palettes,frames,grid,mask,buildup,assemble,collapse,contact,breathe,idle-breathe,anim,loop,loopcheck,motion,halo,gait,fxcheck,squash,rain,neonrain,snow,shine,glitch,cycle-mirror,loopplan,lines,clusters,ysort,nineslice,overlap,touchup,reflect,shadow,normals,pack,aseprite,layers,iso,pixelize,rendersheet,tells,aa,blocks,offgrid,atlas,review,doctor} ...
 
 pxw.py (pixelwright): real pixel art made from a render, and sprite animation made in code from a
 still.
 
 positional arguments:
-  {make,find,tech,snap,bg,holes,islands,debris,intact,limbcut,rigid,palette,clean,swap,ramp,crop,tile,tilecheck,tilevary,tilelay,fit,flash,isoorder,isolines,isocircle,tutorial,parallax,strike,screen,pad,unpad,locality,action-inputs,dirs,uikit,items,font,rotate,stack,cubenet,ladder,legible,carve,tileset,palettes,frames,grid,mask,buildup,assemble,collapse,contact,breathe,idle-breathe,anim,loop,loopcheck,motion,halo,gait,fxcheck,squash,rain,neonrain,snow,shine,glitch,cycle-mirror,loopplan,lines,clusters,ysort,nineslice,overlap,touchup,reflect,shadow,normals,pack,aseprite,layers,iso,pixelize,rendersheet,tells,aa,blocks,offgrid,atlas,review,doctor}
+  {make,find,tech,snap,bg,holes,islands,debris,intact,limbcut,rigid,palette,clean,swap,ramp,crop,tile,tilecheck,tilevary,hextile,tilelay,fit,flash,isoorder,isolines,isocircle,tutorial,parallax,strike,screen,pad,unpad,locality,action-inputs,dirs,uikit,items,font,rotate,stack,cubenet,ladder,legible,carve,tileset,palettes,frames,grid,mask,buildup,assemble,collapse,contact,breathe,idle-breathe,anim,loop,loopcheck,motion,halo,gait,fxcheck,squash,rain,neonrain,snow,shine,glitch,cycle-mirror,loopplan,lines,clusters,ysort,nineslice,overlap,touchup,reflect,shadow,normals,pack,aseprite,layers,iso,pixelize,rendersheet,tells,aa,blocks,offgrid,atlas,review,doctor}
     make                build sprites from a recipe: snap, cut, palette and clean-up steps on a
                         render, then the gates
     find                find pixel art in folders; --study writes native-pixel copies
@@ -138,6 +139,8 @@ positional arguments:
     tilecheck           repeat faults of a ground tile; with variants, the gate for mixing them
     tilevary            variants of a ground tile with the same border, so any two sit side by
                         side
+    hextile             a hexagon tile from a texture, exact to the pixel and with its three seams
+                        closed; or check one
     tilelay             lay a tile family over a map: tilemap, and a preview beside the naive
                         repeat
     fit                 count unique cells and colours per cell against a console's limits (Game
@@ -731,6 +734,30 @@ options:
                         texture
   --keep-colours        with --from: keep the pictures' own colours (features)
   --mask                also write the area an edit model may repaint (white)
+```
+
+</details>
+
+## hextile
+
+A hexagon tile from a texture, exact to the pixel and with its three seams closed; or check one
+
+<details><summary>Usage and options</summary>
+
+```text
+usage: pxw.py hextile [-h] [--size SIZE] [--flat] [--band BAND] [--map MAP] [--check] input [out]
+
+positional arguments:
+  input        an opaque ground texture; with --check a finished hexagon tile
+  out
+
+options:
+  -h, --help   show this help message and exit
+  --size SIZE  WxH of the tile (default 32x32, whose slanted sides are clean 2:1 lines)
+  --flat       flat side on top (default: a point on top)
+  --band BAND  px in which the texture may be joined to itself (default a quarter of the tile)
+  --map MAP    also write 6 x 6 tiles laid out
+  --check      input is a finished tile: exit 1 on a wrong outline or a visible seam
 ```
 
 </details>

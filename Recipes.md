@@ -9,6 +9,7 @@ Contents:
 - [A Game Boy or PICO-8 version](#a-game-boy-or-pico-8-version)
 - [A seamless tile, then an isometric one](#a-seamless-tile-then-an-isometric-one)
 - [Tile families: ground without a visible grid](#tile-families-ground-without-a-visible-grid)
+- [Hexagon tiles](#hexagon-tiles)
 - [Many icons from one sheet](#many-icons-from-one-sheet)
 - [One template, many skins](#one-template-many-skins)
 - [Check a cut-out and a strip](#check-a-cut-out-and-a-strip)
@@ -154,6 +155,22 @@ python pxw.py tilevary meadow.png family --from flower.png --keep-colours
 ![flower tiles in a meadow, as the model gave them and after --keep-colours](images/recipes/tile-feature.png)
 
 Here it took 8 of 1,024 pixels, the flower. That flower is drawn; from a real edit model it took 10 to 46 pixels of a 32 px tile.
+
+## Hexagon tiles
+
+Since 1.52.0. A texture cut into a hexagon shows its outline when it is laid, and a hexagon drawn with a polygon tool leaves gaps between the tiles:
+
+```sh
+python pxw.py hextile floor.png hex.png --size 32x32 --map look.png
+```
+
+![a paving and a floor, cut straight and laid, and made with hextile](images/recipes/hextile.png)
+
+Left, 32 px tiles cut straight out of a paving and a floor; right, the tiles `hextile` made from the same textures. Every pixel of the plane belongs to exactly one tile, and the ground is joined where it differs least, in its own colours. `next_tile` in the output holds the two steps for your engine. `--flat` gives tiles with a flat top.
+
+Give it a texture larger than the tile, or one that wraps. Rows such as boards and bricks have to fit: for a pointy tile their spacing divides 3/4 of its height, so 4, 6, 8 or 12 px on a 32 px tile (the floor above has 12). With `--flat` it has to divide half of the height.
+
+`hextile hex.png --check` tests a finished tile and exits 1 on a gap, an extra pixel or a seam. It follows the outline only: it caught the paving on the left, not the floor. Look at the `--map` picture. On ground with small, even marks, such as water, a straight cut is already fine.
 
 ## Many icons from one sheet
 
