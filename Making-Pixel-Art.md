@@ -100,7 +100,7 @@ $ echo $?
 0
 ```
 
-Since 1.46.0 a second detector checks this one. When it finds a clear grid of another size, its result is used and the output says `"pitch_source": "spectrum"`, with `contrast` in place of the coherence. Since 1.49.1 a check of the whole picture runs before both and reports `"refit"` ([Rescue a blurred or compressed enlargement](Recipes#rescue-a-blurred-or-compressed-enlargement)).
+Since 1.46.0 a second detector checks this one. When it finds a clear grid of another size, its result is used and the output says `"pitch_source": "spectrum"`, with `contrast` in place of the coherence. Since 1.50.0 `"bent"` names a grid whose lines wave or drift, pulled straight before it is read ([recipe](Recipes#a-grid-that-bends)). Since 1.49.1 a check of the whole picture runs before both and reports `"refit"` ([Rescue a blurred or compressed enlargement](Recipes#rescue-a-blurred-or-compressed-enlargement)).
 
 ### Too few edges to be a grid
 

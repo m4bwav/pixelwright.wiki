@@ -1,6 +1,6 @@
 <!-- wikiwright commands: written from the tool's own help. Run the command again instead of editing. -->
 
-Every command of `pxw.py` 1.49.1, printed from the tool's own help.
+Every command of `pxw.py` 1.50.0, printed from the tool's own help.
 
 | command | what it does |
 |---|---|
@@ -303,8 +303,8 @@ options:
                         walk each cell edge to the nearest strong boundary (auto: when either axis
                         coherence < 0.7)
   --detector {auto,coherence}
-                        auto also checks for blurred, compressed, wide or drifting grids;
-                        coherence is the detector of 1.45 and older alone
+                        auto also checks for blurred, compressed, wide, drifting or
+                        bent grids; coherence is the detector of 1.45 and older alone
   --pitch-fallback {runlen,off}
                         no grid found: snap at the modal same-colour run length (elastic); off
                         keeps the image

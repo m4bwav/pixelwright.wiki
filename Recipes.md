@@ -55,7 +55,15 @@ python pxw.py palette clean.png final.png --colours 16 --reduce cluster
 
 ![four plain drawings as blurred JPEGs, above the sprites that snap returns](images/recipes/snap-plain.png)
 
-It needs the whole picture. On a crop, `"pitch_source": "spectrum"` names the second detector, and `contrast` how clear the grid was (near 0 is clear, near 0.7 is a guess). Check `native` against the size you expect. When it is wrong, give the scale: `--scale 6.4`. Warped enlargements are the usual miss. `--detector coherence` gives the result of 1.45.
+It needs the whole picture. On a crop, `"pitch_source": "spectrum"` names the second detector, and `contrast` how clear the grid was (near 0 is clear, near 0.7 is a guess). Check `native` against the size you expect. When it is wrong, give the scale: `--scale 6.4`. `--detector coherence` gives the result of 1.45.
+
+### A grid that bends
+
+Since 1.50.0 `snap` also follows grid lines that wave, or cells that slowly grow and shrink, as in a warped copy or some generated pictures. It pulls the picture straight and then reads it. Above, the two warped enlargements; below, what `python pxw.py snap warped.png clean.png` returns:
+
+![a lighthouse and a fish with wavy pixel grids, above the straight sprites that snap returns](images/recipes/snap-bent.png)
+
+The output says `"pitch_source": "bent"`. Eight such pictures of 4.6 to 9 px a cell all come back at their size (44x52 and 52x38); 1.49.1 got none of them. When the lines wave and the cells also change size by much, `native` can be one cell off, above all on a drawing with wide empty margins. If you know the grid is even, `--scale` or `--elastic off` skips this look.
 
 ### Finished sprites stay as they are
 
