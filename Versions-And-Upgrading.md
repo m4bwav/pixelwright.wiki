@@ -83,6 +83,7 @@ Every release is a tag with a GitHub release and no files attached; `claude plug
 | `v1.46.0`, `v1.46.1` | 2026-12-25 | `snap` finds the grid of blurred, compressed and wide enlargements ([Rescue](Recipes#rescue-a-blurred-or-compressed-enlargement)) and takes the middle of each cell. Results change where the two detectors disagree; `--detector coherence` gives the old ones |
 | `v1.47.0` | 2026-12-25 | `bg` clears a painted transparency checkerboard ([Recipe](Recipes#remove-a-painted-checkerboard)) |
 | `v1.48.0`, `v1.48.1` | 2026-12-25 | `palette --reduce cluster`; an unknown `reduce` in a recipe is now an error; `snap` finds the grid behind a few big shapes |
+| `v1.48.2` | 2026-12-25 | `snap` returns finished sprites unchanged ([Recipe](Recipes#finished-sprites-stay-as-they-are)) |
 
 What 0.8.2 holds, from the CHANGELOG:
 
@@ -123,7 +124,7 @@ Fog output is unchanged. The recipe now warns that a high amount with a sparse p
 
 Almost everything added since 0.8.4 is a new command or an opt-in option; recipes and briefs written for 0.8.4 still run. These defaults changed, from the CHANGELOG (not re-run for this wiki):
 
-- **`snap` when no grid is found** (0.41.0): it now falls back to the modal same-colour run length (`--pitch-fallback runlen`, the default) instead of giving up at scale 1. A soft render that 0.8.4 left alone may now be downscaled; pass `--scale 1` to keep it.
+- **`snap` when no grid is found** (0.41.0): it now falls back to the modal same-colour run length (`--pitch-fallback runlen`, the default) instead of giving up at scale 1. A soft render that 0.8.4 left alone may now be downscaled; pass `--scale 1` to keep it. Since 1.48.2 it leaves an image with detail one pixel wide alone, and no longer takes runs under 3 px.
 - **`loop_seam_ok`** (0.41.0): a loop now also fails when the seam is more than twice the median step or any frame jumps (flow-off of 3 or more). The old rule is still reported as `loop_seam_ok_max`.
 - **`anim --find-loop`** (0.36.0, 0.41.0): it picks whole cycles first and, since 0.41.0, matches velocity as well as position, so the window it picks can change.
 - **`loopcheck` on a folder** (1.0.0): frames are read in natural order and a file of another size (the strip `idle-breathe` saves beside its frames) is skipped; 0.41.0 crashed on that folder.

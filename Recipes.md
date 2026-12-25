@@ -52,6 +52,18 @@ python pxw.py palette clean.png final.png --colours 16 --reduce cluster
 
 `"pitch_source": "spectrum"` says that this second detector found the grid, and `contrast` how clear it was (near 0 is clear, near 0.7 is a guess). Check `native` against the size you expect. When it is wrong, give the scale: `--scale 6.4`. Warped enlargements and very plain drawings are the usual misses. `--detector coherence` gives the result of 1.45.
 
+### Finished sprites stay as they are
+
+Since 1.48.2 `snap` is safe to run on a folder that mixes enlargements with finished sprites. Up to 1.48.1 it shrank four of these five to about half size or less; now all five come back pixel for pixel, at their own size and after a 6x enlargement:
+
+```sh
+python pxw.py snap key.png out.png
+```
+
+![five drawn sprites above the results of snap, which are the same](images/recipes/own-size.png)
+
+An enlargement has nothing narrower than one of its cells. Thin lines and corners one pixel apart therefore mark a sprite at its own size, and `one_px` in the output holds the share of each. Heavy noise can leave the same marks on a real enlargement; give `--scale` then.
+
 ## Remove a painted checkerboard
 
 Since 1.47.0. Asked for a transparent background, many image models paint the grey and white squares instead. `bg` recognises them along the border and clears both greys. Cut first, on the full-size picture, then snap:
