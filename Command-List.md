@@ -1,6 +1,6 @@
 <!-- wikiwright commands: written from the tool's own help. Run the command again instead of editing. -->
 
-Every command of `pxw.py` 1.42.0, printed from the tool's own help.
+Every command of `pxw.py` 1.45.0, printed from the tool's own help.
 
 | command | what it does |
 |---|---|
@@ -21,6 +21,9 @@ Every command of `pxw.py` 1.42.0, printed from the tool's own help.
 | [`ramp`](#ramp) | hue-shifted colour ramp from a base colour, or check a ramp for chalky lights |
 | [`crop`](#crop) | trim to the figure, then pad or place it on a canvas size |
 | [`tile`](#tile) | make a texture repeat without a seam, using only its own colours |
+| [`tilecheck`](#tilecheck) | repeat faults of a ground tile; with variants, the gate for mixing them |
+| [`tilevary`](#tilevary) | variants of a ground tile with the same border, so any two sit side by side |
+| [`tilelay`](#tilelay) | lay a tile family over a map: tilemap, and a preview beside the naive repeat |
 | [`fit`](#fit) | count unique cells and colours per cell against a console's limits (Game Boy, NES) |
 | [`flash`](#flash) | hit-flash frames: palette swap onto a target palette and its inverse, no new colours |
 | [`isoorder`](#isoorder) | isometric boxes: draw order per rotation, and what no order can draw right |
@@ -35,6 +38,7 @@ Every command of `pxw.py` 1.42.0, printed from the tool's own help.
 | [`locality`](#locality) | before/after gate: an image edit changed only inside its edit boxes |
 | [`action-inputs`](#action-inputs) | first/last-frame stills on a floor strip for an i2v character action |
 | [`dirs`](#dirs) | cut a 3x3 eight-direction ring, a 2x2 four-view sheet or a 6x4 walk/attack/hurt sheet into frames, gated |
+| [`items`](#items) | cut one generated sheet of separate things into a sprite each: one pixel grid, one palette, gated |
 | [`font`](#font) | atlas sheet (one character per grid cell) to a TTF, empty cells reported |
 | [`rotate`](#rotate) | rotate pixel art without new colours (RotSprite or nearest) |
 | [`stack`](#stack) | sprite stack: slices (bottom first) to a sheet of N turned angles |
@@ -56,6 +60,8 @@ Every command of `pxw.py` 1.42.0, printed from the tool's own help.
 | [`anim`](#anim) | animated GIF/frames from an image model -> one grid, one palette, pinned sheet |
 | [`loop`](#loop) | cycle period (lag profile) and whole-cycle loop window of aligned frames |
 | [`loopcheck`](#loopcheck) | loop gate: seam over the median step, jump frames (flow-off >= 3), jolt |
+| [`motion`](#motion) | where a strip or GIF moves: regions, strays, a heat picture; --still boxes as a gate |
+| [`halo`](#halo) | does a cut-out sprite still carry its old background in its edge; view and repair |
 | [`gait`](#gait) | ground speed of a walk-in-place cycle from its contact foot |
 | [`fxcheck`](#fxcheck) | effect sheet gates: one-shot ends empty, no edge clipping, dup/empty frames, loop seam |
 | [`squash`](#squash) | squash/stretch keeps the mass: frame area vs the rest frame, one-axis squash flagged |
@@ -92,13 +98,13 @@ Every command of `pxw.py` 1.42.0, printed from the tool's own help.
 
 ```text
 usage: pxw.py [-h] [--version]
-              {make,find,tech,snap,bg,holes,islands,debris,intact,limbcut,rigid,palette,clean,swap,ramp,crop,tile,fit,flash,isoorder,isolines,isocircle,tutorial,parallax,strike,screen,pad,unpad,locality,action-inputs,dirs,font,rotate,stack,cubenet,ladder,legible,carve,tileset,palettes,frames,grid,mask,buildup,assemble,collapse,contact,breathe,idle-breathe,anim,loop,loopcheck,gait,fxcheck,squash,rain,neonrain,snow,shine,glitch,cycle-mirror,loopplan,lines,clusters,ysort,nineslice,overlap,touchup,reflect,shadow,normals,pack,aseprite,layers,iso,pixelize,tells,aa,blocks,offgrid,atlas,review,doctor} ...
+              {make,find,tech,snap,bg,holes,islands,debris,intact,limbcut,rigid,palette,clean,swap,ramp,crop,tile,tilecheck,tilevary,tilelay,fit,flash,isoorder,isolines,isocircle,tutorial,parallax,strike,screen,pad,unpad,locality,action-inputs,dirs,items,font,rotate,stack,cubenet,ladder,legible,carve,tileset,palettes,frames,grid,mask,buildup,assemble,collapse,contact,breathe,idle-breathe,anim,loop,loopcheck,motion,halo,gait,fxcheck,squash,rain,neonrain,snow,shine,glitch,cycle-mirror,loopplan,lines,clusters,ysort,nineslice,overlap,touchup,reflect,shadow,normals,pack,aseprite,layers,iso,pixelize,tells,aa,blocks,offgrid,atlas,review,doctor} ...
 
 pxw.py (pixelwright): real pixel art made from a render, and sprite animation made in code from a
 still.
 
 positional arguments:
-  {make,find,tech,snap,bg,holes,islands,debris,intact,limbcut,rigid,palette,clean,swap,ramp,crop,tile,fit,flash,isoorder,isolines,isocircle,tutorial,parallax,strike,screen,pad,unpad,locality,action-inputs,dirs,font,rotate,stack,cubenet,ladder,legible,carve,tileset,palettes,frames,grid,mask,buildup,assemble,collapse,contact,breathe,idle-breathe,anim,loop,loopcheck,gait,fxcheck,squash,rain,neonrain,snow,shine,glitch,cycle-mirror,loopplan,lines,clusters,ysort,nineslice,overlap,touchup,reflect,shadow,normals,pack,aseprite,layers,iso,pixelize,tells,aa,blocks,offgrid,atlas,review,doctor}
+  {make,find,tech,snap,bg,holes,islands,debris,intact,limbcut,rigid,palette,clean,swap,ramp,crop,tile,tilecheck,tilevary,tilelay,fit,flash,isoorder,isolines,isocircle,tutorial,parallax,strike,screen,pad,unpad,locality,action-inputs,dirs,items,font,rotate,stack,cubenet,ladder,legible,carve,tileset,palettes,frames,grid,mask,buildup,assemble,collapse,contact,breathe,idle-breathe,anim,loop,loopcheck,motion,halo,gait,fxcheck,squash,rain,neonrain,snow,shine,glitch,cycle-mirror,loopplan,lines,clusters,ysort,nineslice,overlap,touchup,reflect,shadow,normals,pack,aseprite,layers,iso,pixelize,tells,aa,blocks,offgrid,atlas,review,doctor}
     make                build sprites from a recipe: snap, cut, palette and clean-up steps on a
                         render, then the gates
     find                find pixel art in folders; --study writes native-pixel copies
@@ -127,6 +133,11 @@ positional arguments:
                         lights
     crop                trim to the figure, then pad or place it on a canvas size
     tile                make a texture repeat without a seam, using only its own colours
+    tilecheck           repeat faults of a ground tile; with variants, the gate for mixing them
+    tilevary            variants of a ground tile with the same border, so any two sit side by
+                        side
+    tilelay             lay a tile family over a map: tilemap, and a preview beside the naive
+                        repeat
     fit                 count unique cells and colours per cell against a console's limits (Game
                         Boy, NES)
     flash               hit-flash frames: palette swap onto a target palette and its inverse, no
@@ -146,6 +157,8 @@ positional arguments:
     action-inputs       first/last-frame stills on a floor strip for an i2v character action
     dirs                cut a 3x3 eight-direction ring, a 2x2 four-view sheet or a 6x4
                         walk/attack/hurt sheet into frames, gated
+    items               cut one generated sheet of separate things into a sprite each: one pixel
+                        grid, one palette, gated
     font                atlas sheet (one character per grid cell) to a TTF, empty cells reported
     rotate              rotate pixel art without new colours (RotSprite or nearest)
     stack               sprite stack: slices (bottom first) to a sheet of N turned angles
@@ -171,6 +184,10 @@ positional arguments:
                         sheet
     loop                cycle period (lag profile) and whole-cycle loop window of aligned frames
     loopcheck           loop gate: seam over the median step, jump frames (flow-off >= 3), jolt
+    motion              where a strip or GIF moves: regions, strays, a heat picture; --still boxes
+                        as a gate
+    halo                does a cut-out sprite still carry its old background in its edge; view and
+                        repair
     gait                ground speed of a walk-in-place cycle from its contact foot
     fxcheck             effect sheet gates: one-shot ends empty, no edge clipping, dup/empty
                         frames, loop seam
@@ -649,6 +666,92 @@ options:
 
 </details>
 
+## tilecheck
+
+Repeat faults of a ground tile; with variants, the gate for mixing them
+
+<details><summary>Usage and options</summary>
+
+```text
+usage: pxw.py tilecheck [-h] [--feature PNG [PNG ...]] [--ring RING] [--max-drift MAX_DRIFT]
+                        [--strict]
+                        base [variants ...]
+
+positional arguments:
+  base
+  variants              tiles that must mix with the base and each other
+
+options:
+  -h, --help            show this help message and exit
+  --feature PNG [PNG ...]
+                        rarer tiles (flowers, a crack): new colours and a shifted mean are
+                        allowed, the ring is not
+  --ring RING           border that every tile shares, in px (default: 1, 2 from 48 px tiles on)
+  --max-drift MAX_DRIFT
+                        mean colour distance to the base, OKLab x100 (default 2)
+  --strict              exit 1 on the base's own faults too (slabs have a real border)
+```
+
+</details>
+
+## tilevary
+
+Variants of a ground tile with the same border, so any two sit side by side
+
+<details><summary>Usage and options</summary>
+
+```text
+usage: pxw.py tilevary [-h] [--count COUNT] [--ring RING] [--band BAND] [--seed SEED]
+                       [--from PNG [PNG ...]] [--keep-colours] [--mask]
+                       base outdir
+
+positional arguments:
+  base                  a tile that already wraps (pxw.py tile)
+  outdir
+
+options:
+  -h, --help            show this help message and exit
+  --count COUNT
+  --ring RING           border kept from the base, in px (default: 1, 2 from 48 px tiles on)
+  --band BAND           px behind the ring where the join may run (default: an eighth of the tile)
+  --seed SEED
+  --from PNG [PNG ...]  edited pictures of the tile to join in, instead of other parts of its own
+                        texture
+  --keep-colours        with --from: keep the pictures' own colours (features)
+  --mask                also write the area an edit model may repaint (white)
+```
+
+</details>
+
+## tilelay
+
+Lay a tile family over a map: tilemap, and a preview beside the naive repeat
+
+<details><summary>Usage and options</summary>
+
+```text
+usage: pxw.py tilelay [-h] [--feature PNG [PNG ...]] [--feature-share SHARE] [--map MAP]
+                      [--seed SEED] [--zoom ZOOM]
+                      outdir base [variants ...]
+
+positional arguments:
+  outdir
+  base
+  variants
+
+options:
+  -h, --help            show this help message and exit
+  --feature PNG [PNG ...]
+                        rare tiles, never close to each other
+  --feature-share SHARE
+                        of the cells (default 0.05)
+  --map MAP             columns x rows in tiles (default 16x12)
+  --seed SEED
+  --zoom ZOOM           preview scale (default 1)
+```
+
+</details>
+
 ## fit
 
 Count unique cells and colours per cell against a console's limits (Game Boy, NES)
@@ -1029,6 +1132,41 @@ options:
   --repeat REPEAT       2x2: silhouette overlap that counts as a repeated view
   --bg BG               hex background (default: the top-left pixel)
   --tol TOL
+```
+
+</details>
+
+## items
+
+Cut one generated sheet of separate things into a sprite each: one pixel grid, one palette, gated
+
+<details><summary>Usage and options</summary>
+
+```text
+usage: pxw.py items [-h] --sheet SHEET [--names NAMES] [--size SIZE] [--anchor {bottom,centre}]
+                    [--scale SCALE] [--colours COLOURS] [--palette PALETTE] [--colour COLOUR]
+                    [--tol TOL] [--holes HOLES] [--fringe FRINGE]
+                    input outdir
+
+positional arguments:
+  input
+  outdir
+
+options:
+  -h, --help            show this help message and exit
+  --sheet SHEET         ROWSxCOLS of things on the sheet, e.g. 4x4
+  --names NAMES         comma list of file names in reading order (default 01, 02, ...)
+  --size SIZE           WxH canvas of every sprite (default: the largest item)
+  --anchor {bottom,centre}
+  --scale SCALE         image pixels per art pixel, when the grid is not found
+  --colours COLOURS     colours for the whole sheet (default 32)
+  --palette PALETTE     use this palette instead (.hex, .gpl or a Lospec name)
+  --colour COLOUR       background colour (default: the most common border colour)
+  --tol TOL
+  --holes HOLES         also clear enclosed background patches of this many art pixels or more; 0
+                        keeps them all (default: 1 on a coloured background, 0 on white or grey)
+  --fringe FRINGE       peel edge pixels that are mixed with the background (default: 2 on a
+                        coloured background, 0 on white or grey)
 ```
 
 </details>
@@ -1606,6 +1744,54 @@ options:
                         strip input: frame width (default: square frames)
   --find-loop           also pick the best loop window (position + velocity)
   --loop-min LOOP_MIN   shortest window for --find-loop
+```
+
+</details>
+
+## motion
+
+Where a strip or GIF moves: regions, strays, a heat picture; --still boxes as a gate
+
+<details><summary>Usage and options</summary>
+
+```text
+usage: pxw.py motion [-h] [--frame-width FRAME_WIDTH] [--still X0,Y0,X1,Y1] [--stray STRAY]
+                     [--once]
+                     input [out]
+
+positional arguments:
+  input                 a GIF, a folder of frames or a horizontal strip
+  out                   picture: the first frame beside how often each pixel changes
+
+options:
+  -h, --help            show this help message and exit
+  --frame-width FRAME_WIDTH
+                        strip input: frame width (default: square frames)
+  --still X0,Y0,X1,Y1   a box where nothing may change (exit 1); repeatable
+  --stray STRAY         regions of up to this many px are listed as strays (default 3)
+  --once                a one-shot: leave out the step from the last frame to the first
+```
+
+</details>
+
+## halo
+
+Does a cut-out sprite still carry its old background in its edge; view and repair
+
+<details><summary>Usage and options</summary>
+
+```text
+usage: pxw.py halo [-h] [--colour COLOUR] [--view VIEW] [--fix FIX] input
+
+positional arguments:
+  input
+
+options:
+  -h, --help       show this help message and exit
+  --colour COLOUR  R,G,B of the old background, when known (default: white, grey, green, magenta,
+                   blue)
+  --view VIEW      picture: the sprite on black, white and magenta, and the halo pixels marked
+  --fix FIX        write the sprite without the halo pixels
 ```
 
 </details>

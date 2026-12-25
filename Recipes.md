@@ -1,4 +1,4 @@
-Short, tested routes for jobs that come up often. Each one is a few `pxw.py` commands in order. Every command prints JSON and exits 1 when a gate fails, so a script or an agent can stop at the first failure. `pxw.py` stands for `skills/pixelwright/scripts/pxw.py`. All commands on this page were run against 1.0.0 on 2026-12-03.
+Short, tested routes for jobs that come up often. Each one is a few `pxw.py` commands in order. Every command prints JSON and exits 1 when a gate fails, so a script or an agent can stop at the first failure. `pxw.py` stands for `skills/pixelwright/scripts/pxw.py`. The commands on this page were run against 1.0.0 on 2026-12-03, and the three recipes that say 1.43.0 or newer against 1.45.0 on 2026-12-24.
 
 Contents:
 
@@ -6,6 +6,9 @@ Contents:
 - [Match a sprite to the rest of the set](#match-a-sprite-to-the-rest-of-the-set)
 - [A Game Boy or PICO-8 version](#a-game-boy-or-pico-8-version)
 - [A seamless tile, then an isometric one](#a-seamless-tile-then-an-isometric-one)
+- [Tile families: ground without a visible grid](#tile-families-ground-without-a-visible-grid)
+- [Many icons from one sheet](#many-icons-from-one-sheet)
+- [Check a cut-out and a strip](#check-a-cut-out-and-a-strip)
 - [A colour ramp that does not go chalky](#a-colour-ramp-that-does-not-go-chalky)
 - [An idle loop from one still](#an-idle-loop-from-one-still)
 - [A living scene from one still: water, weather, light](#a-living-scene-from-one-still-water-weather-light)
@@ -67,6 +70,64 @@ python pxw.py iso grass-tile.png grass-iso.png --scale 2
 | Before, tiled 3x3 | After `tile` | After `iso` |
 |:---:|:---:|:---:|
 | ![seams](images/recipes/tile-before-3x3.png) | ![no seams](images/recipes/tile-after-3x3.png) | ![iso](images/recipes/iso-4x.png) |
+
+## Tile families: ground without a visible grid
+
+Since 1.43.0. One tile repeats as a grid, however clean its seam. A family of tiles that share a border does not:
+
+```sh
+python pxw.py tilecheck grass.png
+python pxw.py tilevary grass.png family --count 4
+python pxw.py tilelay map grass.png family/*.png --feature flower.png
+```
+
+`tilecheck` lists in `faults` what will show when the tile repeats: `seam`, `dark_ring` or `light_ring` (a border darker or lighter than the inside), `gradient` (light baked across it) and `bold_spot` (one mark that will read as an icon). They are warnings; `--strict` makes them fail.
+
+`tilevary` writes four variants. Each keeps the tile's border, so any two fit side by side, and shows another part of the same texture inside, in the tile's own colours.
+
+`tilelay` writes `tiles.png`, `tilemap.json` and this preview, the plain repeat on the left. No cell has the same tile as its left or upper neighbour, and the flower tile stays rare. `repeat` in the JSON says how much the ground looks like itself a few tiles over: 1.0 for the plain repeat, 0.44 here.
+
+![the plain repeat beside the laid family](images/recipes/tilelay-preview.png)
+
+PowerShell does not expand `family/*.png`; name the files there.
+
+## Many icons from one sheet
+
+Since 1.45.0. Ask an image model for sixteen items on one sheet, "a 4 by 4 grid of sixteen separate small items, evenly spaced with wide empty gaps, on a flat solid bright green background", and they share light, outline and pixel size. Then:
+
+```sh
+python pxw.py items sheet.png icons --sheet 2x3 --names potion,ring,melon,sword,torch,crate
+```
+
+| Sheet (two rows, three columns) | `icons/_sheet.png` |
+|:---:|:---:|
+| ![sheet](images/recipes/items-sheet.png) | ![icons](images/recipes/items-icons.png) |
+
+Every icon is on the same canvas, in one palette, at one pixel size. Items may sit off-centre: a shape is never sliced, and a loose part such as the torch's sparks goes with its item. The ring's inside is cut out because the background is a colour; on a white sheet it would be kept and listed in `background_inside`, since an egg is white too (`--holes 1` cuts it).
+
+The command exits 1 and names the cells that are `missing`, `cut_off` by the image edge, `joined` (two items touch), `off_grid` or `too_big` for `--size`. It cannot tell what an item is, so compare the picture with your names.
+
+## Check a cut-out and a strip
+
+Since 1.44.0. A sprite cut out elsewhere often keeps its old background as a pale or tinted rim:
+
+```sh
+python pxw.py halo gem.png --view halo.png --fix gem-clean.png
+```
+
+![the gem on black, white and magenta, and its rim marked](images/recipes/halo-view.png)
+
+`halo` names the colour (`white` here) and the share of the edge that carries it. Without `--fix` it exits 1 from a share of 0.2 up; with it, the exit code is about the file it wrote. It sees a rim one pixel wide, so bring a large cut-out to native size first. A black background looks like a dark outline and is not found.
+
+`motion` shows where a strip, a GIF or a folder of frames changes:
+
+```sh
+python pxw.py motion lamp.png heat.png --still 8,8,16,24
+```
+
+![the lamp beside how often each pixel changes](images/recipes/motion-heat.png)
+
+The flame moves on every step (red). The green pixel in the stand is an accident: `strays` lists it, and because the `--still` box covers the stand, the command exits 1.
 
 ## A colour ramp that does not go chalky
 

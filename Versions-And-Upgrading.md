@@ -75,6 +75,11 @@ Every release is a tag with a GitHub release and no files attached; `claude plug
 | `v0.40.0` | 2026-12-03 | pxw.py nineslice (9-slice margins gate and stretched preview) |
 | `v0.41.0` | 2026-12-03 | sprite-gen harvest: measured key, run-length pitch, loop gate, idle breath |
 | `v1.0.0` | 2026-12-03 | first stable release: formats frozen until 2.0; `loopcheck` on a folder skips a strip saved beside the frames and reads `f_10` after `f_9` |
+| `v1.1.0` to `v1.41.2` | 2026-12-03 to 2026-12-23 | see the [releases](https://github.com/m4bwav/pixelwright/releases) |
+| `v1.42.0` | 2026-12-24 | `layers`, and several layers in one file for `aseprite` ([Aseprite](Aseprite#write-several-layers)) |
+| `v1.43.0` | 2026-12-25 | `tilecheck`, `tilevary`, `tilelay` ([Tile families](Recipes#tile-families-ground-without-a-visible-grid)) |
+| `v1.44.0` | 2026-12-25 | `halo`, `motion` ([Check a cut-out and a strip](Recipes#check-a-cut-out-and-a-strip)) |
+| `v1.45.0` | 2026-12-25 | `items` ([Many icons from one sheet](Recipes#many-icons-from-one-sheet)); `halo --fix` exits 1 when the rim is still there |
 
 What 0.8.2 holds, from the CHANGELOG:
 
