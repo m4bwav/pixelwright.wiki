@@ -87,7 +87,11 @@ The even spacing of a sprite sheet can look like a pixel grid. Before 1.54.2 `sn
 
 `snap` now reads one copy of a drawing that repeats and compares. When that copy does not confirm the grid, the sheet stays as it is, and the output names the copy and the refused cells as `one_copy` and `sheet_scale`. The same sheets enlarged 3 and 4 times still come back at their size.
 
-Plain shapes without an outline are the hard case: of 480 test sheets of them 4% are still shrunk, and a single frame of that flag is too. Compare `native` in the output with the size of your file. When the file is finished art, leave `snap` out.
+### One plain sprite
+
+A shape without an outline has no thin lines, and the few steps of its slopes can fit a grid too. Before 1.54.4 one 48 px frame of that flag came back as 13x12 px. Now `snap` looks at the edges of a sprite with a transparent ground, hard edges and up to 64 colours: slopes that climb a pixel at a time mark finished art, which stays as it is. `fine_steps` and `seen_scale` in the output hold the measure and the refused cells.
+
+So cut a plain sprite out before you snap it; a picture without transparency gets no such look. Flags that wave by only a pixel or two are still shrunk in about one of nine test drawings. Compare `native` in the output with the size of your file. When the file is finished art, leave `snap` out.
 
 An enlargement has nothing narrower than one of its cells. Thin lines and corners one pixel apart therefore mark a sprite at its own size, and `one_px` in the output holds the share of each. Heavy noise can leave the same marks on a real enlargement; give `--scale` then.
 
@@ -219,7 +223,8 @@ From the left: the sprite by day, in the dark with the normal map alone, in the 
 
 - The trim on the shirt has the flame's colour. The `box` (x, y, width, height) keeps the glow to the lantern.
 - The command exits 1 on a colour the sprite lacks and on pixels that are in two materials. `areas` in the output shows where each material was found.
-- In Unity's 2D renderer the packed map goes in as `_MaskTex`, where a light can add to the red channel only. In Godot, put the glowing pixels on a second, unlit sprite above the first. Both are from the engines' documents and were not tried in an engine.
+- In Unity's 2D renderer, add the normal map and the packed map to the sprite as secondary textures named `_NormalMap` and `_MaskTex`. Then add a global light with the blend style "Multiply with Mask" and an intensity of 1 minus the light of the room. The glowing pixels show in their own colours and no other pixel changes. "Additive with Mask" burns the flame out to white. Tried in Unity 6000.7 with URP.
+- In Godot, put the glowing pixels on a second, unlit sprite above the first. This is from its documents and was not tried.
 
 ## Many icons from one sheet
 

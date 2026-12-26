@@ -95,6 +95,7 @@ Every release is a tag with a GitHub release and no files attached; `claude plug
 | `v1.54.1` | 2026-12-25 | Notes on 3D models beside painted sprites; no command changes |
 | `v1.54.2` | 2026-12-25 | `snap` and `make` leave sheets of repeated parts at their size ([Sheets of frames](Recipes#sheets-of-frames)) |
 | `v1.54.3` | 2026-12-25 | A wrong line in a palette file is named; a byte order mark costs no colour ([Palettes](Palettes)) |
+| `v1.54.4` | 2026-12-26 | A single plain sprite keeps its size in `snap` ([Recipes](Recipes#one-plain-sprite)); the right light style for glow in Unity |
 
 What 0.8.2 holds, from the CHANGELOG:
 
