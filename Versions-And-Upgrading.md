@@ -94,6 +94,7 @@ Every release is a tag with a GitHub release and no files attached; `claude plug
 | `v1.54.0` | 2026-12-25 | `normals --materials`: glow, roughness and metal ([What glows and what shines](Recipes#what-glows-and-what-shines)) |
 | `v1.54.1` | 2026-12-25 | Notes on 3D models beside painted sprites; no command changes |
 | `v1.54.2` | 2026-12-25 | `snap` and `make` leave sheets of repeated parts at their size ([Sheets of frames](Recipes#sheets-of-frames)) |
+| `v1.54.3` | 2026-12-25 | A wrong line in a palette file is named; a byte order mark costs no colour ([Palettes](Palettes)) |
 
 What 0.8.2 holds, from the CHANGELOG:
 

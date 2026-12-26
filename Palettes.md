@@ -87,6 +87,8 @@ ffcd75
 f4f4f4
 ```
 
+Since 1.54.3 a line that is no colour stops the command and is named, for example `line 2 of mine.hex is no colour: 'orange' (one RRGGBB per line, a .gpl or a JASC .pal)`. Before that version a file saved with a byte order mark lost its first colour without a message.
+
 ```console
 $ python pxw.py palette cleared.png hex.png --palette mine.hex
 {
