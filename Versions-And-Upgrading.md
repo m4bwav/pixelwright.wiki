@@ -92,6 +92,8 @@ Every release is a tag with a GitHub release and no files attached; `claude plug
 | `v1.52.0` | 2026-12-25 | `hextile` ([Hexagon tiles](Recipes#hexagon-tiles)) |
 | `v1.53.0` | 2026-12-25 | `swap --step` keeps to the material, so its output changes; `--by colour` gives the old one ([One step lighter or darker](Recipes#one-step-lighter-or-darker)) |
 | `v1.54.0` | 2026-12-25 | `normals --materials`: glow, roughness and metal ([What glows and what shines](Recipes#what-glows-and-what-shines)) |
+| `v1.54.1` | 2026-12-25 | Notes on 3D models beside painted sprites; no command changes |
+| `v1.54.2` | 2026-12-25 | `snap` and `make` leave sheets of repeated parts at their size ([Sheets of frames](Recipes#sheets-of-frames)) |
 
 What 0.8.2 holds, from the CHANGELOG:
 

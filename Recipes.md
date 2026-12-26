@@ -79,6 +79,16 @@ python pxw.py snap key.png out.png
 
 ![five drawn sprites above the results of snap, which are the same](images/recipes/own-size.png)
 
+### Sheets of frames
+
+The even spacing of a sprite sheet can look like a pixel grid. Before 1.54.2 `snap` sometimes followed it and shrank the sheet. Left, four animations at their own size; middle, what 1.54.1 returned, scaled back up: the flag had become 96x15 px and lost its wave; right, 1.54.2:
+
+![a slime, a heart, a waving flag and a gem in six frames each, and what two versions of snap return](images/recipes/snap-sheets.png)
+
+`snap` now reads one copy of a drawing that repeats and compares. When that copy does not confirm the grid, the sheet stays as it is, and the output names the copy and the refused cells as `one_copy` and `sheet_scale`. The same sheets enlarged 3 and 4 times still come back at their size.
+
+Plain shapes without an outline are the hard case: of 480 test sheets of them 4% are still shrunk, and a single frame of that flag is too. Compare `native` in the output with the size of your file. When the file is finished art, leave `snap` out.
+
 An enlargement has nothing narrower than one of its cells. Thin lines and corners one pixel apart therefore mark a sprite at its own size, and `one_px` in the output holds the share of each. Heavy noise can leave the same marks on a real enlargement; give `--scale` then.
 
 ## Remove a painted checkerboard
